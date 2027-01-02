@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamGateDiscrepancy.Part12
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part24
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity.Part5
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute

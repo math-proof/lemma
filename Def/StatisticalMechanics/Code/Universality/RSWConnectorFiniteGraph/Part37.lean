@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part6
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part36
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -28,7 +31,7 @@ open StatMech.Percolation StatMech.Lattice StatMech.RSW.Box
 
 noncomputable section
 
-def rlc_connectorFourTracePlanarDomain {n : Int}
+@[expose] def rlc_connectorFourTracePlanarDomain {n : Int}
     (gamma : RlcRightDiagonalPath n) (gamma' : RlcLeftDiagonalPath n) :
     Lattice.PlanarZ2Subgraph where
   V := RlcConnectorVertex n

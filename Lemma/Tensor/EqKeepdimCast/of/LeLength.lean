@@ -1,4 +1,8 @@
-import Def.Data.Tensor.Utils
+import Instance.Data.Tensor.Tensor
+import Lemma.Nat.NotLt.is.Ge
+import Lemma.List.Lt_LengthInsertIdxEraseIdx.GtLength
+import Lemma.List.EqEraseIdx.LeLength
+import Def.Tensor_EraseIdx.Tensor
 open List
 
 

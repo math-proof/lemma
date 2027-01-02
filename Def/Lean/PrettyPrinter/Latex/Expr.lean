@@ -726,6 +726,14 @@ def Expr.latexFormat : Expr → String
         opStr ++ "\\ " ++ "\\ ".intercalate args
       | .LeanOperatorname name =>
         match name with
+        | `Coe.coe | `CoeTC.coe | `CoeOut.coe | `CoeOTC.coe
+        | `CoeHead.coe | `CoeHTC.coe | `CoeTail.coe | `CoeHTCT.coe =>
+          -- Only the first argument is coerced. A function value may then be applied.
+          let args := args.map fun arg =>
+            level.toColor ((arg.priority > func.priority || arg.is_Div || arg.is_BlockMatrix) && !arg.is_JointRandomSymbol)
+          match args with
+          | [] => opStr
+          | a :: rest => "\\ ".intercalate (("\\uparrow{" ++ a ++ "}") :: rest)
         | `DFunLike.coe =>
           match args with
           | [F, a] =>

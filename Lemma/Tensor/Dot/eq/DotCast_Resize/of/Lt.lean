@@ -3,6 +3,7 @@ import Lemma.Nat.EqMax.of.Lt
 import Lemma.Tensor.Einsum.as.Tensordot.of.GeLength_2.GeLength_2
 import Lemma.Tensor.Einsum.as.Tensordot.of.Get_SubLength.GeLength_2.GeLength_2
 import Instance.LinearAlgebra.Matrix.Matmul
+import Def.Tensor.Tensor_Set.Nat.FinLength
 open Bool Nat Tensor Vector
 set_option maxHeartbeats 250000
 

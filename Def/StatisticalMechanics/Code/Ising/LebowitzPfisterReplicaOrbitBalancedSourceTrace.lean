@@ -83,7 +83,7 @@ noncomputable def lpReplicaDecoratedSourceSwappedRowGateData
     lpReplicaRowGate_swapRows G sites z.1.1.1 _ _ d.1 d.2⟩
 
 
-noncomputable def lpReplicaDecoratedSourceCanonicalHalf
+@[expose] noncomputable def lpReplicaDecoratedSourceCanonicalHalf
     (G : SimpleGraph V) (sites : I -> V) (i j : I)
     (q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)
     (z : LPReplicaOffdiagDecoratedSource G sites i j q) :
@@ -103,7 +103,7 @@ noncomputable def lpReplicaDecoratedSourceCanonicalHalf
     (lpReplicaCurrentGhost1 : LPReplicaCurrentVertex V)
 
 
-noncomputable def lpReplicaDecoratedSourceCanonicalHalfSelector
+@[expose] noncomputable def lpReplicaDecoratedSourceCanonicalHalfSelector
     (G : SimpleGraph V) (sites : I -> V) (i j : I)
     (q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)
     (z : LPReplicaOffdiagDecoratedSource G sites i j q) :

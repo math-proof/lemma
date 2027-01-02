@@ -26,20 +26,19 @@ private lemma main
       ↑(A i ⟨i.val + k.val - d, by omega⟩)
     else -∞) :
 -- imply
-  ((((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
+  ((((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part l u) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
     ((B - v).argmax₁ : Fin n → ℤ) - (d : ℤ) := by
 -- proof
   funext i
-  let x := ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) i
+  let x := ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part l u) * ∞) i
   let y := (B - v) i
   let j := x.softmax.Argmax
   let k := y.Argmax
   have hx (p : Fin n) : x p =
       if -(l : ℤ) ≤ (p : ℤ) - i ∧ (p : ℤ) - i ≤ u then (A i p : ℝ*) else (A i p : ℝ*) - ∞ := by
-    simp only [x, Matrix.add_apply, Matrix.mul_scalar_apply, Matrix.sub_apply,
+    simp only [x, Matrix.sub_apply, Matrix.mul_scalar_apply,
       BandPart.eq.Stack_IteAnd_And_Dvd_AddSub, Matrix.of_apply, Nat.cast_one, one_dvd, and_true]
     split <;> simp
-    exact (_root_.sub_eq_add_neg _ _).symm
   have hy (q : Fin m) : y q = B i q - v i 0 := rfl
   have first_softmax := All_LeGetS.et.All_ImpAll_LeGetS x.softmax
   have first_compact := All_LeGetS.et.All_ImpAll_LeGetS y
@@ -87,4 +86,4 @@ private lemma main
 
 
 -- created on 2026-12-23
--- updated on 2026-12-25
+-- updated on 2027-01-02

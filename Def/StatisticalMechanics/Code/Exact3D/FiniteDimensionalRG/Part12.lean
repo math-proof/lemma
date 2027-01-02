@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.Intervals.Part6
+import all Def.StatisticalMechanics.Code.Exact3D.FiniteDimensionalRG.Part11
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Exact3D.Certificate.Part6
 public import Theorem.StatisticalMechanics.Code.Exact3D.RGBridgeCriteria

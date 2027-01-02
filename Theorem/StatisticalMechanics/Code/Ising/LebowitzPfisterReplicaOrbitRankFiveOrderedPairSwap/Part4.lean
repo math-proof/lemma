@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFiveOrderedPairSwap.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitAggregateMatching.Part7
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFiveOrderedPairSwap.Part3
 open Finset
@@ -49,12 +50,14 @@ theorem lpReplicaAggregateDecoratedSourcePairCode_decode
   fin_cases b
   · simp [lpReplicaAggregateDecoratedSourcePairDecode,
       lpReplicaAggregateDecoratedSourcePairCode, z.2]
+    rfl
   · have hn :=
       lpReplicaAggregateDecoratedSourceSwap_not_canonical_of_canonical
         G sites q z.1 z.2
     simp [lpReplicaAggregateDecoratedSourcePairDecode,
       lpReplicaAggregateDecoratedSourcePairCode, hn,
       lpReplicaAggregateDecoratedSourceSwap_involutive G sites q z.1]
+    rfl
 
 
 end

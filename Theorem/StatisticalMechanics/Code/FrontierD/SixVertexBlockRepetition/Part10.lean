@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBalancedTransferBridge.Part10
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexBlockRepetition.Part2
+public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBlockRepetition.Part9
+public import Abbrev.FrontierD.Type.Nat.Nat
 open Finset
 
 

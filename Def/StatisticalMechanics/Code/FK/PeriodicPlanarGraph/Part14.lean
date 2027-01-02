@@ -1,7 +1,8 @@
 module
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
 public import Theorem.StatisticalMechanics.Code.Lattice.PlanarTopology.Part4
-public import Abbrev.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part2
+public import Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part13
+public import Abbrev.PeriodicPlanar.Type.HexVertex
 open Finset Set SimpleGraph
 open MeasureTheory
 

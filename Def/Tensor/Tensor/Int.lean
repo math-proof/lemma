@@ -2,7 +2,11 @@ module
 public import Instance.Coe.Matrix_Fin.Tensor
 public import Instance.Coe.Tensor.Matrix_Fin
 public import Def.Function_Matrix_Fin.Matrix_Fin
-public import Def.Data.Tensor.Inv
+public import Def.ListNat.SimeqSize_FinProd
+public import Structure.Data.Tensor.Defs
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Def.Tensor.Tensor
+public import Def.Tensor.Tensor.FunctionIntFunction_Bool.Int
 @[expose] public section
 
 
@@ -35,3 +39,29 @@ noncomputable def Torch.Tensor.MatPow {α : Type _} {n : ℕ} [CommRing α] [Cha
     Function.matProd (m := d.toNat) (fun _ => A)
   else
     Function.matProd (m := (-d).toNat) (fun _ => A⁻¹)
+
+/--
+[torch.tril](https://docs.pytorch.org/docs/stable/generated/torch.tril.html)
+-/
+def Tensor.tril [Zero α] (X : Tensor α s) (d : ℤ) : Tensor α s := X.masked_fill d (· > ·)
+
+/-- [torch.tril](https://docs.pytorch.org/docs/stable/generated/torch.tril.html) for `NDArray`. -/
+def NDArray.tril [Zero α] (X : NDArray α s) (d : ℤ) : NDArray α s :=
+  X.masked_fill d (· > ·)
+
+/-- [torch.tril](https://docs.pytorch.org/docs/stable/generated/torch.tril.html) for `Torch.Tensor`. -/
+def Torch.Tensor.tril [Zero α] (X : Torch.Tensor α s) (d : ℤ) : Torch.Tensor α s :=
+  X.masked_fill d (· > ·)
+
+/--
+[torch.triu](https://docs.pytorch.org/docs/stable/generated/torch.triu.html)
+-/
+def Tensor.triu [Zero α] (X : Tensor α s) (d : ℤ) : Tensor α s := X.masked_fill d (· < ·)
+
+/-- [torch.triu](https://docs.pytorch.org/docs/stable/generated/torch.triu.html) for `NDArray`. -/
+def NDArray.triu [Zero α] (X : NDArray α s) (d : ℤ) : NDArray α s :=
+  X.masked_fill d (· < ·)
+
+/-- [torch.triu](https://docs.pytorch.org/docs/stable/generated/torch.triu.html) for `Torch.Tensor`. -/
+def Torch.Tensor.triu [Zero α] (X : Torch.Tensor α s) (d : ℤ) : Torch.Tensor α s :=
+  X.masked_fill d (· < ·)

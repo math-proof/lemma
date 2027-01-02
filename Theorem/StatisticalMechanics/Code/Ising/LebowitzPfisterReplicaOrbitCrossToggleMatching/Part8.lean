@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part4
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part21
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedMatching.Part6
 public import Structure.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part2
@@ -94,10 +96,8 @@ theorem nonempty_lpReplicaOffdiagCrossToggleMatching_iff_maskHall
       (lpReplicaOffdiagCrossToggleMaskNeighbors G sites i j q)).mpr
     refine ⟨m.output, m.output_injective, ?_⟩
     intro z
-    simp only [lpReplicaOffdiagCrossToggleMaskNeighbors,
-      Finset.mem_filter, Finset.mem_univ, true_and,
-      LPReplicaOffdiagCrossToggleMaskRelated]
-    exact ⟨m.output_mem z, m.realizes z⟩
+    unfold lpReplicaOffdiagCrossToggleMaskNeighbors
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, m.output_mem z, m.realizes z⟩
   · intro hHall
     have hHall' : forall S : Finset
         (LPReplicaOffdiagDecoratedSource G sites i j q),
@@ -116,16 +116,12 @@ theorem nonempty_lpReplicaOffdiagCrossToggleMatching_iff_maskHall
     }⟩
     · intro z
       have hz := hmem z
-      simp only [lpReplicaOffdiagCrossToggleMaskNeighbors,
-        Finset.mem_filter, Finset.mem_univ, true_and,
-        LPReplicaOffdiagCrossToggleMaskRelated] at hz
-      exact hz.1
+      unfold lpReplicaOffdiagCrossToggleMaskNeighbors at hz
+      exact (Finset.mem_filter.mp hz).2.1
     · intro z
       have hz := hmem z
-      simp only [lpReplicaOffdiagCrossToggleMaskNeighbors,
-        Finset.mem_filter, Finset.mem_univ, true_and,
-        LPReplicaOffdiagCrossToggleMaskRelated] at hz
-      exact hz.2
+      unfold lpReplicaOffdiagCrossToggleMaskNeighbors at hz
+      exact (Finset.mem_filter.mp hz).2.2
 
 
 theorem nonempty_lpReplicaOffdiagCrossToggleSelector_iff_maskHall

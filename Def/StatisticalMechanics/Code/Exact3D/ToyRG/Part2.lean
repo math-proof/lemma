@@ -53,8 +53,7 @@ def toyCertificate_valid (scale : BlockScale) {thermalEigenvalue : ℝ}
   · exact (toyFixedPointData scale hthermal).fixedPoint_eq
   · exact (toyCertificate scale hthermal).linearizationEnclosure_of_thermal_gt_one
   · exact (toyCertificate scale hthermal).hyperbolicSplitting_of_thermal_gt_one
-  · simpa [RGCertificate.RGToExponentBridge, RGCertificate.predictedExponent,
-      toyCertificate] using hbridge
+  · exact hbridge
 
 
 end Exact3D

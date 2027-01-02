@@ -1,7 +1,14 @@
 module
 public import Mathlib
-public import Abbrev.Analysis.Section_6_1.Part17
-public import Abbrev.Analysis.Section_6_2.Part2
+public import Theorem.Analysis.Section_5_1.Part9
+public import Theorem.Analysis.Section_5_3.Part12
+public import Theorem.Analysis.Section_6_1.Part24
+public import Abbrev.Sequence.Prop.FunctionNatRat.FunctionNatRat
+public import Theorem.Analysis.Section_5_5.Part5
+public import Theorem.Analysis.Section_5_epilogue.Part5
+public import Theorem.Analysis.Section_6_2.Part2
+public import Abbrev.SetEReal
+public import Abbrev.ExtendedReal.EReal
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 

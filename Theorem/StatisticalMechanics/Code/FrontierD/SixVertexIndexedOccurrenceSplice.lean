@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexIndexedOccurrenceSplice
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part11
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexIndexedOccurrenceSplice
 

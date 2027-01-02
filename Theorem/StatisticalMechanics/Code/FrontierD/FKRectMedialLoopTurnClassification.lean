@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundary.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnGeometry.Part3
 open Equiv Finset
 

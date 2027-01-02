@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSurfaceReduction
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectConnectedInsertionOrbitReduction
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectEssentialClusterBoundary.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedInteractionCore.Part4

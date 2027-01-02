@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.FK.ClusterExplorationFreeBoundary
+import all Def.StatisticalMechanics.Code.FK.ClusterExplorationFreeBoundary.Part2
+import all Def.StatisticalMechanics.Code.FK.ClusterExplorationFreeBoundary.Part3
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part5
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreFreeDomination.Part2
 public import Theorem.StatisticalMechanics.Code.FK.OffCentreEventLaw
 public import Instance.StatisticalMechanics.Code.FK.ClusterExplorationFreeBoundary.Part3
@@ -124,7 +130,7 @@ theorem clusterExploration_condBcProb_eq_free
       (clusterNoBoundary : V -> Prop) rho)
     (⊥ : SimpleGraph (ClusterUnexploredVertex G rho roots))
     (instDecidableRelClusterUnexploredGraph G rho roots)
-    (instDecidableRelAdjOcd_inducedWiring _ _ _) (by infer_instance)
+    (by infer_instance) (by infer_instance)
     (clusterExploration_inducedWiring_eq_bot G rho roots) p q omega
   rw [bcProb_bot_eq_fkProb] at hfree
   simpa only [clusterUnexploredPairEdges] using hdm.trans hfree
@@ -146,7 +152,7 @@ theorem clusterExploration_condBcProb_innerEvent_eq_free
       ∑ omega,
         A.indicator (fun _ => (1 : Real)) omega *
           fkProb (clusterUnexploredGraph G rho roots) p q omega := by
-  simpa only [clusterUnexploredPairEdges] using
+  simpa only [clusterUnexploredPairEdges] using!
     ocd_condBcProb_innerEvent_eq_of_pointwise
     (Gin := clusterUnexploredGraph G rho roots)
     (Gout := G)

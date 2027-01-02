@@ -1,15 +1,17 @@
+import Lemma.Tensor.SumSoftmax.eq.One.of.Get.gt.Zero
 import Lemma.Tensor.SumSoftmax.eq.One.of.Get_SubLength_1.gt.Zero.GtLength_0
 open Tensor
+
 
 @[path]
 private lemma main
   [NeZero (n : ℕ)]
 -- given
-  (X : Tensor ℝ [m, n]) :
+  (X : Torch.Tensor ℝ [m, n]) :
 -- imply
   X.softmax.sum = 1 :=
 -- proof
-  SumSoftmax.eq.One.of.Get_SubLength_1.gt.Zero.GtLength_0 (by simp) (NeZero.pos n) X
+  SumSoftmax.eq.One.of.Get.gt.Zero (i := ⟨1, by simp⟩) (NeZero.pos n) X
 
 @[path]
 private lemma ndarray
@@ -23,4 +25,4 @@ private lemma ndarray
 
 
 -- created on 2023-03-18
--- updated on 2027-01-01
+-- updated on 2027-01-02

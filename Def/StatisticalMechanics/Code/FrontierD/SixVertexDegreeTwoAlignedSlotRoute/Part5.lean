@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part14
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part31
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexStrandSlotBoundary.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoAlignedSlotRoute.Part5

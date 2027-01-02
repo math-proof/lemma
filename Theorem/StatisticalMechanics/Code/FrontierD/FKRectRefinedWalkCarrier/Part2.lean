@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedWalkCarrier
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectSquareCoverDartList
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedWalkCarrier

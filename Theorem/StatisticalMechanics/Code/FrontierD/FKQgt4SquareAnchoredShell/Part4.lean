@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TwoPointPositiveFull
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareAnchoredShell.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4WiredPhaseInput.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareBoxClusterUnion
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4CriticalFreeShellSummability
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4WiredPhaseInput.Part2

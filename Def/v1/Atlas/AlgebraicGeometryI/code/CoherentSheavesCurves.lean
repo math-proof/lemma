@@ -57,6 +57,7 @@ def Submodule.saturation (N : Submodule R M) : Submodule R M :=
 /-- The rank of an `R`-module `M` (Definition 41): the `K`-dimension of `K ⊗_R M`, where `K` is
 a field over `R` (typically the fraction field). -/
 noncomputable def CoherentSheavesCurves.sheafRank
+    (R : Type*) [CommRing R] (K : Type*) [Field K] [Algebra R K]
     (M : Type*) [AddCommGroup M] [Module R M] : ℕ :=
   Module.finrank K (K ⊗[R] M)
 

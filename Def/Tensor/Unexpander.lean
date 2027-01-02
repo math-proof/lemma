@@ -1,5 +1,6 @@
 module
 public import Syntax.Data.Tensor.Stack.Basic
+public import Def.Tensor.Tensor_EraseIdx.Nat
 @[expose] public section
 open Lean
 

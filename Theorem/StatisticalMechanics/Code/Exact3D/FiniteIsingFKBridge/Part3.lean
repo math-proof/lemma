@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.FiniteIsingFKBridge.Part2
+import all Def.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets
+import all Def.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part4
+import all Def.StatisticalMechanics.Code.IsingFK.MagPercoIdBox.Part2
+import all Def.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge.Part3
+import all Def.StatisticalMechanics.Code.Exact3D.FiniteIsingFKBridge.Part3
 public import Theorem.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge.Part5
 public import Theorem.StatisticalMechanics.Code.FK.EsCorrelations.Part4
 public import Theorem.StatisticalMechanics.Code.FK.ThetaZeroBelowPc
@@ -32,7 +38,7 @@ theorem tendsto_freeQ2BoundaryProfileOfBeta
     Tendsto (freeQ2BoundaryProfileOfBeta β hβ) atTop
       (nhds (fkTheta 3 (Ising.pOfBeta_pos hβ) (Ising.pOfBeta_lt_one β)
         (by norm_num : (0 : ℝ) < 2))) := by
-  simpa [freeQ2BoundaryProfileOfBeta] using
+  simpa [freeQ2BoundaryProfileOfBeta] using!
     (boxBoundaryConnProfile_tendsto (d := 3)
       (Ising.pOfBeta_pos hβ) (Ising.pOfBeta_lt_one β))
 
@@ -91,7 +97,7 @@ theorem wiredFiniteMeasure_real_boxBdryConnEvent_le_sum_boxConnEvent
             : Measure (ConfigSpace (Sym2 (Lattice.Site d)))).real
             (FK.boxConnEvent d n (IsingFK.boxOrigin d n) v) := by
   rw [FK.boxBdryConnEvent_eq_iUnion]
-  simpa using
+  simpa using!
     (measureReal_biUnion_finset_le
       (Finset.univ.filter (fun v : FK.boxVerts d n => FK.boxBoundary d n v))
       (fun v => FK.boxConnEvent d n (IsingFK.boxOrigin d n) v))

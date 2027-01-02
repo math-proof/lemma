@@ -4,7 +4,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section17.Part6
 open RealProjectiveSpace
 open AlgebraicTopologyI CategoryTheory
-open set is open. -/
+/- the image of the set is open. -/
 
 
 public section
@@ -14,7 +14,7 @@ namespace RealProjectiveSpace
 /--
 [isOpenMap_rpn_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section17.lean)
 -/
-@[path]
+
 theorem isOpenMap_rpn_mk
   {n : ℕ} :
 -- imply
@@ -46,13 +46,13 @@ namespace RealProjectiveSpace
 /--
 [isOpenQuotientMap_rpn_mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section17.lean)
 -/
-@[path]
+
 theorem isOpenQuotientMap_rpn_mk
   {n : ℕ} :
 -- imply
   IsOpenQuotientMap (Quotient.mk (antipodalSetoid n)) :=
 -- proof
-  ⟨Quot.mk_surjective, continuous_quot_mk, isOpenMap_rpn_mk n⟩
+  ⟨Quot.mk_surjective, continuous_quot_mk, isOpenMap_rpn_mk⟩
 
 end RealProjectiveSpace
 
@@ -61,7 +61,7 @@ namespace RealProjectiveSpace
 /--
 [isClosed_antipodal_rel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section17.lean)
 -/
-@[path]
+
 theorem isClosed_antipodal_rel
   {n : ℕ} :
 -- imply
@@ -88,14 +88,14 @@ namespace RealProjectiveSpace
 /--
 [rpn_t2Space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section17.lean)
 -/
-@[path]
+
 theorem rpn_t2Space
   {n : ℕ} :
 -- imply
   T2Space (RPn n) :=
 -- proof
-  (t2Space_iff_of_isOpenQuotientMap (isOpenQuotientMap_rpn_mk n)).mpr
-    (isClosed_antipodal_rel n)
+  (t2Space_iff_of_isOpenQuotientMap isOpenQuotientMap_rpn_mk).mpr
+    isClosed_antipodal_rel
 
 end RealProjectiveSpace
 

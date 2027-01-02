@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.Ising3D.Part3
 public import Theorem.StatisticalMechanics.Code.Exact3D.AnalyticBridgeTarget.Part3
 public import Theorem.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part17
 public import Theorem.StatisticalMechanics.Code.Exact3D.PowerLawBridge
@@ -24,7 +25,7 @@ namespace IsingMassPowerLawAnalyticRGToExponentTarget
 variable {C : RGCertificate Ising3DModel}
 
 
-noncomputable def toMassTarget
+@[expose] noncomputable def toMassTarget
     (T : IsingMassPowerLawAnalyticRGToExponentTarget C) :
     IsingMassAnalyticRGToExponentTarget C where
   δ := T.δ
@@ -48,7 +49,7 @@ noncomputable def toMassTarget
   length_scaling := fun β hβ => T.lengthScalingFromMass hβ
 
 
-noncomputable def toLengthTarget
+@[expose] noncomputable def toLengthTarget
     (T : IsingMassPowerLawAnalyticRGToExponentTarget C) :
     IsingAnalyticRGToExponentTarget C :=
   T.toMassTarget.toLengthTarget

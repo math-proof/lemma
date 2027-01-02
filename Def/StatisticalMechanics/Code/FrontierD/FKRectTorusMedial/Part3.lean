@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology.Part4
-public import Abbrev.StatisticalMechanics.Code.FrontierD.FKRectTorusMedial.Part2
+public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusMedial.Part2
+public import Abbrev.FKRectTorus.Type
 
 
 @[expose] public section

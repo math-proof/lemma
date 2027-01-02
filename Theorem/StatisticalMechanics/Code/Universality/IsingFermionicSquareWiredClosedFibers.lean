@@ -131,12 +131,14 @@ theorem fkIsingSquareWiredBondMate_bottom_east_counterclockwise
         (fkIsingSquareDartEndpoint n d, fkIsingSquareDartDirection n d,
           (fkIsingSquareSideCorner d.2).2)) hi
     cases i <;>
+      simp [fkIsingSquareWiredBoundaryEmbedding, fkIsingSquareWiredBoundaryDart] at hkey <;>
       simp [fkIsingSquareNextDirection,
         fkIsingSquareDirectionAvailable, fkIsingSquareMarkedA,
-        fkIsingSquareWiredBoundaryEmbedding,
-        fkIsingSquareWiredBoundaryDart, hn] at hkey
+        hn] at hkey
   rw [fkIsingSquareWiredBondMate_eq_of_notMem n hn _ hx hBx]
-  simp [fkIsingSquareBondMate, fkIsingSquareNextDirection,
+  simp only [fkIsingSquareBondMate, fkIsingSquareDirectionDart_endpoint,
+    fkIsingSquareDirectionDart_direction, fkIsingSquareDirectionDart_turn]
+  simp [fkIsingSquareNextDirection,
     fkIsingSquareDirectionAvailable, fkIsingSquareMarkedA, hn]
 
 theorem fkIsingSquareWiredBondMate_upper_south_counterclockwise
@@ -178,17 +180,19 @@ theorem fkIsingSquareWiredBondMate_upper_south_counterclockwise
         (fkIsingSquareDartEndpoint n d, fkIsingSquareDartDirection n d,
           (fkIsingSquareSideCorner d.2).2)) hi
     cases i <;>
+      simp [fkIsingSquareWiredBoundaryEmbedding, fkIsingSquareWiredBoundaryDart] at hkey <;>
       simp [fkIsingSquareNextDirection,
         fkIsingSquareDirectionAvailable,
         fkIsingSquareLeftVerticalUpper,
-        fkIsingSquareMarkedA, fkIsingSquareMarkedB,
-        fkIsingSquareWiredBoundaryEmbedding,
-        fkIsingSquareWiredBoundaryDart, hn] at hkey
+        fkIsingSquareMarkedA,
+        hn] at hkey
     have hcoord := congrArg (fun u : (fkSquareBoxPlanar n).V => u.1 1) hkey
     simp at hcoord
     omega
   rw [fkIsingSquareWiredBondMate_eq_of_notMem n hn _ hx hBx]
-  simp [fkIsingSquareBondMate, fkIsingSquareNextDirection,
+  simp only [fkIsingSquareBondMate, fkIsingSquareDirectionDart_endpoint,
+    fkIsingSquareDirectionDart_direction, fkIsingSquareDirectionDart_turn]
+  simp [fkIsingSquareNextDirection,
     fkIsingSquareDirectionAvailable, fkIsingSquareLeftVerticalUpper, hn]
 
 theorem fkIsingSquareWiredBondMate_upper_east_counterclockwise
@@ -240,13 +244,15 @@ theorem fkIsingSquareWiredBondMate_upper_east_counterclockwise
         (fkIsingSquareDartEndpoint n d, fkIsingSquareDartDirection n d,
           (fkIsingSquareSideCorner d.2).2)) hi
     cases i <;>
+      simp [fkIsingSquareWiredBoundaryEmbedding, fkIsingSquareWiredBoundaryDart] at hkey <;>
       simp [fkIsingSquareNextDirection,
         fkIsingSquareDirectionAvailable,
         fkIsingSquareLeftVerticalUpper,
-        fkIsingSquareWiredBoundaryEmbedding,
-        fkIsingSquareWiredBoundaryDart, hnorth] at hkey
+        hnorth] at hkey
   rw [fkIsingSquareWiredBondMate_eq_of_notMem n hn _ hx hBx]
-  simp [fkIsingSquareBondMate, fkIsingSquareNextDirection,
+  simp only [fkIsingSquareBondMate, fkIsingSquareDirectionDart_endpoint,
+    fkIsingSquareDirectionDart_direction, fkIsingSquareDirectionDart_turn]
+  simp [fkIsingSquareNextDirection,
     fkIsingSquareDirectionAvailable, fkIsingSquareLeftVerticalUpper, hnorth]
 
 theorem fkIsingSquareWiredCompleted_bond_reachable_mate
@@ -1080,6 +1086,7 @@ theorem fkIsingSquareWired_empty_primal_reachable_iff
   classical
   have hopen : openSub (fkSquareBoxPlanar n).G (FK.edgeSetConfig ∅) = ⊥ := by
     ext a b
+    rw [openSub_adj]
     simp [FK.edgeSetConfig]
   rw [hopen, bot_sup_eq, FKIsingDobrushinDomain.wiring,
     fkIsingSquareWiredDobrushinDomain]

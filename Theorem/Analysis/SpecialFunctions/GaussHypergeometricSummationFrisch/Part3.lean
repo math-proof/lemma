@@ -10,7 +10,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import Def.Analysis.SpecialFunctions.GaussHypergeometricSummationFrisch.Part2
+public import Theorem.Analysis.SpecialFunctions.GaussHypergeometricSummationFrisch.Part2
+public import Def.MetaMathlibExt.Real.Nat.Real.Real
 open Finset Filter Topology
 
 /-!

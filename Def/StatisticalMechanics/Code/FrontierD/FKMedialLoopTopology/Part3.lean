@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKLoopSixVertexLocalCorrespondence.Part5
-public import Abbrev.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology.Part2
+public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology.Part2
+public import Abbrev.FrontierD.Type.FKMedialLoopPairing.EvenTorus
 open SimpleGraph
 
 

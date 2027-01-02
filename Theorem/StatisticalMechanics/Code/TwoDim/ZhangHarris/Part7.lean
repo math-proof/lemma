@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part10
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangRotSymmetry
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangHarris.Part7
 public import Theorem.StatisticalMechanics.Code.Probability.InfiniteHarris.Part3
 public import Theorem.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part12
 public import Theorem.StatisticalMechanics.Code.Percolation.DctItem2.Part2

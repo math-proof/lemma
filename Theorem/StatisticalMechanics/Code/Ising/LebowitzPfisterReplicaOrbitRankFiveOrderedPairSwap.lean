@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOffdiagSwitching.Part2
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitAggregateMatching.Part7
 public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFiveOrderedPairSwap
 open Finset

@@ -1,7 +1,9 @@
 module
 
 public import Mathlib
-public import Abbrev.Analysis.MeasureTheory.Notation.Part3
+public import Instance.Analysis.MeasureTheory.Notation
+public import Abbrev.EuclideanSpace'1.Real
+public import Abbrev.Real.EuclideanSpace'1
 
 public section
 

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part10
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part13
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part17
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17
 public import Def.StatisticalMechanics.Code.Exact3D.Intervals.Part12
 public import Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part17
@@ -32,7 +35,7 @@ namespace BoundedPolymerCase
     (hdegree : c.degree ≤ maxDegree) (hrange : c.range ≤ maxRange) :
     ((ofLocalCoordinateAnchoredAt c ha hdiam hdegree hrange).degree : ℕ) =
       c.degree :=
-  rfl
+  by rfl
 
 @[simp] theorem ofLocalCoordinateAnchoredAt_range_val
     {d R maxDegree maxRange : ℕ}
@@ -42,7 +45,7 @@ namespace BoundedPolymerCase
     (hdegree : c.degree ≤ maxDegree) (hrange : c.range ≤ maxRange) :
     ((ofLocalCoordinateAnchoredAt c ha hdiam hdegree hrange).range : ℕ) =
       c.range :=
-  rfl
+  by rfl
 
 
 theorem toPolymerSupport_ofLocalCoordinateAnchoredAt

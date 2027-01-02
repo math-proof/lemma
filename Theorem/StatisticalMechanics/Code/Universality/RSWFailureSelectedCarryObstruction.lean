@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWSourceArcPlacement
+import all Def.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part3
+import all Def.StatisticalMechanics.Code.Universality.RSWArcBadPlacement.Part3
+import all Def.StatisticalMechanics.Code.Universality.RSWFailureSelectedCarryObstruction
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part87
+import all Def.StatisticalMechanics.Code.Universality.RSWSourceArcPlacement.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWSourceArcPlacement.Part3
+import all Def.StatisticalMechanics.Code.Universality.RSWWindingSideObstruction
 public import Theorem.StatisticalMechanics.Code.Universality.RSWSourceArcPlacement.Part5
 public import Def.StatisticalMechanics.Code.Universality.RSWFailureSelectedCarryObstruction
 open Function MeasureTheory Set

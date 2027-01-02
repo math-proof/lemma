@@ -101,7 +101,7 @@ private lemma main
       ([i < n - l ⊓ n] ((A[(i : ℕ) + l ⊓ n, (i + 1 : ℕ):(i + l ⊓ n + 1 : ℕ)] : Fin (l ⊓ n) → ℝ) + V'[(i : ℕ) + l ⊓ n] : Fin (l ⊓ n) → ℝ*)) :
       ℝ* ^ (n × l ⊓ n)) - (([i < n] (((A[i, (i + 1 - l : ℕ):(i : ℤ) + 1] : Fin (l ⊓ n ⊓ (i + 1)) → ℝ) + (V'[i, :(l ⊓ n ⊓ (i + 1) : ℕ)] : Fin (l ⊓ n ⊓ (i + 1)) → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  (((A + V : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  (((A + V : ℝ ^ (n × n)) : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0) * ∞).softmax ≈
     (Matrix.vstack
       ([i < l ⊓ n]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ*).exp ++ (0 : Fin (n - 1 - i) → ℝ*) : Fin n → ℝ*))
@@ -188,7 +188,7 @@ private lemma tf
       ([i < n + 1 - l ⊓ n] ((A[(i : ℕ) + l ⊓ n - 1, (i : ℕ):(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ) + V'[(i : ℕ) + l ⊓ n - 1] : Fin (l ⊓ n) → ℝ*)) :
       ℝ* ^ (n × l ⊓ n)) - (([i < n] (((A[i, (i + 1 - l ⊓ n : ℕ):(i : ℤ) + 1] : Fin (l ⊓ n ⊓ (i + 1)) → ℝ) + (V'[i, :(l ⊓ n ⊓ (i + 1) : ℕ)] : Fin (l ⊓ n ⊓ (i + 1)) → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  (((A + V : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  (((A + V : ℝ ^ (n × n)) : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0) * ∞).softmax ≈
     (Matrix.vstack
       ([i < l ⊓ n - 1]
         (((z[i]'(Fin.LtVal i))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ*).exp ++ (0 : Fin (n - i - 1) → ℝ*) : Fin n → ℝ*))
@@ -220,4 +220,4 @@ private lemma tf
 
 
 -- created on 2022-03-17
--- updated on 2026-12-22
+-- updated on 2027-01-02

@@ -1,8 +1,11 @@
 module
 public import Mathlib
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Abbrev.Analysis.Section_6_4.Part3
-public import Abbrev.Analysis.Section_9_1.Part3
+public import Abbrev.Analysis.Section_6_3
+public import Theorem.Analysis.Section_6_4.Part2
+public import Abbrev.Sequence.Prop.EReal
+public import Theorem.Analysis.Section_9_1.Part2
+public import Abbrev.Chapter9.Prop.SetReal.Real
 
 
 public section

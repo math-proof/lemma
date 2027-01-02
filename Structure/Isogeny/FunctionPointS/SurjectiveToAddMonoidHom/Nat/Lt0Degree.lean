@@ -21,7 +21,10 @@ public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.Algebra.Squarefree.Basic
-public import Abbrev.v1.Atlas.EllipticCurves.code.Isogenies.Part5
+public import Theorem.v1.Atlas.EllipticCurves.code.Isogenies
+public import Instance.Field.FunctionField
+public import Instance.IsFractionRing.CoordinateRing.FunctionField
+public import Abbrev.Field.Cardinal.Type.Type
 @[expose] public section
 open Polynomial
 open scoped Polynomial.Bivariate

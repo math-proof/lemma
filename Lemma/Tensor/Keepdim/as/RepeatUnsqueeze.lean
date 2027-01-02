@@ -1,6 +1,10 @@
 import Def.Data.Tensor.Unsqueeze
 import Def.Tensor.Tensor_Set.Nat.FinLength
-import Def.Data.Tensor.Utils
+import Instance.Data.Tensor.Tensor
+import Lemma.Nat.NotLt.is.Ge
+import Lemma.List.Lt_LengthInsertIdxEraseIdx.GtLength
+import Lemma.List.EqEraseIdx.LeLength
+import Def.Tensor_EraseIdx.Tensor
 import Lemma.Bool.SEqCast.of.Eq
 import Theorem.Data.Tensor.Functions
 open List Bool

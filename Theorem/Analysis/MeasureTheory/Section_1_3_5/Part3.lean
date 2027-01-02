@@ -2,6 +2,7 @@ module
 public import Theorem.Analysis.MeasureTheory.Section_1_3_4.Part7
 public import Mathlib.Topology.UrysohnsLemma
 public import Def.Analysis.MeasureTheory.Section_1_3_5.Part2
+public import Abbrev.Prop.SetEuclideanSpace'
 import all Def.Analysis.MeasureTheory.Section_1_3_5.Part2
 import all Def.Analysis.MeasureTheory.Section_1_3_5
 import all Theorem.Analysis.MeasureTheory.Section_1_3_5.Part2

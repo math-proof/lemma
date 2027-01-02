@@ -28,7 +28,7 @@ open StatMech.Percolation StatMech.Lattice StatMech.RSW.Box
 
 noncomputable section
 
-noncomputable def rlc_connectorOuterComponentMap {n : Int}
+@[expose] noncomputable def rlc_connectorOuterComponentMap {n : Int}
     (gamma : RlcRightDiagonalPath n) (gamma' : RlcLeftDiagonalPath n)
     (tau : ConfigSpace (Sym2 (RlcConnectorVertex n))) :
     (rlc_connectorOuterOpenGraph gamma gamma' tau).ConnectedComponent →

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.IsingAnalyticBridgeTarget
+import all Def.StatisticalMechanics.Code.Exact3D.IsingAnalyticBridgeTarget.Part3
+import all Def.StatisticalMechanics.Code.Exact3D.IsingAnalyticBridgeTarget.Part4
 public import Theorem.StatisticalMechanics.Code.Exact3D.AnalyticBridgeTarget.Part3
 public import Theorem.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part17
 public import Theorem.StatisticalMechanics.Code.Exact3D.PowerLawBridge

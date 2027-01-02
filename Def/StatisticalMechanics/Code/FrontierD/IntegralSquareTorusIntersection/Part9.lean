@@ -32,7 +32,7 @@ def DartListBalanced (l : List (ons_Dart L)) : Prop :=
       (l.map (fun d => pointMass (ons_dirStep L d.2 d.1) p)).sum
 
 
-def ofDartList (l : List (ons_Dart L)) (hbalanced : DartListBalanced l) :
+@[expose] def ofDartList (l : List (ons_Dart L)) (hbalanced : DartListBalanced l) :
     IntegralSquareTorusCycle L where
   horizontal p := (l.map (fun d => dartHorizontal d p)).sum
   vertical p := (l.map (fun d => dartVertical d p)).sum

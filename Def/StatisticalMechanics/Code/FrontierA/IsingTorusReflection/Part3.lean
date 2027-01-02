@@ -21,6 +21,7 @@ open StatMech.Ising
 
 variable {d k : Nat}
 
+@[expose]
 def isingTorusInLowerHalf (i : Fin d) (x : IsingDyadicTorus d k) : Prop :=
   (x i).val < 2 ^ (k + 1)
 

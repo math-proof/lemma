@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part56
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -44,7 +45,7 @@ theorem rlc_connectorInner_outerWeight_factorization {n : Int}
         FK.ocd_psiShift (rlc_connectorOuterDualGraph gamma gamma')
           (rlc_connectorInnerOuterVertex gamma gamma')
           (fun _ => False) psi p q := by
-  simpa [rlc_connectorInnerInducedWiring] using
+  simpa [rlc_connectorInnerInducedWiring] using!
     (FK.ocd_bcWeight_psiExt
       (Gin := rlc_connectorInnerGraph gamma gamma')
       (Gout := rlc_connectorOuterDualGraph gamma gamma')
@@ -70,7 +71,7 @@ theorem rlc_connectorInner_condProb_eq {n : Int}
           psi omega) =
       FK.bcProb (rlc_connectorInnerGraph gamma gamma')
         (rlc_connectorInnerInducedWiring gamma gamma' psi) p q omega := by
-  simpa [rlc_connectorInnerInducedWiring] using
+  simpa [rlc_connectorInnerInducedWiring] using!
     (FK.ocd_condBcProb_psiExt_eq_bcProb
       (Gin := rlc_connectorInnerGraph gamma gamma')
       (Gout := rlc_connectorOuterDualGraph gamma gamma')

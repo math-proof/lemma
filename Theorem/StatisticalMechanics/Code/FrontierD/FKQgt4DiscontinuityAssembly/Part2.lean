@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4DiscontinuityAssembly.Part2
+import all Def.StatisticalMechanics.Code.FK.TwoPointPositiveFull
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4CorrelationReduction
 public import Theorem.StatisticalMechanics.Code.FK.OrderTransition.Part2
 public import Theorem.StatisticalMechanics.Code.FK.TwoPointPositiveFull

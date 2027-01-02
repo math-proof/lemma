@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundary
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectMedialBoundaryWalk.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundary
 

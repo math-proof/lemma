@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeCubicalDualEquiv.Part5
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeCubicalDualGeometry
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeCubicalDualGeometry.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.Z2GaugeCubicalDualEquiv.Part5
 open scoped symmDiff

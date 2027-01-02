@@ -38,11 +38,11 @@ private lemma main
     cases d with
     | zero =>
       let Y := (Exp.exp X : NDArray α (n :: s))
-      have hk : ((Y.sum 0).keepdim (s := n :: s) (dim := 0)).get i = Y.sum 0 := by
-        have he := Select_0.as.Get.of.GtLength_0.ndarray (s := n :: s) (by simp) ((Y.sum 0).keepdim (dim := 0)) i
+      have hk : ((Y.sum 0).keepdim (s := n :: s) (d := 0)).get i = Y.sum 0 := by
+        have he := Select_0.as.Get.of.GtLength_0.ndarray (s := n :: s) (by simp) ((Y.sum 0).keepdim (d := 0)) i
         erw [EqSelectKeepdim.ndarray (s := n :: s) (d := ⟨0, by simp⟩) (Y.sum 0) i] at he
         exact (Eq.of.SEq he).symm
-      change Exp.exp ((X.get i).toTorch.data j) / (((Y.sum 0).keepdim (s := n :: s) (dim := 0)).get i).toTorch.data j =
+      change Exp.exp ((X.get i).toTorch.data j) / (((Y.sum 0).keepdim (s := n :: s) (d := 0)).get i).toTorch.data j =
         Exp.exp (X.toTorch.data (i, j)) / (fun k : Fin n => Exp.exp (X.toTorch.data (k, j))).sum
       rw [hk, entry, Sum_0.eq.Sum_Get.ndarray]
       change _ / (∑ k : Fin n, Y.get k).data (s.equivFin j) = _
@@ -62,3 +62,4 @@ private lemma main
 
 
 -- created on 2027-01-01
+-- updated on 2027-01-02

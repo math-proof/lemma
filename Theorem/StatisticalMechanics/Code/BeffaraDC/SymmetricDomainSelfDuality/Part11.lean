@@ -1,6 +1,5 @@
 module
 import all Abbrev.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality
-import all Abbrev.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part2
 import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part13
 import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part14
 import all Def.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part15

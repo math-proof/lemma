@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointWalk
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointVertex.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointVertex.Part9
+import all Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointWalk.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part9
 public import Theorem.StatisticalMechanics.Code.Universality.HexReturnUniqueness.Part3

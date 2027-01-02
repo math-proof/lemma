@@ -18,6 +18,8 @@ public import Abbrev.v1.Atlas.EllipticCurves.code.AlgebraicNumbers
 
 @[expose] public section
 
+open scoped NumberField
+
 namespace AlgebraicNumber
 
 /-- The ring of integers `𝓞 K` of a number field `K` is unique up to ring isomorphism:

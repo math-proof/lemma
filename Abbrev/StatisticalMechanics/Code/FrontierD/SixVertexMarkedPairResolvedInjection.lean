@@ -2,6 +2,7 @@ module
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairExplicitDecoration.Part8
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part11
 public import Instance.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairResolvedInjection
+public import Abbrev.FrontierD.Type.Nat.FinAddWidth_1.FinAddWidth_1.EvenTorus
 
 
 public section

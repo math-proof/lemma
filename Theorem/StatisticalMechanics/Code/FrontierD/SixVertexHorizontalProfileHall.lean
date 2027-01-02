@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalProfileAggregate.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalProfileAggregate.Part4
 public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalProfileHall
 open Finset

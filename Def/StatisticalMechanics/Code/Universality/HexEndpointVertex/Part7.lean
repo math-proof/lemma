@@ -25,7 +25,7 @@ open scoped BigOperators
 
 noncomputable section
 
-def anchoredLoopReverse : List ℤ → List ℤ
+@[expose] def anchoredLoopReverse : List ℤ → List ℤ
   | [] => []
   | t :: ts => (-t) :: loopReverse ts
 

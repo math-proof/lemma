@@ -40,7 +40,8 @@ public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM14.
 public import Theorem.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM16.FourierInversion
 public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM16.FourierTransform
 public import Theorem.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM16.Goal80_PlancherelND_Verification
-public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM17.FlowSymmetry.Part2
+public import Structure.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM17.FlowSymmetry
+public import Def.ODEFlow.Prop.MetricLagrangian
 public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM17.Lagrangian
 public import Def.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM17.Schrodinger
 public import Theorem.v1.Atlas.IntroductionToPartialDifferentialEquations.code.CM17.SchrodingerFundamentalND

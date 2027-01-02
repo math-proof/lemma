@@ -14,7 +14,8 @@ module
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Order.Hom.PowersetCard
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part2
+public import Abbrev.FrontierD.Type.EvenTorus.SixVertexConfiguration
+public import Abbrev.FrontierD.Type.Nat.SixVertexRow
 
 @[expose] public section
 

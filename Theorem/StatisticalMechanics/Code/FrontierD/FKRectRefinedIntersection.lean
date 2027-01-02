@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.IntegralSquareTorusIntersection.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.IntegralSquareTorusIntersection.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedInteractionCore.Part4
 public import Instance.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection
 open scoped BigOperators

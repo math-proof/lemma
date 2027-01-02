@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ClusterAdaptiveProjection.Part2
+import all Def.StatisticalMechanics.Code.FK.ClusterExplorationFreeBoundary
+import all Def.StatisticalMechanics.Code.FK.FKDisjointBoxDomainMarkov
 public import Theorem.StatisticalMechanics.Code.FK.ClusterExplorationFreeBoundary
 public import Theorem.StatisticalMechanics.Code.FK.FKDisjointBoxDomainMarkov.Part3
 public import Def.StatisticalMechanics.Code.FK.ClusterAdaptiveProjection.Part2

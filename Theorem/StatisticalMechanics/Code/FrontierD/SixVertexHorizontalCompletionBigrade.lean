@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCheckerHorizontalBigrade
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalCompletionBigrade.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLoopPairBigrade
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexCheckerHorizontalBigrade
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationPairBigrade.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalCompletionBigrade.Part2

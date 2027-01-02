@@ -17,7 +17,7 @@ private lemma main
   (h₀ : h[i] < (n - i) ⊓ u) :
 -- imply
   let z : ℝ* ^ (n × n) :=
-    ((A : ℝ* ^ (n × n)) + (((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
+    ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu) * ∞).softmax
   have : Fact (n - n ⊓ u + n ⊓ u = n) := ⟨Nat.sub_add_cancel inf_le_left⟩
   have : ∀ i : Fin (n ⊓ u), Fact (n ⊓ u - i + i = n ⊓ u) := fun i => ⟨Nat.sub_add_cancel (le_of_lt i.isLt)⟩
   have : ∀ i : Fin (n - n ⊓ u), Fact (Slice.length ⟨((i.val : ℕ) : ℤ), ((i.val : ℕ) : ℤ) + ((n ⊓ u : ℕ) : ℤ), 1⟩ n = n ⊓ u) := by
@@ -222,7 +222,7 @@ private lemma tf
   (h₀ : h[i] < (n - i) ⊓ u) :
 -- imply
   let z : ℝ* ^ (n × n) :=
-    ((A : ℝ* ^ (n × n)) + (((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
+    ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu) * ∞).softmax
   have : Fact (n - (u ⊓ n - 1) + (u ⊓ n - 1) = n) := ⟨by omega⟩
   have : ∀ i : Fin (n - (u ⊓ n - 1)), Fact (Slice.length ⟨i.val, ↑(i.val + u ⊓ n), 1⟩ n = u ⊓ n) := by
     intro i
@@ -307,4 +307,4 @@ private lemma tf
 
 
 -- created on 2022-01-05
--- updated on 2026-12-26
+-- updated on 2027-01-02

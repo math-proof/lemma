@@ -1,6 +1,5 @@
 module
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part3
-import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
 import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part2

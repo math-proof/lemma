@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part9
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part44
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part61
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part64
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -67,10 +72,7 @@ theorem rlc_connectorOuterConfig_agreesOff_of_outerActive {n : Int}
           apply (rlc_connectorOuterDualEdge_mem_innerRange_iff
             gamma gamma' f).2
           refine ⟨e, ?_⟩
-          calc
-            f.1 = ef.1 := heq
-            _ = (rlc_connectorInnerSourceEdge gamma gamma' e).1 :=
-              (congrArg Subtype.val he).symm
+          exact heq.trans (congrArg Subtype.val he).symm
         have hcoord := congrFun houter ⟨ef, hef⟩
         simp only [rlc_connectorOuterActiveOfSource,
           FK.restrictActive] at hcoord

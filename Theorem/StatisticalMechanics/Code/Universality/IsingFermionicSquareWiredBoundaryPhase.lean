@@ -100,7 +100,7 @@ theorem fkIsingSquareWiredBondTurn_modEq_directedTangent
   simpa [fkIsingSquareWiredDirectedTangentCode,
     fkIsingSquareWiredObservationCorrection,
     fkIsingSquareWiredCarrierTangentCode,
-    fkIsingSquareWiredSourceDart] using
+    fkIsingSquareWiredSourceDart, fkIsingSquareWiredBoundaryDart] using
       (fkIsingSquareWiredDirectedTangentCode_boundaryDart n hn .bottom)
 
 @[simp] theorem fkIsingSquareWiredDirectedTangentCode_terminal
@@ -120,7 +120,7 @@ theorem fkIsingSquareWiredBondTurn_modEq_directedTangent
     fkIsingSquareWiredCarrierTangentCode,
     fkIsingSquareWiredTerminalDart] at h ⊢
   rw [hturn] at h
-  simpa using h
+  simpa [hturn] using h
 
 set_option maxHeartbeats 800000 in
 

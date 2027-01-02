@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part23
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part20
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoAlignedSlotRoute.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoAlignedSlotRoute.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialUnitWindingSplitHall
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMedialCutAlignment.Part2

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.IsingRGCoordinateBridge
 public import Def.StatisticalMechanics.Code.Exact3D.IsingAnalyticBridgeTarget.Part17
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17
 public import Def.StatisticalMechanics.Code.Exact3D.IsingRGCoordinateBridge

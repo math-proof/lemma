@@ -21,7 +21,7 @@ open StatMech.Onsager
 
 noncomputable section
 
-def fkRectIntegralSquarePointMod (L : Nat) (p : Int × Int) :
+@[expose] def fkRectIntegralSquarePointMod (L : Nat) (p : Int × Int) :
     ZMod L × ZMod L :=
   ((p.1 : ZMod L), (p.2 : ZMod L))
 

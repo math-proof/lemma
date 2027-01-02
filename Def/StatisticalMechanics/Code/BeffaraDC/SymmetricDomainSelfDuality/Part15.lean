@@ -2,7 +2,8 @@ module
 public import Theorem.StatisticalMechanics.Code.BeffaraDC.AnnulusDefs.Part10
 public import Theorem.StatisticalMechanics.Code.BeffaraDC.PlanarFKDuality.Part6
 public import Theorem.StatisticalMechanics.Code.FK.MonoBC.Part4
-public import Abbrev.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part2
+public import Theorem.StatisticalMechanics.Code.BeffaraDC.SymmetricDomainSelfDuality.Part10
+public import Abbrev.SymmetricDomain.Type.Ne.Type.Type
 open Finset SimpleGraph
 open scoped BigOperators
 open StatMech.Lattice

@@ -1,9 +1,18 @@
 import Lemma.Tensor.Eq.is.All_EqGetS
 import Lemma.Tensor.EqGet1_1
 import Lemma.Tensor.EqGetStack
-import Def.Data.Tensor.Tril
+import Def.ListNat.SimeqSize_FinProd
+import Lean
+import Instance.Data.Tensor.Tensor
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.Stack.Unexpander
+import Def.Tensor.Unexpander
+import Lemma.List.EqCons_Tail.NeLength_0
+import Def.Tensor.Tensor.FunctionIntFunction_Bool.Int
 import Instance.Data.Nat.Nat
 import Def.FunctionFin_Tensor.Tensor_Cons
+import Def.Tensor.Tensor.Int
 open Tensor
 
 

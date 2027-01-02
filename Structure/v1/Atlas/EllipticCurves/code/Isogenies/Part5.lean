@@ -22,7 +22,8 @@ public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.Algebra.Squarefree.Basic
-public import Abbrev.v1.Atlas.EllipticCurves.code.Isogenies.Part4
+public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part7
+public import Abbrev.ProjectiveCurve.Type.Type
 public section
 
 open Polynomial

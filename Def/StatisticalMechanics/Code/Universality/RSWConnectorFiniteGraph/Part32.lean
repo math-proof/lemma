@@ -28,7 +28,7 @@ open StatMech.Percolation StatMech.Lattice StatMech.RSW.Box
 
 noncomputable section
 
-noncomputable def rlc_connectorOuterFaceProjection {n : Int}
+@[expose] noncomputable def rlc_connectorOuterFaceProjection {n : Int}
     (gamma : RlcRightDiagonalPath n) (gamma' : RlcLeftDiagonalPath n) :
     RlcConnectorOuterDualVertex gamma gamma' →
       Ising.kwg_Face (rlc_connectorAugmentedPlanarDomain gamma gamma')

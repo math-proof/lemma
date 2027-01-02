@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Theorem.Analysis.Section_5_1.Part9
-public import Abbrev.Analysis.Section_5_2.Part2
+public import Abbrev.Sequence.Prop.FunctionNatRat.FunctionNatRat.Equiv
 public import Theorem.Analysis.Section_4_3.Part2
 
 

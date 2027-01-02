@@ -30,7 +30,7 @@ noncomputable def clusterUnexploredPairEdges
     (Vin := ClusterUnexploredVertex G rho roots)
     (Subtype.val : ClusterUnexploredVertex G rho roots -> V)
 
-def clusterNoBoundary (_ : V) : Prop := False
+@[expose] def clusterNoBoundary (_ : V) : Prop := False
 
 end
 end StatMech.FK

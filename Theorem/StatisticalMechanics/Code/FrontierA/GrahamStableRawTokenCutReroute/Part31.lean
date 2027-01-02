@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part30
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part16
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part24
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity.Part5
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part30
@@ -53,7 +56,7 @@ theorem canonicalStableRawComponentSecondCollisionCharge_of_sourceDirectDisjoint
     let directCollision :=
       canonicalStableRawReferenceSourceSelfCollisionToDirectEmbedding
         ends m j k l zero hloop hjk hkl hk0 p hno component selfCollision
-    exact hdisjoint collision directCollision.1.2 directCollision.2
+    exact hdisjoint directCollision.1.1 directCollision.1.2 directCollision.2
   · intro collision old
     exact canonicalStableRawComponentReferenceSourceCollisionEmbedding_ne_firstRange
       ends m j k l zero hloop hjk hkl hk0 p hno component collision old

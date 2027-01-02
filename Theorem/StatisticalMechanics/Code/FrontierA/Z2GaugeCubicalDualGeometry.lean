@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeCubicalDualGeometry
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeCubicalWilson.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeMultibondAdapter.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.Z2GaugeCubicalDualGeometry

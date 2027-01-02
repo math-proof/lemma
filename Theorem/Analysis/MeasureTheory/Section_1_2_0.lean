@@ -3,6 +3,8 @@ public import Theorem.Analysis.MeasureTheory.Section_1_1_3.Part7
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Topology.Instances.Irrational
+public import Abbrev.Prop.SetEuclideanSpace'
+public import Abbrev.BoundedInterval.Real
 open BoundedInterval
 
 

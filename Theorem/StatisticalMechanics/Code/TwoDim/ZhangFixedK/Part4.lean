@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part4
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part6
 public import Def.StatisticalMechanics.Code.TwoDim.ZhangBKData.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.FrameChangeIso.Part8
 public import Theorem.StatisticalMechanics.Code.Universality.CrossingReflection.Part4
@@ -39,6 +41,7 @@ theorem zfk_connectedWithin_shiftRight_iff
     exact h.map (zfk_shiftRightHom N omega)
   · intro h
     have hm := h.map (zfk_shiftRightHomInv N omega)
+    unfold ConnectedWithin
     convert hm using 1 <;> apply Subtype.ext <;> simp [zfk_shiftRightHomInv] <;>
       apply funext <;> intro i <;> fin_cases i <;> rfl
 

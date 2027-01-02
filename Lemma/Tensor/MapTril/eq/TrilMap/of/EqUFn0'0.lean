@@ -1,5 +1,15 @@
 import Lemma.Tensor.MapMaskedFill.eq.MaskedFillMap.of.EqUFn0'0
-import Def.Data.Tensor.Tril
+import Def.ListNat.SimeqSize_FinProd
+import Lean
+import Instance.Data.Tensor.Tensor
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
+import Def.Stack.Unexpander
+import Def.Tensor.Unexpander
+import Lemma.List.EqCons_Tail.NeLength_0
+import Def.Tensor.Tensor.FunctionIntFunction_Bool.Int
+import Def.Tensor.Tensor.Int
 open Tensor
 
 

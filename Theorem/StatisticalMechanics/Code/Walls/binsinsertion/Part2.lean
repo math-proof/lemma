@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.binsinsertion
+import all Def.StatisticalMechanics.Code.Walls.bpt2corridors
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bcl2close.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bcorcorridors.Part5

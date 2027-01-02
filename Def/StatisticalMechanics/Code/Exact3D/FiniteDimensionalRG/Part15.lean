@@ -14,7 +14,7 @@ public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Exact3D.Certificate.Part6
 public import Theorem.StatisticalMechanics.Code.Exact3D.RGBridgeCriteria
 public import Theorem.StatisticalMechanics.Code.Exact3D.MatrixCertificate.Part6
-public import Abbrev.StatisticalMechanics.Code.Exact3D.FiniteDimensionalRG.Part3
+public import Abbrev.TwoCoordinateRGData.EffectiveHamiltonian
 
 @[expose] public section
 

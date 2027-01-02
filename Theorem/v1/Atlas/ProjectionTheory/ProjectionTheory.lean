@@ -89,7 +89,8 @@ public import Def.v1.Atlas.ProjectionTheory.code.DoubleCountingLower
 public import Def.v1.Atlas.ProjectionTheory.code.DoubleCountingReal.Part3
 public import Structure.v1.Atlas.ProjectionTheory.code.DoubleCountingRealCor
 public import Def.v1.Atlas.ProjectionTheory.code.DoubleCountingSimple
-public import Def.v1.Atlas.ProjectionTheory.code.EpsilonBadPairs.Part2
+public import Mathlib
+public import Def.BSG.Nat.Type.Real.Real.FinsetProd
 public import Structure.v1.Atlas.ProjectionTheory.code.EpsilonImprovement
 public import Theorem.v1.Atlas.ProjectionTheory.code.ErdosVolkmann
 public import Def.v1.Atlas.ProjectionTheory.code.EuclideanProjectionBound
@@ -113,7 +114,7 @@ public import Def.v1.Atlas.ProjectionTheory.code.HighFreqMultConv
 public import Theorem.v1.Atlas.ProjectionTheory.code.IncidenceLemma
 public import Def.v1.Atlas.ProjectionTheory.code.KeyLemmaBSG
 public import Theorem.v1.Atlas.ProjectionTheory.code.L2MixingSigma1
-public import Def.v1.Atlas.ProjectionTheory.code.LMWY.Part3
+public import Def.HomogeneousDynamics.Prop.Real.SpecialLinearGroupFin3Real_SL3Z
 public import Def.v1.Atlas.ProjectionTheory.code.LargeSieveAvg
 public import Def.v1.Atlas.ProjectionTheory.code.LargeSieveCorollary
 public import Def.v1.Atlas.ProjectionTheory.code.LargeSieveMultConv

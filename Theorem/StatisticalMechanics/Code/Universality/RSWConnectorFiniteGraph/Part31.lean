@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part29
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part44
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part31
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -80,7 +83,7 @@ theorem rlc_connectorOuterFaceProjection_edge {n : Int}
     simpa [rlc_connectorOuterTargetVertex,
       rlc_connectorOuterFaceProjection,
       rlc_connectorReflectedDualEdge, Ising.kwg_dualEnds,
-      Sym2.map_map] using hmapped
+      Sym2.map_map] using! hmapped
   · simp [rlc_connectorOuterPort,
       rlc_connectorOuterFaceProjection, Ising.kwg_dualEnds,
       BeffaraDC.pfdFace]

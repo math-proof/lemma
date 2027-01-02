@@ -507,7 +507,11 @@ public import Def.v1.Atlas.Buildings.code.SphericalBuilding.FinsetGapCorresponde
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLn.Part3
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnApartmentIsoUnconditional.Part2
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnB0Cascade
-public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnBaseFlag.Part3
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Def.GLnBuilding.BaseFlagHyp.Nat.Type
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnBuildingInstance
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnChainRefinement.Part2
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnCommonApartment

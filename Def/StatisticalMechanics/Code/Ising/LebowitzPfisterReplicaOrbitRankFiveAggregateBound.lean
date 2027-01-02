@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitAggregateMatching.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitAggregateMatching.Part7
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFiveAggregateFiber.Part4
 public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFiveAggregateBound.Part2
@@ -33,7 +35,7 @@ noncomputable def lpReplicaOffdiagRankFiveCrossTraceFiberEmbedding
   classical
   apply Classical.choice
   apply Function.Embedding.nonempty_of_card_le
-  simpa only [Fintype.card_coe] using
+  simpa only [Fintype.card_coe, Fintype.card_fin] using
     (lpReplicaOffdiagDecoratedSourceCrossTraceFiber_rank_five_card_le_four
       G sites hsite hij q hcard u)
 

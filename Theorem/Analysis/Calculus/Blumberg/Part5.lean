@@ -15,7 +15,8 @@ public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.UniformSpace.Uniformizable
-public import Def.Analysis.Calculus.Blumberg.Part4
+public import Theorem.Analysis.Calculus.Blumberg.Part4
+public import Def.MetaMathlibExt.Prop.ProdFinsetS.FunctionRealS
 
 
 public section

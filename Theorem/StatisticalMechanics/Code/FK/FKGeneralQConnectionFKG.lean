@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part7
+import all Def.StatisticalMechanics.Code.Lattice.Clusters
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangBKData.Part2
+import all Def.StatisticalMechanics.Code.FK.TwoPointInfinite.Part3
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part6
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part5
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part2
+import all Def.StatisticalMechanics.Code.FK.InfiniteVolume.Part5
 public import Theorem.StatisticalMechanics.Code.FK.FKGeneralQInfiniteFKG
 public import Def.StatisticalMechanics.Code.TwoDim.ZhangBKData.Part6
 public import Theorem.StatisticalMechanics.Code.FrontierB.BoxGraphPath.Part2
@@ -70,11 +78,11 @@ theorem connectedWithinBox_eq_boxConnEvent
   constructor
   · rintro ⟨hx', hy', hconn⟩
     simpa [ConnectedWithin, openSubgraphInduce, openSubgraph,
-      openSub, boxGraph, boxRestrict] using hconn
+      openSub, boxGraph, boxRestrict] using! hconn
   · intro hconn
     refine ⟨hx, hy, ?_⟩
     simpa [ConnectedWithin, openSubgraphInduce, openSubgraph,
-      openSub, boxGraph, boxRestrict] using hconn
+      openSub, boxGraph, boxRestrict] using! hconn
 
 
 theorem fkgq_freeInfiniteVolume_boxConnEvent_pos
@@ -101,7 +109,7 @@ theorem fkgq_freeInfiniteVolume_boxConnEvent_pos
       (nhds ((freeInfiniteVolume d hp hp1
         (zero_lt_one.trans_le hq) : Measure _).real
           (boxConnEvent d n x y))) := by
-    simpa [Nat.add_comm] using hlim.comp (tendsto_add_atTop_nat n)
+    simpa [Nat.add_comm] using! hlim.comp (tendsto_add_atTop_nat n)
   have hlower : f n <=
       (freeInfiniteVolume d hp hp1
         (zero_lt_one.trans_le hq) : Measure _).real

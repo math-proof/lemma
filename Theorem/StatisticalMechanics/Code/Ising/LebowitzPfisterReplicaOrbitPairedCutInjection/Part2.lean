@@ -1,4 +1,16 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitComponent.Part7
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPairedCutInjection
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitSequentialExchange.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaSeamCrossing
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitSequentialExchange.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPairedCutMatching
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part7
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part20
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaBalancedOrbit
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part8
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPairedCutHallExact
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitExactTagProjection
@@ -300,9 +312,10 @@ theorem lpReplica_even_card_half_symmDiff_reflect_inter_leftSide
       XL ∆ YR := by
     ext x
     rcases x with (x | b)
-    · rcases x with x | x <;>
+    · have hleftApply (a : V) : lpReplicaCurrentLeftEmbedding a = Sum.inl (Sum.inl a) := rfl
+      rcases x with x | x <;>
         simp [L, XL, XR, YR, Finset.mem_symmDiff,
-          lpReplicaCurrentLeftSide, lpReplicaCurrentLeftEmbedding,
+          lpReplicaCurrentLeftSide, hleftApply,
           lpReplicaCurrentGhost0, hsymm]
     · cases b <;>
         simp [L, XL, XR, YR, Finset.mem_symmDiff,

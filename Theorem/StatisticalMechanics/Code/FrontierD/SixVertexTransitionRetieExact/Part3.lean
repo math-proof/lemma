@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexTransitionRetieExact
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoAlignedSlotRoute.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexTransitionRetieExact.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoAlignedSlotRoute.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part20
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoAlignedSlotRoute.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialUnitWindingSplitHall
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMedialCutAlignment.Part2

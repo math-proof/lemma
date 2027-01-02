@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.FKAnalyticBridgeTarget
+import all Def.StatisticalMechanics.Code.Exact3D.FKAnalyticBridgeTarget.Part4
+import all Def.StatisticalMechanics.Code.Exact3D.FKAnalyticBridgeTarget.Part5
+import all Def.StatisticalMechanics.Code.Exact3D.FKAnalyticBridgeTarget.Part6
+import all Def.StatisticalMechanics.Code.Exact3D.FKAnalyticBridgeTarget.Part7
+import all Def.StatisticalMechanics.Code.Exact3D.FKAnalyticBridgeTarget.Part8
+import all Def.StatisticalMechanics.Code.Exact3D.FKAnalyticBridgeTarget.Part9
 public import Theorem.StatisticalMechanics.Code.Exact3D.FKReparameterization.Part5
 public import Theorem.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part17
 public import Def.StatisticalMechanics.Code.Exact3D.FKAnalyticBridgeTarget.Part9

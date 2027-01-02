@@ -31,9 +31,8 @@ def sixVertexMarkedSectorConfigurationEquivRowCycle
   invFun rows :=
     ⟨(svTorusRowsEquiv T).symm rows.1,
       (sixVertexIceRule_iff_horizontalRowTransitions
-        ((svTorusRowsEquiv T).symm rows.1)).mpr (by
-          simpa using rows.2.1),
-      by simpa [svTorusVerticalRows] using rows.2.2⟩
+        ((svTorusRowsEquiv T).symm rows.1)).mpr rows.2.1,
+      rows.2.2⟩
   left_inv omega := by
     apply Subtype.ext
     exact (svTorusRowsEquiv T).symm_apply_apply omega.1

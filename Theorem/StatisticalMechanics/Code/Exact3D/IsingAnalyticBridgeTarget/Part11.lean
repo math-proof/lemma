@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.IsingAnalyticBridgeTarget.Part9
 public import Theorem.StatisticalMechanics.Code.Exact3D.AnalyticBridgeTarget.Part3
 public import Theorem.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part17
 public import Theorem.StatisticalMechanics.Code.Exact3D.PowerLawBridge
@@ -27,7 +28,7 @@ variable {C : RGCertificate Ising3DModel}
 @[simp] theorem toPlusLengthTarget_correlationLength
     (T : FreeAnalyticRGToPlusExponentTarget C) :
     T.toPlusLengthTarget.correlationLength = T.correlationLength :=
-  rfl
+  by rfl
 
 
 theorem rgToExponentBridge

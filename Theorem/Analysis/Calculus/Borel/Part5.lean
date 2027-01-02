@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Compactness.DeltaGeneratedSpace
 public import Mathlib.Topology.UniformSpace.Uniformizable
-public import Def.Analysis.Calculus.Borel.Part5
+public import Def.Borel.Real.Nat.Nat.FunctionNatReal
 
 
 public section

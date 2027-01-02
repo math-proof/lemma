@@ -1,4 +1,21 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part10
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part11
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part6
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaBalancedOrbit.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part17
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part18
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part20
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part7
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitMultiplicityClass
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFour
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPooledTraceFiber.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitExactTagSlotMove
@@ -369,7 +386,7 @@ theorem lpReplicaOffdiagDecoratedSource_rank_five_saturated_rowMask_eq_univ
   simpa only [lpReplicaOffdiagDecoratedSourceSlotState,
     lpReplicaOrientedFourColorSlotState,
     lpReplicaOrbitFourColorSlotStateOfTag, Equiv.apply_symm_apply,
-    Equiv.symm_apply_apply, iff_true] using congrArg Prod.fst hc'
+    Equiv.symm_apply_apply, iff_true] using! congrArg Prod.fst hc'
 
 
 theorem lpReplicaOffdiagDecoratedSource_rank_five_saturated_eq_of_crossTrace_eq
@@ -1004,7 +1021,7 @@ theorem lpReplicaOffdiagDecoratedSource_rank_five_crossTrace_edge_injOn_active
                   lpReplicaCurrentGhost1) q z)) ca
     simpa only [state, lpReplicaOffdiagDecoratedSourceSlotState,
       lpReplicaOrientedFourColorSlotState, ca, E,
-      Equiv.apply_symm_apply] using h
+      Equiv.apply_symm_apply] using! h
   have hxnorm := lpReplicaOrbitFourColorSlotEdge_crossToggle_of_mem
     G sites q (lpReplicaOrbitFourColorSlotRowMask G sites q state)
       state x hxmask

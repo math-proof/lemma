@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedSupportInteraction
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialCheckerboard
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurnWalk
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnGeometry
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundary
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnGeometry.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedEdgeCenterClass
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurnWalk.Part2
@@ -326,8 +336,7 @@ theorem fkRectRefinedBoundaryStep_point
         (fkRectRefinedDartPoint c d.2).2 +
           2 * StatMech.Onsager.ons_dirExponentY
             (fkMedialStrandDirection pairing d)) := by
-  rw [show (fkMedialBoundaryStep pairing d).2 =
-      (fkMedialBondMate T (fkMedialLocalMate pairing d)).2 by rfl]
+  rw [fkMedialBoundaryStep_apply]
   rw [fkRectRefinedDartPoint_bondMate T c
     (fkMedialLocalMate pairing d)]
   exact fkRectRefinedDartPoint_localMate_eq_add_two_step pairing d c

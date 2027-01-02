@@ -6,7 +6,8 @@ module
 public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 public import Mathlib.NumberTheory.Harmonic.Bounds
 public import Mathlib.Tactic.NormNum.Parity
-public import Def.Analysis.SpecialFunctions.Part1Ch8Entry16EulerConstantSeries.Part3
+public import Theorem.Analysis.SpecialFunctions.Part1Ch8Entry16EulerConstantSeries.Part2
+public import Def.Entry16Eulerconstantseries.FunctionNatReal
 
 /-!
 # Ramanujan's Notebooks, Part I, Chapter 8

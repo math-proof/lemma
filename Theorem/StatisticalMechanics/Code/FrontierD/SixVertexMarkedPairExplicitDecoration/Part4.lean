@@ -2,6 +2,7 @@ module
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairExplicitDecoration.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairExplicitDecoration.Part3
+public import Abbrev.FrontierD.Type.SixVertexArrows.SixVertexArrows
 open Finset
 
 

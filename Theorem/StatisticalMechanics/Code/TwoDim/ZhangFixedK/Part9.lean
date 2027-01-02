@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part5
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part6
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part7
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part9
 public import Def.StatisticalMechanics.Code.TwoDim.ZhangBKData.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.FrameChangeIso.Part8
 public import Theorem.StatisticalMechanics.Code.Universality.CrossingReflection.Part4

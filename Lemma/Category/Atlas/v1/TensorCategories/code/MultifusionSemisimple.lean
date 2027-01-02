@@ -1,6 +1,16 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TensorCategories.code.MultifusionSemisimple.Part2
+import Theorem.v1.Atlas.TensorCategories.code.StarAlgebra
+import Theorem.Category.Atlas.v1.TensorCategories.code.StarAlgebra
+import Theorem.Category.Atlas.v1.TensorCategories.code.BasedRings
+import Abbrev.v1.Atlas.TensorCategories.code.BasedRings
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Instance.Ring.MfGrRingOfC
+import Instance.SMul.Complex.MfGrRingOfC
+import Instance.StarRing.MfGrRingOfC
+import Instance.StarModule.Complex.MfGrRingOfC
+import Instance.FiniteDimensional.Complex.MfGrRingOfC
+import Def.MfGrRingOfC.FunctionMfGrRingOfC_Complex
 open Finset Complex MultifusionRingDef MultifusionRingDef.MfGrRingOfC
 
 

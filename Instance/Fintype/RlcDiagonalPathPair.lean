@@ -10,7 +10,8 @@ public import Theorem.StatisticalMechanics.Code.Lattice.StraightWalk.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.CrossingTranslationInvariance.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part13
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
-public import Abbrev.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part5
+public import Theorem.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part24
+public import Abbrev.Universality.Type.Int
 open Function MeasureTheory Set
 open scoped ENNReal NNReal BigOperators
 

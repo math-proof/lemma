@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Probability.HolleyFKG
 public import Theorem.StatisticalMechanics.Code.Probability.HolleyFKG.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FKG
 public import Theorem.StatisticalMechanics.Code.Inequalities.IncreasingEvent.Part2

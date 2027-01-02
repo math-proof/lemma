@@ -1,4 +1,22 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedMatching.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part7
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part16
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part20
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedMatching.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedSecondTransfer.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedSourceTrace
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part10
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaBalancedOrbit.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part3
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFour
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPooledTraceFiber.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitExactTagSlotMove
@@ -83,9 +101,9 @@ theorem lpReplicaOffdiagDecoratedSource_rank_five_saturated_target_of_iSeam
     G sites m B d.1 d.2 c hcurrent
   have hcends : E c = s(lpReplicaCurrentLeft sites i,
       lpReplicaCurrentRight sites i) := by
-    simpa only [E, m, StatMech.Sharpness.FluxEdgeCopy.endsM] using hc
+    simpa only [E, m, StatMech.Sharpness.FluxEdgeCopy.endsM] using! hc
   have hsingle : StatMech.Sharpness.RandomCurrent.sources E {c} = Si := by
-    simpa only [Si, lpMatchingSeamSource] using
+    simpa only [Si, lpMatchingSeamSource] using!
       randomCurrent_sources_singleton_of_ends_eq E c (by
         simp [lpReplicaCurrentLeft, lpReplicaCurrentRight]) hcends
   have hfalseSource : StatMech.Sharpness.RandomCurrent.sources E

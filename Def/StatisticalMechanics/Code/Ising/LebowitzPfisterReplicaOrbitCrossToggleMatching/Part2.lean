@@ -23,7 +23,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-noncomputable def lpReplicaOffdiagDecoratedTargetBranchedSlotState
+@[expose] noncomputable def lpReplicaOffdiagDecoratedTargetBranchedSlotState
     (G : SimpleGraph V) (sites : I -> V) (i j : I)
     (q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat) :
     LPReplicaOffdiagDecoratedTarget G sites i j q ->

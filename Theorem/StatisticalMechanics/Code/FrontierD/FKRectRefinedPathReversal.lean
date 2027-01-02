@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.IntegralSquareTorusIntersection.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedPathReversal
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundaryRepeatedVisits
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedPathReversal
 

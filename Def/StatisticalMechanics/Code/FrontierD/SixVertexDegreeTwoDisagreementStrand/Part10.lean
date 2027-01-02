@@ -5,7 +5,8 @@ public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusMedial.Part5
 public import Mathlib.Algebra.Group.End
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
 public import Mathlib.GroupTheory.Perm.Cycle.Factors
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part4
+public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoDisagreementStrand.Part8
+public import Abbrev.FrontierD.Type.SixVertexArrows.SixVertexArrows
 open Finset
 
 

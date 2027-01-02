@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationPhysicalPairedBranch
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface
 public import Theorem.StatisticalMechanics.Code.FrontierD.FiniteTwoBranchWeightedTransport
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairTotalCMonotone.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationPhysicalPairedBranch

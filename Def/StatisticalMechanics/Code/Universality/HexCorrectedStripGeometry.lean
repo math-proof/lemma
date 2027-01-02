@@ -18,6 +18,7 @@ open Complex HexWalk
 
 noncomputable section
 
+@[expose]
 def hexCSInStrip (T L : ℕ) (c : HexAWCoord) : Prop :=
   0 ≤ hexAWBookRe2 c ∧ hexAWBookRe2 c ≤ 3 * T ∧
     c.i ≤ L ∧ c.j ≤ L

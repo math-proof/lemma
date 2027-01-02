@@ -13,7 +13,8 @@ public import Mathlib.Analysis.Normed.Module.WeakDual
 public import Mathlib.Data.List.GetD
 public import Mathlib.Basic.Real.Sign
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
-public import Def.Analysis.NormedSpace.KreinSmulian.Part4
+public import Theorem.Analysis.NormedSpace.KreinSmulian.Part3
+public import Def.BanachSpaceWanted.ProdNatSReal.ProdNatS
 
 @[expose] public section
 

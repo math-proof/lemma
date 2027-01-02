@@ -1,3 +1,4 @@
+import Instance.Coe.Type.FunctionFin1
 import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 import Lemma.Random.IsHiddenMarkovPrPi.IsDiscreteHMMPi
 import Lemma.Random.Sum.eq.Prob
@@ -26,7 +27,7 @@ import Theorem.GetElem.EqGet.Nat.FunctionNat
 set_option maxHeartbeats 999999
 set_option synthInstance.maxHeartbeats 800000
 open MeasureTheory Measure Random ENNReal.ToRealCoe Fin IsDiscreteHMM Fun
-open scoped Matrix
+open scoped Matrix FinSingleton
 
 
 /--
@@ -48,7 +49,6 @@ private lemma main
   {G : Y → Y → ℝ}
 -- given
   (h₀ : IsDiscreteHMM π x y)
-  (h_py : ∀ i : ℕ, SinglePSpace π y[i])
   (h_pyy : ∀ i j : ℕ, SinglePSpace π (y[i], y[j]))
   (h₁ : ∀ «\sf{y}» : ℕ → Y,
     ℙ[π](x[:n] = «\sf{x}»[:n] ∧ y[:n] = «\sf{y}»[:n]) > 0)
@@ -60,7 +60,7 @@ private lemma main
     G «\sf{y}»[i + 1] «\sf{y}»[i] = (ℙ[π](y[i + 1] = «\sf{y}»[i + 1] | y[i] = «\sf{y}»[i]) : ℝ).log) :
 -- imply
   have : SinglePSpace π (y[:n], x[:n]) := PSpace_Joint.comm (π := π) (x := x[:n]) (y := y[:n]) inferInstance
-  let z (t : ℕ) (yₜ : Y) : ℝ := ∑ «\sf{y}» : Fin t → Y, (s t («\sf{y}» ++ ![yₜ])).exp
+  let z (t : ℕ) (yₜ : Y) : ℝ := ∑ «\sf{y}» : Fin t → Y, (s t («\sf{y}» ++ (yₜ : Fin 1 → Y))).exp
   let x' (t : ℕ) (yₜ : Y) : ℝ := (z[t] yₜ).log
   have : Coe (FunSlice.Out Y ⟨0, ↑n, 1⟩) (Fin (n - 1 + 1) → Y) :=
     ⟨fun v => (v : Fin n → Y) ∘ Fin.cast (Nat.sub_add_cancel (Nat.pos_of_ne_zero (NeZero.ne n)))⟩
@@ -77,7 +77,7 @@ private lemma main
   simp only [Nat.add_sub_cancel]
   replace hYX : SinglePSpace π (y[:m + 1], x[:m + 1]) := hYX
   have : ∀ k : ℕ, SinglePSpace π (x[:k], y[:k]) := fun k => inferInstance
-  have := h_py
+  have : ∀ i : ℕ, SinglePSpace π y[i] := fun i => SinglePSpace.of.SinglePSpace.fst (h_pyy i i)
   have := h_pyy
   have hpos := h₁
   have h₃' : ∀ (t : ℕ) (yₜ : Y), e[t] yₜ = (ℙ[π](x[t] = «\sf{x}»[t] | y[t] = yₜ) : ℝ).log := fun t yₜ => by
@@ -136,11 +136,11 @@ private lemma main
     IsHiddenMarkovPrPi.IsDiscreteHMMPi h₀
   have hFac := IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi (P := P) hPr hPdef
   have hs : ∀ (t : ℕ) (ys : Fin t → Y) (b : Y),
-      s t (ys ++ ![b]) = (P[t] (fun i => if h : i < t then ys ⟨i, h⟩ else b)).log := by
+      s t (ys ++ (b : Fin 1 → Y)) = (P[t] (fun i => if h : i < t then ys ⟨i, h⟩ else b)).log := by
     intro t ys b
     have hp : ((fun i : ℕ => if h : i < t then ys ⟨i, h⟩ else b)[:(t + 1 : ℕ)] : Fin (t + 1) → Y) =
-        ys ++ ![b] := by
-      refine Eq.trans ?_ (Fin.append_right_eq_snoc ys ![b]).symm
+        ys ++ (b : Fin 1 → Y) := by
+      refine Eq.trans ?_ (Fin.append_right_eq_snoc ys (b : Fin 1 → Y)).symm
       funext i
       change (if h : i.val < t then ys ⟨i.val, h⟩ else b) = Fin.snoc (α := fun _ => Y) ys b i
       refine Fin.lastCases ?_ (fun j => ?_) i
@@ -235,4 +235,4 @@ private lemma main
 
 
 -- created on 2018-12-21
--- updated on 2027-01-01
+-- updated on 2027-01-02

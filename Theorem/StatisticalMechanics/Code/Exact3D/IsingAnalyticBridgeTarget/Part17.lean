@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.IsingAnalyticBridgeTarget.Part12
+import all Def.StatisticalMechanics.Code.Exact3D.IsingAnalyticBridgeTarget.Part15
 public import Theorem.StatisticalMechanics.Code.Exact3D.AnalyticBridgeTarget.Part3
 public import Theorem.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part17
 public import Theorem.StatisticalMechanics.Code.Exact3D.PowerLawBridge
@@ -27,17 +29,17 @@ variable {C : RGCertificate Ising3DModel}
 @[simp] theorem toFreeMassTarget_toFreeLengthTarget
     (T : FreeMassPowerLawToPlusAnalyticRGToExponentTarget C) :
     T.toFreeMassTarget.toFreeLengthTarget = T.toFreeLengthTarget :=
-  rfl
+  by rfl
 
 @[simp] theorem toFreeMassTarget_toPlusMassTarget
     (T : FreeMassPowerLawToPlusAnalyticRGToExponentTarget C) :
     T.toFreeMassTarget.toPlusMassTarget = T.toPlusMassTarget :=
-  rfl
+  by rfl
 
 @[simp] theorem toPlusMassTarget_toLengthTarget
     (T : FreeMassPowerLawToPlusAnalyticRGToExponentTarget C) :
     T.toPlusMassTarget.toLengthTarget = T.toPlusLengthTarget :=
-  rfl
+  by rfl
 
 
 theorem rgToExponentBridge

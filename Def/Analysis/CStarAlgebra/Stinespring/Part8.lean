@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 public import Theorem.Analysis.CStarAlgebra.Stinespring.Part6
 
 
-public section
+@[expose] public section
 
 /-
 Authors: Adam Kiezun, Muse Spark 1.3, @toskua, Avocado

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectEssentialClusterBoundary.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectMedialBoundaryWalk.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectMedialClusterBoundary.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusNetMonotonicity

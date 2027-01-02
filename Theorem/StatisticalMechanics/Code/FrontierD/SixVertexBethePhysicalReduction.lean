@@ -1,5 +1,4 @@
 module
-import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalReduction
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheScattering.Part2
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheSymmetricProduct

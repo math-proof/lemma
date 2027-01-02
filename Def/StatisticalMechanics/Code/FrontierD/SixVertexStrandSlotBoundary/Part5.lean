@@ -18,7 +18,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
-noncomputable def fkColoredLayeredStrandSlotBoundaryPerm
+@[expose] noncomputable def fkColoredLayeredStrandSlotBoundaryPerm
     {T : EvenTorus} (pairing : Bool -> FKMedialLoopPairing T) :
     Equiv.Perm (FKLayeredStrandSlot T) where
   toFun slot :=

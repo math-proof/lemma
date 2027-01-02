@@ -110,7 +110,13 @@ public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.Pe
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.Shearer
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.ShearerChainRule
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.ShearerCombinatorial
-public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.ShearerCovering.Part2
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Bipartite
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Finset.Card
+public import Def.BipartiteDoubleCover.Nat.SimpleGraph
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.ShearerEntropy
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.Sidorenko.Part2
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter10.SteinerTriple

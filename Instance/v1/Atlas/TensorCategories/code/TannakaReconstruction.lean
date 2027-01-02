@@ -23,7 +23,16 @@ public import Mathlib.RingTheory.Bialgebra.Basic
 public import Mathlib.RingTheory.Coalgebra.Basic
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
-public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
+public import Mathlib.CategoryTheory.Functor.EpiMono
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.CategoryTheory.Monoidal.Preadditive
+public import Mathlib.CategoryTheory.Monoidal.Linear
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
+public import Mathlib.CategoryTheory.Linear.FunctorCategory
+public import Structure.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part3
 public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Def.v1.Atlas.TensorCategories.code.TannakaReconstruction
 

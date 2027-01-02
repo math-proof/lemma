@@ -22,7 +22,7 @@ open scoped BigOperators
 
 noncomputable section
 
-def hexAWDomainInteriorPairing (T L : ℕ) (hT : 0 < T)
+@[expose] def hexAWDomainInteriorPairing (T L : ℕ) (hT : 0 < T)
     (hlocal : HexAWLocalRelation T L hT) :
     (hexAWDomain T L hT hlocal).InteriorPairing :=
   hexAWInteriorPairingOfDomain (hexAWDomain T L hT hlocal)

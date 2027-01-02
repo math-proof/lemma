@@ -49,7 +49,16 @@ public import Theorem.v1.Atlas.AlgebraNotes.code.CommutativeAlgebra
 public import Theorem.v1.Atlas.AlgebraNotes.code.CommutativeAlgebraFacts
 public import Theorem.v1.Atlas.AlgebraNotes.code.CommutativeAlgebraGoals
 public import Def.v1.Atlas.AlgebraNotes.code.CorrespondenceTheorem
-public import Def.v1.Atlas.AlgebraNotes.code.DehnInvariant.Part2
+public import Mathlib.Topology.Instances.AddCircle.Defs
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Quotient.Defs
+public import Mathlib.NumberTheory.Real.Irrational
+public import Def.DehnInvariant.DehnGroup.ListEdge
+public import Def.DehnInvariant.Real
+public import Def.DehnInvariant.FunctionAddCircleMul2PiReal.Eq_0.FunctionRealS
 public import Def.v1.Atlas.AlgebraNotes.code.Diagonalization
 public import Def.v1.Atlas.AlgebraNotes.code.DiscreteGroups
 public import Theorem.v1.Atlas.AlgebraNotes.code.DomainHierarchy

@@ -1,5 +1,4 @@
 module
-import all Abbrev.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part2
 import all Def.StatisticalMechanics.Code.Sharpness.BackbonePropsFull
 import all Def.StatisticalMechanics.Code.Sharpness.BackbonePropsFull.Part2
 public import Mathlib

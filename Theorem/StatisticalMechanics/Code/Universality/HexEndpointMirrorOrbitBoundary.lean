@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointMirrorOrbitBoundary
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthBoundaryWinding
 public import Theorem.StatisticalMechanics.Code.Universality.HexAllWidthBoundaryWinding.Part4
 public import Def.StatisticalMechanics.Code.Universality.HexEndpointMirrorOrbitBoundary
 

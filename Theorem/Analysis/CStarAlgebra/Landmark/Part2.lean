@@ -13,7 +13,7 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.Normed.Lp.lpHolder
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Tactic.Positivity
-public import Def.Analysis.CStarAlgebra.Landmark.Part2
+public import Def.LandmarkWanted.Function.Type
 
 public section
 

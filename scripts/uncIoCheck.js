@@ -16,7 +16,7 @@
  *      (the directory above `scripts/`), falling back to `\\wsl.localhost\<WSL_DISTRO_NAME>`
  *      — so no distro name is hardcoded and no path is built by hand.
  *   2. That the repository is readable and writable from the WSL side: it reads AGENTS.md,
- *      creates `tmp/scripts_work/unc.roundtrip.<UTC stamp>.<pid>.<hex>.txt` holding
+ *      creates `tmp/scripts/unc.roundtrip.<UTC stamp>.<pid>.<hex>.txt` holding
  *      "hello", replaces it with "world", reads it back, then deletes only the file this
  *      run created. The name is opened with O_EXCL, so an existing file is never
  *      clobbered and re-running is safe. Nothing is left behind.
@@ -25,7 +25,7 @@
  * What it prints for you but cannot do itself (only the agent's native tools can):
  *   The exact UNC paths to paste into your own Read and Edit tools —
  *   `\\wsl.localhost\<distro>\<repo>\AGENTS.md` for Read, and a fresh
- *   `\\wsl.localhost\<distro>\<repo>\tmp\scripts_work\manual.<stamp>.<hex>.txt` for Edit
+ *   `\\wsl.localhost\<distro>\<repo>\tmp\scripts\manual.<stamp>.<hex>.txt` for Edit
  *   (create it with "hello", replace it with "world", read it back, delete it). Opening
  *   those paths is the one leg a script cannot exercise on the agent's behalf: the script
  *   runs inside WSL, so it proves the paths resolve from Linux, while the Windows-side
@@ -53,7 +53,7 @@ const USAGE = [
   '',
   'The UNC prefix is derived from the live environment (`wslpath -w` on the repo root,',
   'falling back to WSL_DISTRO_NAME), so no distro name is hardcoded.',
-  'Scratch file: tmp/scripts_work/unc.roundtrip.<UTC stamp>.<pid>.<hex>.txt, created with',
+  'Scratch file: tmp/scripts/unc.roundtrip.<UTC stamp>.<pid>.<hex>.txt, created with',
   'O_EXCL so an existing file is never clobbered; safe to re-run.',
   'Options: -h, --help   show this help and exit',
   'Exit codes: 0 every step passed; 1 a step failed; 2 usage error.',
@@ -61,7 +61,7 @@ const USAGE = [
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const READ_TARGET_REL = 'AGENTS.md';
-const SCRATCH_DIR_REL = 'tmp/scripts_work';
+const SCRATCH_DIR_REL = 'tmp/scripts';
 const HELLO = 'hello';
 const WORLD = 'world';
 const NAME_WIDTH = 21;

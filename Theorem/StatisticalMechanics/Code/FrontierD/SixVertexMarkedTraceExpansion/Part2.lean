@@ -1,5 +1,4 @@
 module
-import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexSectorPerronLogConcavity.Part3

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareAnchoredShell
+import all Def.StatisticalMechanics.Code.Universality.FrameChangeIso.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareBoxClusterUnion
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4CriticalFreeShellSummability
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4WiredPhaseInput.Part2

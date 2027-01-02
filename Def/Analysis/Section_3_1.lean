@@ -1,7 +1,10 @@
 module
 
 public import Mathlib
-public import Abbrev.Analysis.Section_3_1.Part2
+public import Abbrev.Analysis.Section_3_1
+public import Instance.HasSubset.Set
+public import Instance.HasSSubset.Set
+public import Abbrev.Set.Type
 public import Instance.CoeSort.Set.Type
 
 @[expose] public section

@@ -1,5 +1,4 @@
 module
-import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheFixedChargeRoots
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part2
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePerronContinuation.Part9

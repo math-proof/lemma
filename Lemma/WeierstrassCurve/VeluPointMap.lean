@@ -1,6 +1,6 @@
 import Mathlib
 import Theorem.WeierstrassCurve.VeluQuotientMap
-import Syntax.Macro.WeierstrassCurve_VeluPointMap
+import Syntax.Macro.Tactic.VeluPointMap.EvalSimp
 import Def.WeierstrassCurve_VeluPointMap
 
 open Polynomial

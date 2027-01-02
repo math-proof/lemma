@@ -1,6 +1,15 @@
 module
 public import Def.StatisticalMechanics.Code.Lattice.WindingColoring.Part5
-public import Def.StatisticalMechanics.Code.Lattice.WhitneyCorrect.Part4
+public import Mathlib
+public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
+public import Theorem.StatisticalMechanics.Code.Lattice.PlanarDual.Part10
+public import Theorem.StatisticalMechanics.Code.Lattice.PlanarFaceGeometric.Part5
+public import Theorem.StatisticalMechanics.Code.Lattice.CrossingParity.Part2
+public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosure.Part6
+public import Theorem.StatisticalMechanics.Code.Lattice.WhitneyBridge.Part3
+public import Theorem.StatisticalMechanics.Code.Lattice.JordanBridgeCycle.Part10
+public import Theorem.StatisticalMechanics.Code.Lattice.WhitneyCorrect.Part4
+public import Def.Lattice.Prop
 open SimpleGraph Set
 public section
 

@@ -1,5 +1,4 @@
 module
-import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part2
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part3

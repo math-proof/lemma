@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusWindingInsertion
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusWindingSubgroup.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectEulerDefectLocalCriterion
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusWindingInsertion

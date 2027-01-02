@@ -1,7 +1,10 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/FractionalIdeal/Dual.lean -/
 module
 
-public import Def.RingTheory.FractionalIdeal.Dual.Part2
+public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
+public import Mathlib.RingTheory.FractionalIdeal.Inverse
+public import Def.UFractionalIdealA_002070.SimeqDual.Ne_0
+public import Def.UFractionalIdealA_002070.SimeqDual_Dual.IsUnit
 public import Lemma.Int.FractionalIdeal.Dual
 open Int
 open scoped nonZeroDivisors

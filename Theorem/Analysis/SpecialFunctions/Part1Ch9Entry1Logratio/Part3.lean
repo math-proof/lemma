@@ -22,7 +22,8 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-public import Def.Analysis.SpecialFunctions.Part1Ch9Entry1Logratio.Part3
+public import Theorem.Analysis.SpecialFunctions.Part1Ch9Entry1Logratio.Part2
+public import Def.Entry1Logratio.Real.Real.Real.Nat
 
 /-!
 # Ramanujan's Notebooks, Part I, Chapter 9

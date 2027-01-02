@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.Ising3D.Part2
+import all Def.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge
+import all Def.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge.Part5
+import all Def.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets
+import all Def.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part4
 public import Theorem.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part17
 public import Theorem.StatisticalMechanics.Code.FK.TwoPointInfinite.Part5
 public import Theorem.StatisticalMechanics.Code.FK.BoxTailLimit
@@ -36,7 +41,7 @@ theorem fkTwoSidedFreeIVQ2_of_freeFiniteVolumeBoundsOfBeta
       (freeInfiniteVolumeXAxisConnectionOfBetaQ2 β hβpos) Alo Ahi mass := by
   rcases hbounds with
     ⟨hlo_pos, hhi_pos, hlo_log, hhi_log, hlo, hhi⟩
-  simpa [freeInfiniteVolumeXAxisConnectionOfBetaQ2] using
+  exact
     fkTwoSidedFreeIVQ2_of_eventually_boxConnEvent_bounds
       (Ising.pOfBeta_pos hβpos) (Ising.pOfBeta_lt_one β)
       hlo_pos hhi_pos hlo_log hhi_log hlo hhi
@@ -50,7 +55,7 @@ theorem fkTwoSidedWiredIVQ2_of_wiredFiniteVolumeBoundsOfBeta
       (wiredInfiniteVolumeXAxisConnectionOfBetaQ2 β hβpos) Alo Ahi mass := by
   rcases hbounds with
     ⟨hlo_pos, hhi_pos, hlo_log, hhi_log, hlo, hhi⟩
-  simpa [wiredInfiniteVolumeXAxisConnectionOfBetaQ2] using
+  exact
     fkTwoSidedWiredIVQ2_of_eventually_boxConnEvent_bounds
       (Ising.pOfBeta_pos hβpos) (Ising.pOfBeta_lt_one β)
       hlo_pos hhi_pos hlo_log hhi_log hlo hhi

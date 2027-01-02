@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLoopPairBigrade
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLoopPairBigrade.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairLoopFiber.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part11
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairLoopFiber.Part5
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexLoopPairBigrade.Part2

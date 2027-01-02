@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnGeometry
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedEdgeCenterClass
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurnWalk.Part2

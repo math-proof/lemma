@@ -26,7 +26,7 @@ def fkRectIntegralSquareDartEnd (d : FKRectIntegralSquareDart) : Int × Int :=
     d.1.2 + ons_dirExponentY d.2)
 
 
-def fkRectIntegralSquareDartMod (L : Nat) (d : FKRectIntegralSquareDart) :
+@[expose] def fkRectIntegralSquareDartMod (L : Nat) (d : FKRectIntegralSquareDart) :
     ons_Dart L :=
   (((d.1.1 : ZMod L), (d.1.2 : ZMod L)), d.2)
 

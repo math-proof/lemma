@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.FiniteDimensionalRG.Part8
+import all Def.StatisticalMechanics.Code.Exact3D.Certificate.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Exact3D.Certificate.Part6
 public import Theorem.StatisticalMechanics.Code.Exact3D.RGBridgeCriteria
@@ -103,7 +105,7 @@ theorem certificate_retarget_rgToExponentBridge {n : ℕ} {ι κ : Type*}
     {correlationLength : ℝ → ℝ} (hβc : M.betaC = N.betaC)
     (hbridge : (H.certificate scale M).RGToExponentBridge correlationLength) :
     (H.certificate scale N).RGToExponentBridge correlationLength := by
-  simpa using RGCertificate.retarget_rgToExponentBridge hbridge hβc
+  simpa using! RGCertificate.retarget_rgToExponentBridge hbridge hβc
 
 
 theorem certificate_retarget_valid {n : ℕ} {ι κ : Type*}
@@ -112,7 +114,7 @@ theorem certificate_retarget_valid {n : ℕ} {ι κ : Type*}
     {correlationLength : ℝ → ℝ} (hβc : M.betaC = N.betaC)
     (hvalid : (H.certificate scale M).Valid correlationLength) :
     (H.certificate scale N).Valid correlationLength := by
-  simpa using hvalid.retarget hβc
+  simpa using! hvalid.retarget hβc
 
 
 theorem certificate_retarget_hasCriticalNu {n : ℕ} {ι κ : Type*}
@@ -124,7 +126,7 @@ theorem certificate_retarget_hasCriticalNu {n : ℕ} {ι κ : Type*}
         (H.certificate scale M).predictedExponent) :
     HasCriticalNu N correlationLength
       (H.certificate scale N).predictedExponent := by
-  simpa using RGCertificate.retarget_hasCriticalNu hν hβc
+  simpa using! RGCertificate.retarget_hasCriticalNu hν hβc
 
 
 theorem certificate_retarget_rgToExponentBridge_iff
@@ -134,7 +136,7 @@ theorem certificate_retarget_rgToExponentBridge_iff
     {correlationLength : ℝ → ℝ} (hβc : M.betaC = N.betaC) :
     (H.certificate scale M).RGToExponentBridge correlationLength ↔
       (H.certificate scale N).RGToExponentBridge correlationLength := by
-  simpa using
+  simpa using!
     (RGCertificate.retarget_rgToExponentBridge_iff
       (C := H.certificate scale M) (N := N) hβc)
 
@@ -145,7 +147,7 @@ theorem certificate_retarget_valid_iff {n : ℕ} {ι κ : Type*}
     {correlationLength : ℝ → ℝ} (hβc : M.betaC = N.betaC) :
     (H.certificate scale M).Valid correlationLength ↔
       (H.certificate scale N).Valid correlationLength := by
-  simpa using
+  simpa using!
     (RGCertificate.Valid.retarget_iff
       (C := H.certificate scale M) (N := N) hβc)
 
@@ -158,7 +160,7 @@ theorem certificate_retarget_hasCriticalNu_iff {n : ℕ} {ι κ : Type*}
         (H.certificate scale M).predictedExponent ↔
       HasCriticalNu N correlationLength
         (H.certificate scale N).predictedExponent := by
-  simpa using
+  simpa using!
     (RGCertificate.retarget_hasCriticalNu_iff
       (C := H.certificate scale M) (N := N) hβc)
 

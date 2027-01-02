@@ -97,6 +97,7 @@ import OpenEditorTabs from "./OpenEditorTabs.vue";
 import ExtensionHost from '../extensions/host.js';
 import lean4 from '../extensions/lean4.js';
 import javascript from '../extensions/javascript.js';
+import python from '../extensions/python.js';
 
 console.log('import vscode.vue');
 
@@ -1296,6 +1297,13 @@ const self = new Vue({
 					getCurrentLine: () => this.currentEditorLine(),
 					getCaretLine: () => this.cursorLine,
 					getCaretColumn: () => this.cursorCol,
+					readFile: async path => {
+						if (this.isPlainFile && path === this.selected?.path) return this.plainText;
+						try {
+							const { data } = await axios.get('api/git/file.json', { params: { path } });
+							return data?.ok ? data.content : null;
+						} catch { return null; }
+					},
 					openFile: (rel) => this.openExtensionFile(rel),
 					openFileAt: (rel, line, col) => this.openExtensionFileAt(rel, line, col),
 					openLeanModule: (name) => this.openLeanModule(name),
@@ -1769,7 +1777,7 @@ const self = new Vue({
 		// Extension host: language extensions contribute commands + keybindings
 		// (see client/extensions/). Registered before mount so the first
 		// keydown already dispatches to them.
-		this._extensions = new ExtensionHost().register(lean4).register(javascript);
+		this._extensions = new ExtensionHost().register(lean4).register(javascript).register(python);
 	},
 
 	mounted() {

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4DiscontinuityAssembly.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4DiscontinuityAssembly
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4DiagonalRate.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4DiagonalRate.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4DiagonalRate
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4DiscontinuityAssembly.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FKGeneralQConnectionFKG
 public import Mathlib.Analysis.Subadditive

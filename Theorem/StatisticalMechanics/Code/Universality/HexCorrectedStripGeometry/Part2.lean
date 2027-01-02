@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexCorrectedStripGeometry.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointMirrorOrbitBoundary.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexCorrectedStripGeometry.Part2
 

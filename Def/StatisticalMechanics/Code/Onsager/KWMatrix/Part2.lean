@@ -11,7 +11,8 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib
-public import Abbrev.StatisticalMechanics.Code.Onsager.KWMatrix.Part2
+public import Def.StatisticalMechanics.Code.Onsager.KWMatrix
+public import Abbrev.Onsager.Type.Nat.ons_Dart
 
 @[expose] public section
 

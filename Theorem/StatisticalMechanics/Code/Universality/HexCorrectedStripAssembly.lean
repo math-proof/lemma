@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part5
+import all Def.StatisticalMechanics.Code.Universality.HexCorrectedStripAssembly
+import all Def.StatisticalMechanics.Code.Universality.HexCorrectedStripGeometry.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexCorrectedStripGeometry.Part11
 public import Def.StatisticalMechanics.Code.Universality.HexCorrectedStripAssembly
 

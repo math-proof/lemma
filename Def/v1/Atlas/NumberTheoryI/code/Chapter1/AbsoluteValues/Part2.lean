@@ -19,7 +19,10 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.FieldTheory.Finite.Basic
-public import Abbrev.v1.Atlas.NumberTheoryI.code.Chapter1.AbsoluteValues.Part2
+public import Def.v1.Atlas.NumberTheoryI.code.Chapter1.AbsoluteValues
+public import Abbrev.FunctionRatInt.Nat
+public import Abbrev.FunctionRatS.Nat
+public import Abbrev.AbsoluteValueRatReal.Nat
 
 @[expose] public section
 

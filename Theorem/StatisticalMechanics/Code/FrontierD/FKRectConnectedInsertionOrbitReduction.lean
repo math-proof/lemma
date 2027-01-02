@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSurfaceReduction
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryOrbitReachability
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusSurfaceReduction
 open Finset SimpleGraph

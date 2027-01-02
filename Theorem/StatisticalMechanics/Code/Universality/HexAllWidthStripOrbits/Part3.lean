@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripOrbits.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part18
 public import Theorem.StatisticalMechanics.Code.Universality.HexMirrorOrbitBoundary.Part3
 public import Def.StatisticalMechanics.Code.Universality.HexAllWidthStripOrbits.Part4

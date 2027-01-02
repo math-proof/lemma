@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4SquareAnchoredShell.Part2
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4SquareBoxClusterUnion
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4CriticalFreeShellSummability
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4WiredPhaseInput.Part2
@@ -63,7 +66,7 @@ theorem squareRegionConfig_cluster_eq
         map_rel' := fun {a b} hab => by
           refine ⟨hab, ?_⟩
           exact (squareRegionConfig_mk_eq_true K a b).2 ⟨a.2, b.2⟩ }
-    simpa [incl] using Reachable.map incl ⟨w⟩
+    exact Reachable.map incl ⟨w⟩
 
 
 theorem latticeWalk_hits_l1Sphere

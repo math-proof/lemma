@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bpt2corridors
+import all Def.StatisticalMechanics.Code.Walls.bcorcorridors
+import all Def.StatisticalMechanics.Code.Walls.binsclosure
+import all Def.StatisticalMechanics.Code.Walls.binsclosure.Part2
+import all Def.StatisticalMechanics.Code.Walls.binsinsertion
+import all Def.StatisticalMechanics.Code.Walls.binsinsertion.Part4
+import all Def.StatisticalMechanics.Code.Walls.binsinsertion.Part6
 public import Theorem.StatisticalMechanics.Code.Walls.binsinsertion.Part7
 public import Def.StatisticalMechanics.Code.Walls.binsclosure.Part2
 open Set SimpleGraph Finset MeasureTheory Filter Topology

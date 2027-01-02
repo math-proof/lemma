@@ -42,7 +42,7 @@ def rlc_connectorOuterPort {n : Int}
   Sum.inr (Sum.inl (f, side))
 
 
-def rlc_connectorOuterFace {n : Int}
+@[expose] def rlc_connectorOuterFace {n : Int}
     (gamma : RlcRightDiagonalPath n) (gamma' : RlcLeftDiagonalPath n)
     (C : Ising.kwg_Face
       (rlc_connectorAugmentedPlanarDomain gamma gamma')) :

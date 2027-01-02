@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.IsingTorusGaussianDomination.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsingReflectionKernel
 public import Theorem.StatisticalMechanics.Code.Ising.Gibbs.Part6
 public import Mathlib.Analysis.Calculus.Taylor
@@ -96,7 +97,7 @@ theorem hasDerivAt_isingTorusShiftedPartitionLineDeriv_zero
     convert ((hasDerivAt_id 0).mul_const
       (isingTorusDirichlet h)).const_add
         (isingTorusDirichletBilinear (isingTorusSpinField sigma) h)
-      |>.const_mul (-beta) using 1 <;> ring
+      |>.const_mul (-beta) using 1 <;> simp [id] <;> ring
   have hq : HasDerivAt (fun t : Real =>
       Real.exp (-(beta / 2) *
         isingTorusDirichlet (isingTorusSpinField sigma + t • h)))

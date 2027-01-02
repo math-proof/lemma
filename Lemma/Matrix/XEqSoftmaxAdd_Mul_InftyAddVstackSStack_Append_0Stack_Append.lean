@@ -237,7 +237,7 @@ private lemma main
         ℝ ^ (n × u ⊓ n)) :
       ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) / (([i < n] A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum : Fin n → ℝ) :
         Fin 1 → Fin n → ℝ)ᵀ
-  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞).softmax ≈
     ↑((Matrix.vstack
           ([i < l ⊓ n]
             (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - 1 - i: l ⊓ n - 1] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
@@ -254,10 +254,10 @@ private lemma main
   have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
   have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
   have hD (r : Fin n) :
-    Function.sum (Function.exp (Function.getSliceFin A[r]
-          ⟨((r : ℕ) - (l - 1) : ℕ), (n ⊓ ((r : ℕ) + (u - 1) + 1) : ℕ), 1⟩)) =
-        Function.sum (Function.exp (Function.getSliceFin A[r]
-          ⟨(r + 1 - l : ℕ), ((n : ℤ) ⊓ ((r : ℤ) + u)), 1⟩)) := by
+    (Function.exp (Function.getSliceFin A[r]
+          ⟨((r : ℕ) - (l - 1) : ℕ), (n ⊓ ((r : ℕ) + (u - 1) + 1) : ℕ), 1⟩)).sum =
+        (Function.exp (Function.getSliceFin A[r]
+          ⟨(r + 1 - l : ℕ), ((n : ℤ) ⊓ ((r : ℤ) + u)), 1⟩)).sum := by
     have hstart : (r : ℕ) - (l - 1) = r.val + 1 - l := by omega
     have hstop : ((n ⊓ ((r : ℕ) + (u - 1) + 1) : ℕ) : ℤ) = (n : ℤ) ⊓ ((r : ℤ) + u) := by
       have hnat : (r : ℕ) + (u - 1) + 1 = (r : ℕ) + u := by omega
@@ -267,15 +267,6 @@ private lemma main
       rw [hstart, hstop]
     rw [hs]
   have hnew := XEqSoftmaxAdd_Mul_InftyDivBandPartExp (n := n) (l := l - 1) (u := u - 1) A
-  have hbr :
-    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
-      ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞) := by
-    ext i j
-    change (A : ℝ* ^ (n × n)) i j + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
-      (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) i j * ∞
-    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
-    ring
-  rw [hbr]
   refine (hnew i j).trans (XEq.of.Eq ?_)
   apply congrArg Hyperreal.ofReal
   have hband := BandPart_Sub_1.eq.AddVstackSStack_Append_0Stack_Append (l := l) (u := u) A.exp
@@ -470,7 +461,7 @@ private lemma tf
         ℝ ^ (n × u ⊓ n)) :
       ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) / (([i < n] A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum : Fin n → ℝ) :
         Fin 1 → Fin n → ℝ)ᵀ
-  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞).softmax ≈
     ↑((Matrix.vstack
       ([i < l ⊓ n - 1]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - 1 - i : ℕ): (l ⊓ n - 1 : ℕ)] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
@@ -487,10 +478,10 @@ private lemma tf
   have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
   have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
   have hD (r : Fin n) :
-    Function.sum (Function.exp (Function.getSliceFin A[r]
-          ⟨((r : ℕ) - (l - 1) : ℕ), (n ⊓ ((r : ℕ) + (u - 1) + 1) : ℕ), 1⟩)) =
-        Function.sum (Function.exp (Function.getSliceFin A[r]
-          ⟨(r + 1 - l : ℕ), ((n : ℤ) ⊓ ((r : ℤ) + u)), 1⟩)) := by
+    (Function.exp (Function.getSliceFin A[r]
+          ⟨((r : ℕ) - (l - 1) : ℕ), (n ⊓ ((r : ℕ) + (u - 1) + 1) : ℕ), 1⟩)).sum =
+        (Function.exp (Function.getSliceFin A[r]
+          ⟨(r + 1 - l : ℕ), ((n : ℤ) ⊓ ((r : ℤ) + u)), 1⟩)).sum := by
     have hstart : (r : ℕ) - (l - 1) = r.val + 1 - l := by omega
     have hstop : ((n ⊓ ((r : ℕ) + (u - 1) + 1) : ℕ) : ℤ) = (n : ℤ) ⊓ ((r : ℤ) + u) := by
       have hnat : (r : ℕ) + (u - 1) + 1 = (r : ℕ) + u := by omega
@@ -500,15 +491,6 @@ private lemma tf
       rw [hstart, hstop]
     rw [hs]
   have hnew := XEqSoftmaxAdd_Mul_InftyDivBandPartExp (n := n) (l := l - 1) (u := u - 1) A
-  have hbr :
-    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
-      ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞) := by
-    ext i j
-    change (A : ℝ* ^ (n × n)) i j + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
-      (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) i j * ∞
-    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
-    ring
-  rw [hbr]
   refine (hnew i j).trans (XEq.of.Eq ?_)
   apply congrArg Hyperreal.ofReal
   have hband := BandPart_Sub_1.eq.AddVstackSStack_Append_0Stack_Append.tf (l := l) (u := u) A.exp
@@ -707,7 +689,7 @@ private lemma logsumexp
         ℝ* ^ (n × u ⊓ n)) :
       ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) - (([i < n]
         (A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞).softmax ≈
     ((Matrix.vstack
           ([i < l ⊓ n]
             (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - 1 - i: l ⊓ n - 1] : Fin i → ℝ*).exp ++ (0 : Fin (n - i) → ℝ*) : Fin n → ℝ*))
@@ -997,7 +979,7 @@ private lemma logsumexp_tf
         ℝ* ^ (n × u ⊓ n)) :
       ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) - (([i < n]
         (A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞).softmax ≈
     ((Matrix.vstack
       ([i < l ⊓ n - 1]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - 1 - i : ℕ): (l ⊓ n - 1 : ℕ)] : Fin i → ℝ*).exp ++ (0 : Fin (n - i) → ℝ*) : Fin n → ℝ*))
@@ -1057,4 +1039,4 @@ private lemma logsumexp_tf
 
 
 -- created on 2022-01-02
--- updated on 2027-01-01
+-- updated on 2027-01-02

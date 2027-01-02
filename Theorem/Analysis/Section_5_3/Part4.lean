@@ -3,7 +3,9 @@ module
 public import Mathlib
 public import Theorem.Analysis.Section_5_2.Part2
 public import Mathlib.Algebra.Group.MinimalAxioms
-public import Abbrev.Analysis.Section_5_3.Part2
+public import Theorem.Analysis.Section_5_3.Part3
+public import Theorem.Analysis.Section_5_1.Part5
+public import Abbrev.Chapter5.Real.FunctionNatRat
 
 public section
 /-!

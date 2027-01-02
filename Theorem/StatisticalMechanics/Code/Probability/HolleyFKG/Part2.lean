@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Probability.HolleyFKG
+import all Def.StatisticalMechanics.Code.Probability.HolleyFKG.Part2
 public import Theorem.StatisticalMechanics.Code.Probability.StrassenFinite.Part2
 public import Mathlib.Combinatorics.SetFamily.FourFunctions
 public import Def.StatisticalMechanics.Code.Probability.HolleyFKG.Part2

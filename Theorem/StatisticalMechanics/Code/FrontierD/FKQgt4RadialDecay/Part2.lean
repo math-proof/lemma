@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4RadialDecay.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4DiagonalRate.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FKGeneralQConnectionSymmetry
 public import Theorem.StatisticalMechanics.Code.FK.RotationInvariance.Part3

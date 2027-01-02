@@ -1,10 +1,7 @@
 module
-
 public import Def.Data.List.Slice
 public import Class.Data.List.List
-
 public meta section
-
 open Lean
 
 

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bclclose.Part2
 open Set SimpleGraph Finset MeasureTheory Filter Topology

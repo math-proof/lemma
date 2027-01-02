@@ -32,7 +32,8 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 public import Mathlib.Topology.Instances.AddCircle.Defs
-public import Def.Analysis.SpecialFunctions.Part1Ch9Entry2.Part8
+public import Theorem.Analysis.SpecialFunctions.Part1Ch9Entry2.Part7
+public import Def.Entry2.Prop.Nat.Real
 
 
 public section

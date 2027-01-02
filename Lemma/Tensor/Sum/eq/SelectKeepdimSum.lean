@@ -1,4 +1,8 @@
-import Def.Data.Tensor.Utils
+import Instance.Data.Tensor.Tensor
+import Lemma.Nat.NotLt.is.Ge
+import Lemma.List.Lt_LengthInsertIdxEraseIdx.GtLength
+import Lemma.List.EqEraseIdx.LeLength
+import Def.Tensor_EraseIdx.Tensor
 import Lemma.Nat.EqMod_1'0
 import Lemma.Tensor.SelectRepeat.as.Select_Mod_Get.of.Lt_MulGet
 import Lemma.Tensor.SEqSelectUnsqueeze.of.GeLength

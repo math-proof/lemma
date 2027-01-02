@@ -24,7 +24,7 @@ noncomputable section
 
 namespace PolymerSupport
 
-def finiteTranslationEquivalent {d : ℕ} (P Q : PolymerSupport d) : Prop :=
+@[expose] def finiteTranslationEquivalent {d : ℕ} (P Q : PolymerSupport d) : Prop :=
   (P.carrier = ∅ ∧ Q.carrier = ∅) ∨
     ∃ v : {v : Site d // v ∈ translationCandidateSet P Q},
       Q = P.translate v.1

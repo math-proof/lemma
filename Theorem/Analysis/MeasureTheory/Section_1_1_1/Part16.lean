@@ -1,7 +1,10 @@
 module
 public import Def.Analysis.MeasureTheory.Notation.Part2
 public import Theorem.Analysis.Section_9_1.Part3
-public import Abbrev.Analysis.MeasureTheory.Section_1_1_1.Part7
+public import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part15
+public import Abbrev.Box.Box.Nat
+public import Abbrev.Box.BoxAdd.Box
+public import Abbrev.Prop.SetEuclideanSpace'
 open BoundedInterval
 open Pointwise
 

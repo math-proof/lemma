@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction
+import all Def.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction.Part3
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part31
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part8
 public import Theorem.StatisticalMechanics.Code.Universality.RSWRetainedAnchoredContour.Part4
 public import Def.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction.Part3
 open Function MeasureTheory Set
@@ -32,7 +37,8 @@ theorem rlc_scaleTwoDoubleFailure_right_vertices :
   simp [rlc_scaleTwoDoubleFailureRight, rlc_pathVertices,
     rlc_stdf_rightWalk, rlc_stdf_r0, rlc_stdf_r1, rlc_stdf_r2,
     rlc_stdf_r3, rlc_stdf_r4, rlc_stdf_r5, rlc_stdf_r6,
-    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass]
+    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass, SimpleGraph.Walk.support,
+    Subtype.ext_iff, Matrix.vecCons_inj]
 
 @[simp]
 theorem rlc_scaleTwoDoubleFailure_left_vertices :
@@ -42,7 +48,8 @@ theorem rlc_scaleTwoDoubleFailure_left_vertices :
   simp [rlc_scaleTwoDoubleFailureLeft, rlc_pathVertices,
     rlc_stdf_leftWalk, rlc_stdf_l0, rlc_stdf_l1, rlc_stdf_l2,
     rlc_stdf_l3, rlc_stdf_l4, rlc_stdf_l5, rlc_stdf_l6,
-    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass]
+    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass, SimpleGraph.Walk.support,
+    Subtype.ext_iff, Matrix.vecCons_inj]
 
 @[simp]
 theorem rlc_scaleTwoDoubleFailure_right_edges :
@@ -53,7 +60,9 @@ theorem rlc_scaleTwoDoubleFailure_right_edges :
   simp [rlc_scaleTwoDoubleFailureRight, rlc_pathEdges,
     rlc_stdf_rightWalk, rlc_stdf_r0, rlc_stdf_r1, rlc_stdf_r2,
     rlc_stdf_r3, rlc_stdf_r4, rlc_stdf_r5, rlc_stdf_r6,
-    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass]
+    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass, SimpleGraph.Walk.support,
+    Subtype.ext_iff, Matrix.vecCons_inj]
+  simp [SimpleGraph.Walk.edges, SimpleGraph.Walk.darts, SimpleGraph.Dart.edge, Sym2.map_mk]
 
 @[simp]
 theorem rlc_scaleTwoDoubleFailure_left_edges :
@@ -64,7 +73,9 @@ theorem rlc_scaleTwoDoubleFailure_left_edges :
   simp [rlc_scaleTwoDoubleFailureLeft, rlc_pathEdges,
     rlc_stdf_leftWalk, rlc_stdf_l0, rlc_stdf_l1, rlc_stdf_l2,
     rlc_stdf_l3, rlc_stdf_l4, rlc_stdf_l5, rlc_stdf_l6,
-    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass]
+    SimpleGraph.Walk.toPath, SimpleGraph.Walk.bypass, SimpleGraph.Walk.support,
+    Subtype.ext_iff, Matrix.vecCons_inj]
+  simp [SimpleGraph.Walk.edges, SimpleGraph.Walk.darts, SimpleGraph.Dart.edge, Sym2.map_mk]
 
 
 end Universality

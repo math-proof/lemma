@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairExplicitDecoration.Part8
+import Abbrev.FrontierD.Type.SixVertexArrows.SixVertexArrows
 open Finset StatMech StatMech.FrontierD
 
 

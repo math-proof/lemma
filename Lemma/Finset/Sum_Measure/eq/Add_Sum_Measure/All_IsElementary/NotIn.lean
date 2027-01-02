@@ -1,5 +1,6 @@
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part15
+import Abbrev.Prop.SetEuclideanSpace'
 open BoundedInterval Pointwise IsElementary Classical
 
 

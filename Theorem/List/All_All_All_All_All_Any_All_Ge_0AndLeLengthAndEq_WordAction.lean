@@ -1,7 +1,13 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
+import all Def.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeConvexity.Part3
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeConvexity.Part3
+public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeConvexity
+public import Theorem.v1.Atlas.Buildings.code.AffineCoxeter.TitsConeConvexity.Part2
+public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.WordSigmaInvariance
+public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.PosOfAscentProof
+public import Lemma.Real.DualSigma.eq.Neg
 open Finset BigOperators CoxeterGroup TitsCone
 
 
@@ -12,7 +18,7 @@ namespace TitsCone
 /--
 [convex_closure_titsCone_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem convex_closure_titsCone_bounded
   [DecidableEq B]
   [Fintype B]
@@ -103,7 +109,7 @@ namespace TitsCone
 /--
 [dualSigma_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem dualSigma_smul
   [DecidableEq B]
   [Fintype B]
@@ -125,7 +131,7 @@ namespace TitsCone
 /--
 [wordAction_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem wordAction_smul
   [DecidableEq B]
   [Fintype B]
@@ -149,7 +155,7 @@ namespace TitsCone
 /--
 [titsConeSet_cone](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem titsConeSet_cone
   [DecidableEq B]
   [Fintype B]
@@ -175,7 +181,7 @@ namespace TitsCone
 /--
 [fundamental_domain_existence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem fundamental_domain_existence
   [DecidableEq B]
   [Fintype B]
@@ -195,7 +201,7 @@ namespace TitsCone
 /--
 [segment_word_length_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem segment_word_length_bounded
   [DecidableEq B]
   [Fintype B]
@@ -213,7 +219,7 @@ theorem segment_word_length_bounded
   set ws_comb := ws₂ ++ ws₁.reverse with ws_comb_def
   refine ⟨ws₁.length + ws_comb.length, fun t ht0 ht1 => ?_⟩
   obtain ⟨ws_mid, y_mid, hy_mid, hlen_mid, heq_mid⟩ :=
-    convex_closure_titsCone_bounded M ws_comb.length ws_comb (le_refl _)
+    convex_closure_titsCone_bounded ws_comb.length ws_comb (le_refl _)
       y₂ hy₂ y₁ hy₁ (1 - t) t (by linarith) ht0 (by ring)
   have cancel_y₂ : wordAction M ws₁ (wordAction M ws_comb y₂) =
     wordAction M ws₂ y₂ := by
@@ -244,7 +250,7 @@ namespace TitsCone
 /--
 [segment_finite_face_covering](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem segment_finite_face_covering
   [DecidableEq B]
   [Fintype B]
@@ -256,7 +262,7 @@ theorem segment_finite_face_covering
 -- imply
   ∃ N : ℕ, ∀ (z : B → ℝ), (∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ z = fun s => (1 - t) * x s + t * μ s) → ∃ (ws : List B) (I : Finset B), ws.length ≤ N ∧ z ∈ wordFace M ws I := by
 -- proof
-  obtain ⟨N, hN⟩ := segment_word_length_bounded M x μ hx hμ
+  obtain ⟨N, hN⟩ := segment_word_length_bounded hx hμ
   refine ⟨N, fun z ⟨t, ht0, ht1, hz⟩ => ?_⟩
   obtain ⟨ws, y, hy, hlen, heq⟩ := hN t ht0 ht1
   set I := Finset.univ.filter (fun s => y s = 0)
@@ -272,7 +278,7 @@ namespace TitsCone
 /--
 [face_intersection_property](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem face_intersection_property
   [DecidableEq B]
   [Fintype B]
@@ -322,7 +328,7 @@ theorem face_intersection_property
     · intro y _; exact hid y
   | succ n ih =>
     intro ws hlen I J hne
-    obtain ⟨rw_word, hrw_red, hrw_prod⟩ := cs.exists_reduced_word (cs.wordProd ws)
+    obtain ⟨rw_word, hrw_red, hrw_prod⟩ := cs.exists_isReduced (cs.wordProd ws)
     have hrw_len : rw_word.length = cs.length (cs.wordProd ws) := by
       rw [hrw_prod]; exact hrw_red.eq.symm
     have hact_eq : ∀ y, wordAction M ws y = wordAction M rw_word y :=
@@ -352,10 +358,7 @@ theorem face_intersection_property
       rw [hact_eq, wordAction_transpose]
       apply Finset.sum_nonpos
       intro t _
-      exact mul_nonpos_of_nonneg_of_nonpos (hy t)
-        (by have := hneg_root t
-          exact le_of_eq rfl |>.trans
-            (by rwa [congr_fun (wordSigma_eq_of_wordProd_eq M cs rw_word rw_word rfl (e s)) t]))
+      exact mul_nonpos_of_nonneg_of_nonpos (hy t) (hneg_root t)
     obtain ⟨p, hp_face, hp_J⟩ := hne
     simp only [wordFace, Set.mem_image] at hp_face
     obtain ⟨z', hz'_I, hp_eq⟩ := hp_face
@@ -415,7 +418,7 @@ namespace TitsCone
 /--
 [closure_mem_face](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem closure_mem_face
   [DecidableEq B]
   [Fintype B]
@@ -443,7 +446,7 @@ namespace TitsCone
 /--
 [fundamental_domain_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem fundamental_domain_uniqueness
   [DecidableEq B]
   [Fintype B]
@@ -453,16 +456,16 @@ theorem fundamental_domain_uniqueness
 -- proof
   intro y₁ y₂ hy₁ hy₂ ws hws
   set J := Finset.univ.filter (fun s => y₂ s = 0) with J_def
-  have hy₂J : y₂ ∈ titsFaceDual M J := closure_mem_face M y₂ hy₂
+  have hy₂J : y₂ ∈ titsFaceDual M J := closure_mem_face hy₂
   set I := Finset.univ.filter (fun s => y₁ s = 0) with I_def
-  have hy₁I : y₁ ∈ titsFaceDual M I := closure_mem_face M y₁ hy₁
+  have hy₁I : y₁ ∈ titsFaceDual M I := closure_mem_face hy₁
   have hmem : (wordFace M ws J ∩ (titsFaceDual M I : Set (B → ℝ))).Nonempty := by
     refine ⟨y₁, ?_, hy₁I⟩
     simp only [wordFace, Set.mem_image]
     exact ⟨y₂, hy₂J, hws⟩
-  obtain ⟨hJI, hfix_face⟩ := face_intersection_property M ws J I hmem
+  obtain ⟨hJI, hfix_face⟩ := face_intersection_property ws J I hmem
   have hfix : wordAction M ws y₂ = y₂ := hfix_face y₂ hy₂J
-  rwa [hfix] at hws
+  exact hws.symm.trans hfix
 
 end TitsCone
 
@@ -471,7 +474,7 @@ namespace TitsCone
 /--
 [titsCone_segment_finite_faces](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem titsCone_segment_finite_faces
   [DecidableEq B]
   [Fintype B]
@@ -483,7 +486,7 @@ theorem titsCone_segment_finite_faces
 -- imply
   Set.Finite {F : Set (B → ℝ) | (∃ (ws : List B) (I : Finset B), F = wordFace M ws I) ∧ ∃ t ∈ Set.Icc (0 : ℝ) 1, (fun s => (1 - t) * x s + t * μ s) ∈ F} := by
 -- proof
-  obtain ⟨N, hN⟩ := segment_finite_face_covering M x μ hx hμ
+  obtain ⟨N, hN⟩ := segment_finite_face_covering hx hμ
   apply Set.Finite.subset
     (s := (fun p : List B × Finset B => wordFace M p.1 p.2) ''
       {p | p.1.length ≤ N})
@@ -504,7 +507,7 @@ theorem titsCone_segment_finite_faces
     have hnonempty : (wordFace M (ws0 ++ ws.reverse) I0 ∩
       (titsFaceDual M I : Set (B → ℝ))).Nonempty :=
       ⟨y1, ⟨y0, hy0, heq_combined⟩, hy1⟩
-    obtain ⟨hI_eq, hfix_combined⟩ := face_intersection_property M (ws0 ++ ws.reverse) I0 I hnonempty
+    obtain ⟨hI_eq, hfix_combined⟩ := face_intersection_property (ws0 ++ ws.reverse) I0 I hnonempty
     have hface_eq : wordFace M ws0 I0 = wordFace M ws I := by
       rw [hI_eq]
       ext z; simp only [wordFace, Set.mem_image]
@@ -515,14 +518,16 @@ theorem titsCone_segment_finite_faces
           hfix_combined z' (hI_eq ▸ hz')
         rw [wordAction_append] at hcomb
         have := congr_arg (wordAction M ws) hcomb
-        rwa [wordAction_cancel_reverse] at this
+        rw [wordAction_cancel_reverse] at this
+        exact this.symm
       · rintro ⟨z', hz', rfl⟩
         refine ⟨z', hz', ?_⟩
         have hcomb : wordAction M (ws0 ++ ws.reverse) z' = z' :=
           hfix_combined z' (hI_eq ▸ hz')
         rw [wordAction_append] at hcomb
         have := congr_arg (wordAction M ws) hcomb
-        rwa [wordAction_cancel_reverse] at this
+        rw [wordAction_cancel_reverse] at this
+        exact this
     exact ⟨ws, I, hlen, by rw [hF_eq, hface_eq]⟩
 
 end TitsCone
@@ -532,7 +537,7 @@ namespace TitsCone
 /--
 [titsCone_main_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 theorem titsCone_main_theorem
   [DecidableEq B]
   [Fintype B]
@@ -541,18 +546,18 @@ theorem titsCone_main_theorem
   Convex ℝ (titsConeSet M) ∧ (∀ (x : B → ℝ), x ∈ titsConeSet M → ∀ (c : ℝ), 0 ≤ c → c • x ∈ titsConeSet M) ∧ (∀ (x : B → ℝ), x ∈ titsConeSet M → ∃ (ws : List B) (y : B → ℝ), y ∈ titsFundamentalClosure M ∧ x = wordAction M ws y) ∧ (∀ (y₁ y₂ : B → ℝ), y₁ ∈ titsFundamentalClosure M → y₂ ∈ titsFundamentalClosure M → ∀ (ws : List B), wordAction M ws y₂ = y₁ → y₁ = y₂) ∧ (∀ (ws : List B) (I J : Finset B), (wordFace M ws I ∩ (titsFaceDual M J : Set (B → ℝ))).Nonempty → I = J ∧ ∀ (y : B → ℝ), y ∈ titsFaceDual M I → wordAction M ws y = y) ∧ (∀ (x μ : B → ℝ), x ∈ titsConeSet M → μ ∈ titsConeSet M → ∃ N : ℕ, ∀ (z : B → ℝ), (∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ z = fun s => (1 - t) * x s + t * μ s) → ∃ (ws : List B) (I : Finset B), ws.length ≤ N ∧ z ∈ wordFace M ws I) := by
 -- proof
   exact ⟨titsConeSet_convex M,
-    fun x hx c hc => titsConeSet_cone M x hx c hc,
-    fun x hx => fundamental_domain_existence M x hx,
-    fundamental_domain_uniqueness M,
-    face_intersection_property M,
-    fun x μ hx hμ => segment_finite_face_covering M x μ hx hμ⟩
+    fun x hx c hc => titsConeSet_cone hx hc,
+    fun x hx => fundamental_domain_existence hx,
+    fundamental_domain_uniqueness,
+    face_intersection_property,
+    fun x μ hx hμ => segment_finite_face_covering hx hμ⟩
 
 end TitsCone
 
 /--
 [wordAction_nil](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wordAction_nil_eq
   [DecidableEq B]
   [Fintype B]
@@ -566,7 +571,7 @@ private theorem wordAction_nil_eq
 /--
 [wordAction_cons](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wordAction_cons_eq
   [DecidableEq B]
   [Fintype B]
@@ -582,7 +587,7 @@ private theorem wordAction_cons_eq
 /--
 [wordAction_append](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wordAction_append_eq
   [DecidableEq B]
   [Fintype B]
@@ -597,7 +602,7 @@ private theorem wordAction_append_eq
 /--
 [wordAction_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wordAction_singleton_eq
   [DecidableEq B]
   [Fintype B]
@@ -612,7 +617,7 @@ private theorem wordAction_singleton_eq
 /--
 [wordAction_reverse_cancel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wordAction_reverse_cancel_eq
   [DecidableEq B]
   [Fintype B]
@@ -627,7 +632,7 @@ private theorem wordAction_reverse_cancel_eq
 /--
 [wordAction_cancel_reverse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wordAction_cancel_reverse_eq
   [DecidableEq B]
   [Fintype B]
@@ -642,7 +647,7 @@ private theorem wordAction_cancel_reverse_eq
 /--
 [dualSigma_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem dualSigma_linear_eq
   [DecidableEq B]
   [Fintype B]
@@ -658,7 +663,7 @@ private theorem dualSigma_linear_eq
 /--
 [wordAction_linear](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wordAction_linear_eq
   [DecidableEq B]
   [Fintype B]
@@ -674,7 +679,7 @@ private theorem wordAction_linear_eq
 /--
 [titsConeSet_wordAction_closed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem titsConeSet_wordAction_closed_eq
   [DecidableEq B]
   [Fintype B]
@@ -691,7 +696,7 @@ private theorem titsConeSet_wordAction_closed_eq
 /--
 [dualSigma_fixed_on_wall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem dualSigma_fixed_on_wall_eq
   [DecidableEq B]
   [Fintype B]
@@ -708,7 +713,7 @@ private theorem dualSigma_fixed_on_wall_eq
 /--
 [dualSigma_sigma_transpose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem dualSigma_sigma_transpose_eq
   [DecidableEq B]
   [Fintype B]
@@ -723,7 +728,7 @@ private theorem dualSigma_sigma_transpose_eq
 /--
 [wordAction_transpose](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wordAction_transpose_eq
   [DecidableEq B]
   [Fintype B]
@@ -739,7 +744,7 @@ private theorem wordAction_transpose_eq
 /--
 [wordAction_eq_of_wordProd_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wordAction_eq_of_wordProd_eq_eq
   [DecidableEq B]
   [Fintype B]
@@ -756,7 +761,7 @@ private theorem wordAction_eq_of_wordProd_eq_eq
 /--
 [isRightDescent_of_wordAction_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem isRightDescent_of_wordAction_neg_eq
   [DecidableEq B]
   [Fintype B]
@@ -775,7 +780,7 @@ private theorem isRightDescent_of_wordAction_neg_eq
 /--
 [exchange_condition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem exchange_condition_eq
   [DecidableEq B]
   [Fintype B]
@@ -788,7 +793,7 @@ private theorem exchange_condition_eq
 /--
 [wallParam_le_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wallParam_le_ratio_eq
   [DecidableEq B]
   [Fintype B]
@@ -808,7 +813,7 @@ private theorem wallParam_le_ratio_eq
 /--
 [wallParam_eq_some_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wallParam_eq_some_ratio_eq
   [DecidableEq B]
   [Fintype B]
@@ -826,7 +831,7 @@ private theorem wallParam_eq_some_ratio_eq
 /--
 [wallParam_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wallParam_nonneg_eq
   [DecidableEq B]
   [Fintype B]
@@ -844,7 +849,7 @@ private theorem wallParam_nonneg_eq
 /--
 [wallParam_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wallParam_le_one_eq
   [DecidableEq B]
   [Fintype B]
@@ -862,7 +867,7 @@ private theorem wallParam_le_one_eq
 /--
 [wallPoint_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wallPoint_nonneg_eq
   [DecidableEq B]
   [Fintype B]
@@ -875,14 +880,15 @@ private theorem wallPoint_nonneg_eq
   (hμ_neg : ∀ s ∈ neg_set, μ s < 0)
   (hμ_pos : ∀ s, s ∉ neg_set → μ s ≥ 0) :
 -- imply
-  let t₀ := wallParam x μ neg_set hne hx hμ_neg (1 - t₀) * x s' + t₀ * μ s' ≥ 0 := by
+  let t₀ := wallParam x μ neg_set hne hx hμ_neg
+  (1 - t₀) * x s' + t₀ * μ s' ≥ 0 := by
 -- proof
   apply TitsCone.wallPoint_nonneg x μ neg_set hne hx hμ_neg hμ_pos s'
 
 /--
 [wallPoint_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem wallPoint_zero_eq
   [DecidableEq B]
   [Fintype B]
@@ -893,14 +899,16 @@ private theorem wallPoint_zero_eq
   (hx : ∀ s, x s ≥ 0)
   (hμ_neg : ∀ s ∈ neg_set, μ s < 0) :
 -- imply
-  ∃ s₀ ∈ neg_set, let t₀ := wallParam x μ neg_set hne hx hμ_neg (1 - t₀) * x s₀ + t₀ * μ s₀ = 0 := by
+  ∃ s₀ ∈ neg_set,
+    let t₀ := wallParam x μ neg_set hne hx hμ_neg
+    (1 - t₀) * x s₀ + t₀ * μ s₀ = 0 := by
 -- proof
   apply TitsCone.wallPoint_zero x μ neg_set hne hx hμ_neg
 
 /--
 [convex_closure_titsCone](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem convex_closure_titsCone_eq
   [DecidableEq B]
   [Fintype B]
@@ -913,7 +921,7 @@ private theorem convex_closure_titsCone_eq
 /--
 [titsConeSet_convex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean)
 -/
-@[path]
+
 private theorem titsConeSet_convex_eq
   [DecidableEq B]
   [Fintype B]

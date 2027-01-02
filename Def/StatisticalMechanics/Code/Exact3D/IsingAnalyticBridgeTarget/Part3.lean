@@ -24,7 +24,7 @@ namespace IsingMassAnalyticRGToExponentTarget
 variable {C : RGCertificate Ising3DModel}
 
 
-def toLengthTarget
+@[expose] def toLengthTarget
     (T : IsingMassAnalyticRGToExponentTarget C) :
     IsingAnalyticRGToExponentTarget C where
   δ := T.δ

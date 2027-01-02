@@ -870,6 +870,36 @@ export class LeanAppend extends LeanArithmetic {
         return '++';
     }
 
+    // Preserve ![x] literally. A coercion (x : Fin 1 → α) instead displays x
+    // through the ordinary ascription renderer.
+    static vectorRows(prefix, suffix) {
+        const vector = suffix.peelParen();
+        if (vector instanceof L.LeanNot && vector.isVectorLiteral &&
+            !(vector.arg.arg instanceof L.LeanCaret || vector.arg.arg instanceof L.LeanArgsCommaSeparated))
+            return [[prefix, suffix]];
+        if (!(vector instanceof L.LeanParenthesis && vector.arg instanceof L.LeanColon)) return null;
+        const type = vector.arg.rhs;
+        if (!(type instanceof L.Lean_rightarrow) || type.rhs instanceof L.Lean_rightarrow) return null;
+        const domain = type.lhs;
+        if (domain instanceof L.LeanArgsSpaceSeparated && domain.args.length === 2 &&
+            domain.args[0].text === 'Fin' && domain.args[1].text === '1')
+            return [[prefix, suffix]];
+        return null;
+    }
+
+    matrixLatexSpec() {
+        return LeanAppend.vectorRows(this.lhs, this.rhs) ?? super.matrixLatexSpec();
+    }
+
+    latexFormat() {
+        const rows = this.matrixLatexSpec();
+        return rows ? LeanAppend.bmatrixFormat(rows.length, rows[0].length) : super.latexFormat();
+    }
+
+    latexArgs(syntax) {
+        return this.matrixLatexArgs(syntax) ?? super.latexArgs(syntax);
+    }
+
     static bmatrixFormat(nrows, ncols) {
         const row = Array(ncols).fill('%s').join(' & ');
         return '\\begin{bmatrix} ' + Array(nrows).fill(row).join(' \\\\ ') + ' \\end{bmatrix}';

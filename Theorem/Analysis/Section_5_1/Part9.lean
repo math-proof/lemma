@@ -2,8 +2,8 @@ module
 
 public import Mathlib
 public import Theorem.Analysis.Section_4_3.Part2
-public import Abbrev.Analysis.Section_5_1.Part8
-public import Abbrev.Analysis.Section_5_1.Part6
+public import Abbrev.Sequence.Prop.IsBounded
+public import Abbrev.Chapter5.Prop.Rat.FunctionFin_Rat
 public import Theorem.Analysis.Section_5_1.Part5
 set_option doc.verso.suggestions false
 

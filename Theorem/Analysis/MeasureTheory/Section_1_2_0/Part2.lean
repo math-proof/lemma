@@ -4,6 +4,8 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Topology.Instances.Irrational
 public import Def.Analysis.MeasureTheory.Section_1_2_0
+public import Abbrev.Prop.SetEuclideanSpace'
+public import Abbrev.BoundedInterval.Real
 open BoundedInterval
 
 

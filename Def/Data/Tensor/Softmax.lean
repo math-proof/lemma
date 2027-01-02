@@ -8,7 +8,11 @@ public import Def.ListNat.ListNat.ListNat
 public import Def.Data.Vector.Basic.Part2
 public import Init.Data.List.Nat.Prod
 public import Def.Tensor.Tensor_EraseIdx.Nat
-public import Def.Data.Tensor.Utils
+public import Instance.Data.Tensor.Tensor
+public import Lemma.Nat.NotLt.is.Ge
+public import Lemma.List.Lt_LengthInsertIdxEraseIdx.GtLength
+public import Lemma.List.EqEraseIdx.LeLength
+public import Def.Tensor_EraseIdx.Tensor
 
 @[expose] public section
 

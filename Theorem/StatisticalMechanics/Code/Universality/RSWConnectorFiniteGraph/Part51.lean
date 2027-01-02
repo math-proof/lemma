@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part48
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part11
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part61
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part62
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part64
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part68
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part69
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -98,7 +105,7 @@ theorem rlc_connectorOuterReducedNumer_eq_inactive_mul_splitNumer {n : Int}
                 ((FK.activeSplitEquiv
                   (rlc_connectorFiniteGraph gamma gamma')).symm
                     (eta, xi))) := by
-            simpa only [Function.comp_apply] using
+            exact
               (Set.indicator_comp_right
                 (rlc_connectorReducedStateOfConfig gamma gamma')
                 (s := A) (g := fun _ => (1 : Real)))

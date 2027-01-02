@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.Intervals.Part5
+import all Def.StatisticalMechanics.Code.Exact3D.Intervals.Part6
+import all Def.StatisticalMechanics.Code.Exact3D.Intervals.Part7
+import all Def.StatisticalMechanics.Code.Exact3D.Intervals.Part8
+import all Def.StatisticalMechanics.Code.Exact3D.Intervals.Part9
+import all Def.StatisticalMechanics.Code.Exact3D.Intervals.Part11
 public import Mathlib
 public import Def.StatisticalMechanics.Code.Exact3D.Intervals.Part11
 

@@ -62,7 +62,7 @@ private lemma main
       ([i < u ⊓ n] (((A[(i + n - u ⊓ n : ℕ), (i + n - u ⊓ n : ℕ):(n : ℕ)] : Fin (u ⊓ n - i) → ℝ) + (V'[(i + n - u ⊓ n : ℕ), :(u ⊓ n - i : ℕ)] : Fin (u ⊓ n - i) → ℝ) : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
       ℝ* ^ (n × u ⊓ n)) - (([i < n] (((A[i, (i : ℕ):(n ⊓ (i + u) : ℕ)] : Fin (n ⊓ (i + u) - i) → ℝ) + (V'[i, :(n ⊓ (i + u) - i : ℕ)] : Fin (n ⊓ (i + u) - i) → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) :
       Fin 1 → Fin n → ℝ*)ᵀ
-  (((A + V : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + (((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  (((A + V : ℝ ^ (n × n)) : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu) * ∞).softmax ≈
     (Matrix.vstack
       ([i < n - u ⊓ n] ((0 : Fin i → ℝ*) ++ ((z[(i : ℕ)]'(by have := i.isLt; omega)).exp : Fin (u ⊓ n) → ℝ*) ++ (0 : Fin (n - i - u ⊓ n) → ℝ*) : Fin n → ℝ*))
       ([i < u ⊓ n] ((0 : Fin (i + n - u ⊓ n) → ℝ*) ++ ((z[(i + n - u ⊓ n : ℕ)]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[:(u ⊓ n - i : ℕ)].exp : Fin (u ⊓ n - i) → ℝ*) : Fin n → ℝ*)) :
@@ -625,7 +625,7 @@ private lemma tf
       ([i < u ⊓ n - 1] (((A[(n - (u ⊓ n - 1) + i : ℕ), (n - (u ⊓ n - 1) + i : ℕ):(n : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ) + (V'[(n - (u ⊓ n - 1) + i : ℕ), :(u ⊓ n - 1 - i : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ) : Fin (u ⊓ n - 1 - i) → ℝ*) ++ -∞ * (1 : Fin (i + 1) → ℝ*) : Fin (u ⊓ n) → ℝ*)) :
       ℝ* ^ (n × u ⊓ n)) - (([i < n] (((A[i, (i : ℕ):(n ⊓ (i + u) : ℕ)] : Fin (n ⊓ (i + u) - i) → ℝ) + (V'[i, :(n ⊓ (i + u) - i : ℕ)] : Fin (n ⊓ (i + u) - i) → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) :
       Fin 1 → Fin n → ℝ*)ᵀ
-  (((A + V : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + (((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  (((A + V : ℝ ^ (n × n)) : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu) * ∞).softmax ≈
     (Matrix.vstack
       ([i < n - (u ⊓ n - 1)] ((0 : Fin i → ℝ*) ++ ((z[(i : ℕ)]'(by have := i.isLt; omega)).exp : Fin (u ⊓ n) → ℝ*) ++ (0 : Fin (n - i - u ⊓ n) → ℝ*) : Fin n → ℝ*))
       ([i < u ⊓ n - 1] ((0 : Fin (n - (u ⊓ n - 1) + i) → ℝ*) ++ ((z[(n - (u ⊓ n - 1) + i : ℕ)]'(by have := i.isLt; omega))[(0 : ℕ):(u ⊓ n - 1 - i : ℕ)].exp : Fin (u ⊓ n - 1 - i) → ℝ*) : Fin n → ℝ*)) :
@@ -745,4 +745,4 @@ private lemma tf
 
 
 -- created on 2022-03-30
--- updated on 2026-12-26
+-- updated on 2027-01-02

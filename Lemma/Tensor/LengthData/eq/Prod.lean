@@ -5,7 +5,10 @@ import Def.Tensor.Tensor.Tensor.Function_Function
 import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.Stack.Unexpander
 import Def.Tensor.Unexpander
-import Def.Data.Tensor.Prod
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Def.ListNat.SimeqSize_FinProd
+import Def.Tensor.Tensor_EraseIdx.Nat
 
 
 @[path]

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction
+import all Def.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.RSWRetainedAnchoredContour.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction.Part3
 open Function MeasureTheory Set

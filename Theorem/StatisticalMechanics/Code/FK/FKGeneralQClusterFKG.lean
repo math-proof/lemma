@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FK.TwoPointPositiveFull
 public import Theorem.StatisticalMechanics.Code.FK.FKGeneralQInfiniteFKG
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteFiniteEnergy.Part2
 public import Theorem.StatisticalMechanics.Code.FK.TwoPointPositiveFull

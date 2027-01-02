@@ -18,7 +18,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
-def sixVertexExplicitResolvedCompatiblePairing
+@[expose] def sixVertexExplicitResolvedCompatiblePairing
     {T : EvenTorus} {left right : Fin (T.width + 1)} {k : Nat}
     (resolved : SixVertexExplicitResolvedMarkedPair T left right k)
     (layer : Bool) :
@@ -31,7 +31,7 @@ def sixVertexExplicitResolvedCompatiblePairing
       resolved.1.2 resolved.2 layer⟩
 
 
-def sixVertexExplicitResolvedColoredPair
+@[expose] def sixVertexExplicitResolvedColoredPair
     {T : EvenTorus} {left right : Fin (T.width + 1)} {k : Nat}
     (resolved : SixVertexExplicitResolvedMarkedPair T left right k) :
     FKColoredLoopPairingPair T := fun layer =>

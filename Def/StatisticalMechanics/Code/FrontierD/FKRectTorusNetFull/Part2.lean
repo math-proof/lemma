@@ -1,7 +1,8 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusNetMonotonicity
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusConnected.Part2
-public import Abbrev.StatisticalMechanics.Code.FrontierD.FKRectTorusNetFull.Part2
+public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusNetFull.Part3
+public import Abbrev.FrontierD.Vertex.FKRectTorus
 open SimpleGraph
 
 

@@ -82,7 +82,8 @@ public import Def.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part10
 public import Def.v1.Atlas.EllipticCurves.code.Divisors.Part5
 public import Def.v1.Atlas.EllipticCurves.code.DualIsogeny
 public import Def.v1.Atlas.EllipticCurves.code.ECDLP.Part4
-public import Def.v1.Atlas.EllipticCurves.code.ECM.Part3
+public import Mathlib
+public import Def.ECMResult.Prop
 public import Def.v1.Atlas.EllipticCurves.code.EisensteinSeries
 public import Def.v1.Atlas.EllipticCurves.code.EllipticFunction.Part3
 public import Inductive.v1.Atlas.EllipticCurves.code.EndAlgClassification

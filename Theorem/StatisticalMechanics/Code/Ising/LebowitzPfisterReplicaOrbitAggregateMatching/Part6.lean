@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitAggregateMatching.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitAggregateMatching.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPooledTraceFiber.Part6
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPooledTraceFiber.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part8
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOffdiagSwitching.Part3
@@ -45,9 +49,9 @@ theorem lpReplicaAggregateSelectedSeamHall_iff_capacity
         Finset.univ.filter fun y =>
           ∃ z, z ∈ S ∧ f z = g y := by
       ext y
-      simp only [lpReplicaAggregateSelectedSeamNeighbors,
-        LPReplicaAggregateSelectedSeamRelated, Finset.mem_biUnion,
-        Finset.mem_filter, Finset.mem_univ, true_and, f, g]
+      rw [Finset.mem_biUnion, Finset.mem_filter, and_iff_right (Finset.mem_univ _)]
+      exact exists_congr fun z => and_congr_right fun _ =>
+        ⟨fun h => (Finset.mem_filter.mp h).2, fun h => Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩⟩
     rwa [hneighbors] at hS
   · intro hcapacity
     have hfiber : forall k : I,
@@ -64,9 +68,9 @@ theorem lpReplicaAggregateSelectedSeamHall_iff_capacity
         Finset.univ.filter fun y =>
           ∃ z, z ∈ S ∧ f z = g y := by
       ext y
-      simp only [lpReplicaAggregateSelectedSeamNeighbors,
-        LPReplicaAggregateSelectedSeamRelated, Finset.mem_biUnion,
-        Finset.mem_filter, Finset.mem_univ, true_and, f, g]
+      rw [Finset.mem_biUnion, Finset.mem_filter, and_iff_right (Finset.mem_univ _)]
+      exact exists_congr fun z => and_congr_right fun _ =>
+        ⟨fun h => (Finset.mem_filter.mp h).2, fun h => Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩⟩
     rwa [hneighbors]
 
 
@@ -105,12 +109,9 @@ theorem lpReplicaAggregateConnectedSeamHall_of_selectedSeamHall
       simp only [Finset.mem_biUnion] at hy ⊢
       obtain ⟨z, hz, hyz⟩ := hy
       refine ⟨z, hz, ?_⟩
-      simp only [lpReplicaAggregateSelectedSeamNeighbors,
-        Finset.mem_filter, Finset.mem_univ, true_and] at hyz
-      simp only [lpReplicaAggregateConnectedSeamNeighbors,
-        Finset.mem_filter, Finset.mem_univ, true_and]
-      exact lpReplicaAggregateSelectedSeamRelated_connected
-        G sites hsite q z y hyz
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        lpReplicaAggregateSelectedSeamRelated_connected G sites hsite q z y
+          (Finset.mem_filter.mp hyz).2⟩
 
 
 theorem lpReplicaAggregateDecoratedInjection_of_selectedSeamCapacity

@@ -18,7 +18,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
-def FKColoredStrandSplice.ofBoundaryInvariant
+@[expose] def FKColoredStrandSplice.ofBoundaryInvariant
     {T : EvenTorus} (source : FKColoredLoopPairingPair T)
     (targetPairing : Bool -> FKMedialLoopPairing T)
     (slotEquiv : FKLayeredStrandSlot T ≃ FKLayeredStrandSlot T)

@@ -45,7 +45,7 @@ noncomputable def CoherentSheavesCurves.K0.lift (R : Type*) [Ring R]
 def CoherentSheavesCurves.SESRelation (R : Type*) [CommRing R] :=
   DegreeAdditivity.K0SESRelation R
 
-end GrothendieckGroup
+end Saturation
 
 section Degree
 

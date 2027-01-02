@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedInteractionCore.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part2
 open scoped BigOperators
@@ -32,26 +34,30 @@ theorem fkRectRefinedScaleDart_path (d : FKRectIntegralSquareDart) :
       (fkRectRefinedScaleDart d) := by
   rcases d with ⟨⟨x, y⟩, mu⟩
   fin_cases mu
-  · convert fkRectRefinedFourEast_path
-      (fkRectRefinedScalePoint (x, y)) using 1 <;>
-      simp [fkRectRefinedScalePoint, fkRectIntegralSquareDartEnd,
-        StatMech.Onsager.ons_dirExponentX,
-        StatMech.Onsager.ons_dirExponentY] <;> ring
-  · convert fkRectRefinedFourNorth_path_public
-      (fkRectRefinedScalePoint (x, y)) using 1 <;>
-      simp [fkRectRefinedScalePoint, fkRectIntegralSquareDartEnd,
-        StatMech.Onsager.ons_dirExponentX,
-        StatMech.Onsager.ons_dirExponentY] <;> ring
-  · convert fkRectRefinedFourWest_path_public
-      (fkRectRefinedScalePoint (x, y)) using 1 <;>
-      simp [fkRectRefinedScalePoint, fkRectIntegralSquareDartEnd,
-        StatMech.Onsager.ons_dirExponentX,
-        StatMech.Onsager.ons_dirExponentY] <;> ring
-  · convert fkRectRefinedFourSouth_path
-      (fkRectRefinedScalePoint (x, y)) using 1 <;>
-      simp [fkRectRefinedScalePoint, fkRectIntegralSquareDartEnd,
-        StatMech.Onsager.ons_dirExponentX,
-        StatMech.Onsager.ons_dirExponentY] <;> ring
+  · convert! fkRectRefinedFourEast_path
+      (fkRectRefinedScalePoint (x, y)) using 1
+    simp [fkRectRefinedScalePoint, fkRectIntegralSquareDartEnd,
+      StatMech.Onsager.ons_dirExponentX,
+      StatMech.Onsager.ons_dirExponentY]
+    ring
+  · convert! fkRectRefinedFourNorth_path_public
+      (fkRectRefinedScalePoint (x, y)) using 1
+    simp [fkRectRefinedScalePoint, fkRectIntegralSquareDartEnd,
+      StatMech.Onsager.ons_dirExponentX,
+      StatMech.Onsager.ons_dirExponentY]
+    ring
+  · convert! fkRectRefinedFourWest_path_public
+      (fkRectRefinedScalePoint (x, y)) using 1
+    simp [fkRectRefinedScalePoint, fkRectIntegralSquareDartEnd,
+      StatMech.Onsager.ons_dirExponentX,
+      StatMech.Onsager.ons_dirExponentY]
+    ring
+  · convert! fkRectRefinedFourSouth_path
+      (fkRectRefinedScalePoint (x, y)) using 1
+    simp [fkRectRefinedScalePoint, fkRectIntegralSquareDartEnd,
+      StatMech.Onsager.ons_dirExponentX,
+      StatMech.Onsager.ons_dirExponentY]
+    ring
 
 
 end

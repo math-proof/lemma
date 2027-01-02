@@ -1,5 +1,9 @@
 module
-public import Def.v1.Atlas.TensorCategories.code.ConcreteInstances.Part2
+public import Theorem.v1.Atlas.TensorCategories.code.NicholsZoeller
+public import Theorem.Category.Atlas.v1.TensorCategories.code.NicholsZoeller
+public import Theorem.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctorProjective
+public import Class.CategoryTheory.SurjectiveQuasiTensorFunctor.Type.Field.Type.Category.MonoidalCategory.Abelian.Type.Category.MonoidalCategory.Abelian
+public import Def.SubHopfAlgebra.LinearEquiv.Type.Type
 @[expose] public section
 
 

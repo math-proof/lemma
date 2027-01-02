@@ -1,6 +1,7 @@
 module
 public import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part16
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
+public import Abbrev.Prop.SetEuclideanSpace'
 
 
 public section

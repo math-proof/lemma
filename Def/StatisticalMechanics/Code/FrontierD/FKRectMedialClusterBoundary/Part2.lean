@@ -20,7 +20,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
-def fkRectMedialComponentToPrimalComponent
+@[expose] def fkRectMedialComponentToPrimalComponent
     (R : FKRectTorus) (omega : R.Configuration) :
     (fkMedialLoopGraph R.medialTorus
         (fkRectConfigurationToMedialPairing R omega)).ConnectedComponent ->

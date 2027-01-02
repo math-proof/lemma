@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part9
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part3
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17
 public import Def.StatisticalMechanics.Code.Exact3D.Intervals.Part12
 public import Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part9

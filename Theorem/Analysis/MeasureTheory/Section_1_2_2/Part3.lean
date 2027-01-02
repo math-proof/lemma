@@ -1,6 +1,8 @@
 module
 public import Theorem.Analysis.MeasureTheory.Section_1_2_1.Part15
-public import Abbrev.Analysis.MeasureTheory.Section_1_2_2.Part2
+public import Theorem.Analysis.MeasureTheory.Section_1_2_2.Part2
+public import Abbrev.SetReal
+public import Abbrev.Prop.SetEuclideanSpace'
 public section
 open BoundedInterval
 

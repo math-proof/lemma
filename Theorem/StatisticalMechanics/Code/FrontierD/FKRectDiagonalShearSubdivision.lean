@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectDiagonalShearSubdivision
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusDevelopedWinding
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part9
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part12
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanExteriorClosure.Part8
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectDiagonalShearSubdivision

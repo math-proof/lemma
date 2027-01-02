@@ -1,7 +1,12 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Analysis/SpecialFunctions/CompleteExponentialAutonomousFunction.lean -/
 module
 
-public import Def.Analysis.SpecialFunctions.CompleteExponentialAutonomousFunction.Part2
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Theorem.Analysis.SpecialFunctions.CompleteExponentialAutonomousFunction
+public import Def.MetaMathlibExt.FunctionNatComplex.FunctionFin_Complex.Complex.Lt0.Nat
 
 public section
 

@@ -1,4 +1,17 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitSequentialExchange
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part20
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part7
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPooledTraceFiber
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPairedCutInjection.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaSeamCrossing
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part8
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPairedCutHallExact
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitExactTagProjection
@@ -276,10 +289,11 @@ theorem LPReplicaRightCoupledPairedCut.doubledHalf_ne_seamSource
       {lpReplicaCurrentLeft sites i} := by
     ext x
     rcases x with (x | b)
-    · rcases x with x | x <;>
+    · have hleftApply (a : V) : lpReplicaCurrentLeftEmbedding a = Sum.inl (Sum.inl a) := rfl
+      rcases x with x | x <;>
         simp [lpMatchingSeamSource, lpReplicaCurrentLeft,
           lpReplicaCurrentRight, lpReplicaCurrentLeftSide,
-          lpReplicaCurrentLeftEmbedding, lpReplicaCurrentGhost0,
+          hleftApply, lpReplicaCurrentGhost0,
           Finset.mem_symmDiff]
     · cases b <;>
         simp [lpMatchingSeamSource, lpReplicaCurrentLeft,

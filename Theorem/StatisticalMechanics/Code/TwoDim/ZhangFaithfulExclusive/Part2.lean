@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.FrameChangeIso.Part7
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part11
+import all Def.StatisticalMechanics.Code.RSW.Defs.Part3
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFaithfulExclusive
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFaithfulExclusive.Part2
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part12
+import all Def.StatisticalMechanics.Code.Universality.ConnectedRCoastClose.Part12
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.TwoDim.ZhangHarris.Part7
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanExteriorClosure.Part8

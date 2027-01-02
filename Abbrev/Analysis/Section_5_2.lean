@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Abbrev.Analysis.Section_5_1.Part3
+public import Abbrev.Sequence.Sequence.Int.from
 public import Def.Analysis.Section_4_3
 @[expose] public section
 

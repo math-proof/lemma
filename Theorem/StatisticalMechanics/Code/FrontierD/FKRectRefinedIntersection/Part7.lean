@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundary
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialBoundaryWalk.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedInteractionCore.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part6
 open scoped BigOperators

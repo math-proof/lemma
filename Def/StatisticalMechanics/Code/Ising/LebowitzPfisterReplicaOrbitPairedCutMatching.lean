@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedMatching.Part3
 public import Mathlib.Combinatorics.Hall.Basic
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitSequentialExchange.Part5
 public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPairedCutMatching

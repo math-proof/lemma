@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part37
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part36
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part93
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -92,6 +96,7 @@ theorem rlc_openSub_fourTrace_force {n : Int}
         (rlc_connectorForceFourTraceConfig gamma gamma' tau) =
       FK.openSub (rlc_connectorFiniteGraph gamma gamma') tau ⊔
         rlc_connectorTraceWiring gamma gamma' := by
+  dsimp only [rlc_connectorFourTracePlanarDomain]
   ext x y
   rw [FK.openSub_adj, SimpleGraph.sup_adj]
   constructor

@@ -23,7 +23,7 @@ namespace FKPowerLawToIsingAnalyticRGToExponentTarget
 variable {C : RGCertificate Ising3DModel}
 
 
-def toFKTarget
+@[expose] def toFKTarget
     (T : FKPowerLawToIsingAnalyticRGToExponentTarget C) :
     FKToIsingAnalyticRGToExponentTarget C where
   δ := T.betaδ

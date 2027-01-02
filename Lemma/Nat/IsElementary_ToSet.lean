@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part16
+import Abbrev.Prop.SetEuclideanSpace'
 open BoundedInterval
 open Box
 

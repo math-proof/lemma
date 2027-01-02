@@ -1,5 +1,7 @@
 module
-public import Abbrev.Analysis.MeasureTheory.Section_1_2_2.Part3
+public import Theorem.Analysis.MeasureTheory.Section_1_2_1.Part15
+public import Def.Analysis.MeasureTheory.Section_1_2_2
+public import Abbrev.Prop.SetEuclideanSpace'
 public import Def.Analysis.MeasureTheory.Section_1_2_3
 open scoped Pointwise
 

@@ -1,5 +1,6 @@
 import Lemma.Tensor.SEqResize_0.of.Eq_Get_0.GtLength_0
 import Def.Tensor.Tensor_MatmulShape.Tensor
+import Def.Tensor.Tensor_Set.Nat.FinLength
 open Bool Tensor Vector
 
 

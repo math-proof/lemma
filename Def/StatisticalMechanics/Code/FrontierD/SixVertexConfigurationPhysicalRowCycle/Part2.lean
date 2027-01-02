@@ -1,8 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationPhysicalRowCycle
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationPhysicalCommonFactor.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexBalancedTransferBridge.Part10
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall.Part4
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationPhysicalRowCycle.Part2
+public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationPhysicalRowCycle.Part2
+public import Abbrev.FrontierD.Type.FinAddWidth_1.EvenTorus.SixVertexVerticalRowsInSector
+public import Abbrev.FrontierD.Type.FinHeight.FunctionFinHeight_SixVertexRowWidth
 open Finset
 
 

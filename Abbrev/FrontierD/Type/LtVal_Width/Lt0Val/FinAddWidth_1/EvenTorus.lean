@@ -1,5 +1,6 @@
 module
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationCumulativePairedBranch
+public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationPhysicalRowCycle
 @[expose] public section
 
 
@@ -13,5 +14,11 @@ abbrev SixVertexConfigurationCumulativePairedBranchEmbeddings
     (SixVertexConfigurationCumulativeTarget T middle)
     sixVertexConfigurationCumulativeTotalC
     sixVertexConfigurationCumulativeTotalC
+
+abbrev SixVertexPhysicalRowCycleSource
+    (T : EvenTorus) (middle : Fin (T.width + 1))
+    (hmiddle_pos : 0 < middle.val) (hmiddle_lt : middle.val < T.width) :=
+  SixVertexMarkedSectorRowCycle T ⟨middle.val - 1, by omega⟩ ×
+    SixVertexMarkedSectorRowCycle T ⟨middle.val + 1, by omega⟩
 
 end StatMech.FrontierD

@@ -27,7 +27,10 @@ public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.SpaceCurves
 public import Def.v1.Atlas.DifferentialGeometry.code.DegreeTheory
 public import Def.v1.Atlas.DifferentialGeometry.code.ExteriorAlgebra.Part2
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.FourVertex
-public import Def.v1.Atlas.DifferentialGeometry.code.FrameSingularity.Part2
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Structure.v1.Atlas.DifferentialGeometry.code.FrameSingularity
+public import Def.FrameSingularity.ProdRealS.ProdRealS
+public import Def.FrameSingularity.Real.Real.FunctionProdSRealS
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic

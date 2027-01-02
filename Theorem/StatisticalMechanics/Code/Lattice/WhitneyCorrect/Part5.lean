@@ -7,7 +7,8 @@ public import Theorem.StatisticalMechanics.Code.Lattice.CrossingParity.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanEnclosure.Part6
 public import Theorem.StatisticalMechanics.Code.Lattice.WhitneyBridge.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanBridgeCycle.Part10
-public import Def.StatisticalMechanics.Code.Lattice.WhitneyCorrect.Part4
+public import Theorem.StatisticalMechanics.Code.Lattice.WhitneyCorrect.Part4
+public import Def.Lattice.Prop
 open SimpleGraph Set
 
 

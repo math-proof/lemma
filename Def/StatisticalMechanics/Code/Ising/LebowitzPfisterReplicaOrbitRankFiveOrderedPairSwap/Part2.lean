@@ -32,7 +32,7 @@ def LPReplicaAggregateDecoratedSource.IsCanonicalOrderedPair
     ((Fintype.equivFin I) z.2.1).val
 
 
-def LPReplicaAggregateDecoratedSourcePairRepresentative
+@[expose] def LPReplicaAggregateDecoratedSourcePairRepresentative
     (G : SimpleGraph V) (sites : I -> V)
     (q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat) :=
   {z : LPReplicaAggregateDecoratedSource G sites q //

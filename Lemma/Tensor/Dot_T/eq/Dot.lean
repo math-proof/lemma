@@ -1,5 +1,6 @@
 import Lemma.Tensor.DotT.eq.Dot
 import Lemma.Tensor.EqTT
+import Def.Tensor.Tensor_Set.Nat.FinLength
 open Tensor
 
 

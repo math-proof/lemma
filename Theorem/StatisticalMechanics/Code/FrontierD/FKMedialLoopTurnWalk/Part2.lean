@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurningFiber.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurnWalk.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurningFiber.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3

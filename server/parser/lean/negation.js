@@ -37,7 +37,7 @@ export class Lean_lnot extends LeanProp(LeanUnary) {
     }
 }
 
-export class LeanNot extends LeanProp(LeanUnary) {
+export class LeanNot extends LeanUnary {
     static { this.register(); }
 
     static input_priority = 40;
@@ -50,15 +50,41 @@ export class LeanNot extends LeanProp(LeanUnary) {
         return '\\text{!}';
     }
 
+    get isVectorLiteral() {
+        return !this.space && this.arg instanceof L.LeanBracket && !this.subscript;
+    }
+
+    get isBracketNotation() {
+        return !this.space && (this.arg instanceof L.LeanBracket ||
+            this.arg instanceof LeanNot && this.arg.isVectorLiteral);
+    }
+
+    insert_space(caret) {
+        if (caret instanceof L.LeanCaret) this.space = (this.space ?? '') + ' ';
+        return caret;
+    }
+
+    isProp() {
+        return !this.isBracketNotation;
+    }
+
+    append(node, kind) {
+        if (this.isBracketNotation)
+            return L.LeanPairedGroup.prototype.append.call(this, node, kind);
+        return super.append(node, kind);
+    }
+
     is_indented() {
         return this.parent instanceof L.LeanStatements;
     }
 
     latexFormat() {
+        if (this.subscript) return `!_{${L.LeanToken.subscript[this.subscript]}}%s`;
+        if (this.isBracketNotation) return '!%s';
         return `${this.command} %s`;
     }
 
     strFormat() {
-        return `${this.operator}%s`;
+        return `!${this.subscript ?? ''}${this.space ?? ''}%s`;
     }
 }

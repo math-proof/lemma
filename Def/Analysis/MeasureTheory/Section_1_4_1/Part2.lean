@@ -4,6 +4,7 @@ public import Def.Analysis.MeasureTheory.Section_1_3_5.Part3
 public import Def.Analysis.MeasureTheory.Section_1_4_1
 public import Instance.OrderTop.ConcreteBooleanAlgebra
 public import Instance.OrderBot.ConcreteBooleanAlgebra
+public import Abbrev.Prop.SetEuclideanSpace'
 
 
 @[expose] public section

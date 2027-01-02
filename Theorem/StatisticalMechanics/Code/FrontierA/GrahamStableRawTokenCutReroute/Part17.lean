@@ -1,4 +1,17 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferMatching.Part11
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamGateDiscrepancy.Part12
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part12
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part15
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part16
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part10
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferGF2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferGF2.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamFourColorBalancedCore.Part8
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part24
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity.Part5
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part16
@@ -280,9 +293,7 @@ theorem canonicalStableRawExceptionalEdgeNext_twoRowCollision
     intro h
     apply canonicalStableRawExceptionalEdgeNext_target_ne
       ends m j k l zero hloop hjk hkl hk0 p hno s
-    have hraw := congrArg rawEquiv h
-    simpa only [q, r, rawEquiv, Equiv.apply_symm_apply] using
-      (congrArg (fun x => x.1) hraw).symm
+    exact (congrArg Subtype.val (rawEquiv.symm.injective h)).symm
   refine ⟨q, r, hqr, ?_, ?_, ?_, ?_⟩
   · simpa only [q, a, rawEquiv] using hqA
   · simpa only [q, owner, b, rawEquiv] using hqOwner
@@ -1389,7 +1400,7 @@ theorem ownerStableSquare_targets_isolated_in_minimalCycle
     intro q hqStart hqStop hqn hqSucc
     have hqOld := target_ne hqStop hnStop hqn
     have hqStartNe : q ≠ start := by
-      simpa only [hnNext, if_neg] using hqSucc
+      simpa only [if_neg hnNext] using hqSucc
     have hqWrap := target_ne hqStop hstartStop hqStartNe
     have hnextRepeat : target (n + 1) = target start := by
       rw [hnEq]

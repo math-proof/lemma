@@ -115,7 +115,12 @@ public import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Thm_1_16
 public import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Thm_1_19
 public import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Thm_1_6
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter10.Schwartz_Repr.Part2
-public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter11.AdvancedResults.Part3
+public import Mathlib.Analysis.Distribution.FourierMultiplier
+public import Abbrev.Chapter11.FunctionTemperedDistributionSRn_Complex
+public import Def.Chapter11.Prop.Complex
+public import Def.Chapter11.Function.Nat
+public import Def.Chapter11.Prop.RnAdd_1Complex.Real.Nat
+public import Def.Chapter11.Function.Nat.MvPolynomialFin_Complex
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter11.Defs_and_Props.Part3

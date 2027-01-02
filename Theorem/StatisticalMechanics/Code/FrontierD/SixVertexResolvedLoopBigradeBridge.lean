@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairExplicitDecoration.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredLoopPairing.Part12
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairResolvedInjection.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLoopPairBigrade
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexResolvedLoopBigradeBridge
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairResolvedInjection
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLoopPairBigrade.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairResolvedInjection.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexLoopPairBigrade.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexResolvedLoopBigradeBridge

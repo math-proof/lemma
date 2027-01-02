@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusWindingSubgroup.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusWindingGeneration
 open Finset SimpleGraph
 

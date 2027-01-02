@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.IntegralSquareTorusIntersection
+import all Def.StatisticalMechanics.Code.FrontierD.IntegralSquareTorusIntersection.Part9
 public import Theorem.StatisticalMechanics.Code.Onsager.TorusIntersection.Part8
 public import Def.StatisticalMechanics.Code.FrontierD.IntegralSquareTorusIntersection.Part9
 open scoped BigOperators

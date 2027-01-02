@@ -1,5 +1,21 @@
 module
-public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
+public import Mathlib.CategoryTheory.Monoidal.Functor
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.CategoryTheory.Functor.EpiMono
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Mathlib.CategoryTheory.Linear.Basic
+public import Mathlib.CategoryTheory.Monoidal.Preadditive
+public import Mathlib.CategoryTheory.Monoidal.Linear
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
+public import Mathlib.CategoryTheory.Linear.FunctorCategory
+public import Structure.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part3
 public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Theorem.Category.Atlas.v1.TensorCategories.code.MonoidalFunctorsCohomology
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
@@ -94,6 +110,7 @@ def FiberFunctorIsoClasses
 
 /-- Two fiber functors are monoidally isomorphic if there is an isomorphism of their
 underlying functors that respects the monoidal structures. -/
+@[expose]
 def MonoidalFiberFunctorIsomorphic
     (k : Type w) [Field k]
     (C : Type u) [Category.{v} C] [MonoidalCategory C] [Abelian C]
@@ -103,6 +120,7 @@ def MonoidalFiberFunctorIsomorphic
   ∃ (e : F₁.F ≅ F₂.F), NatTrans.IsMonoidal e.hom
 
 /-- Setoid on fiber functors quotienting by monoidal isomorphism. -/
+@[expose]
 noncomputable def monoidalFiberFunctorSetoid
     (k : Type w) [Field k]
     (C : Type u) [Category.{v} C] [MonoidalCategory C] [Abelian C] :
@@ -136,6 +154,7 @@ noncomputable def monoidalFiberFunctorSetoid
   }
 
 /-- Monoidal-isomorphism classes of fiber functors on `C`. -/
+@[expose]
 def MonoidalFiberFunctorIsoClasses
     (k : Type w) [Field k]
     (C : Type u) [Category.{v} C] [MonoidalCategory C] [Abelian C] :=

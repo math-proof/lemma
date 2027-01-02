@@ -1,7 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBalancedTransferBridge.Part9
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalCompletionBigrade
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalCompletionBigrade.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexCheckerHorizontalBigrade
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationPairBigrade.Part2
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalCompletionBigrade.Part5
+public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalCompletionBigrade.Part4
+public import Abbrev.FrontierD.Type.SixVertexHorizontalField.FinAddWidth_1.EvenTorus
 open Finset
 
 

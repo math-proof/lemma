@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusDisjointWinding
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusDisjointWinding.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part7
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusDisjointWinding.Part2
 open SimpleGraph

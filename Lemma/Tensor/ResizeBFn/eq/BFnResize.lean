@@ -5,6 +5,7 @@ import Lemma.Vector.MapMap.eq.Map_Comp
 import Lemma.Vector.ResizeMap.eq.MapResize
 import Lemma.Vector.SplitAtMap.eq.MapSplitAt
 import Instance.Data.Tensor.Tensor
+import Def.Tensor.Tensor_Set.Nat.FinLength
 open Bool List Tensor Vector
 
 

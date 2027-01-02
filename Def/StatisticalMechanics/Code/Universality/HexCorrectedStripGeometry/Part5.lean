@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointMirrorOrbitBoundary.Part3
-public import Abbrev.StatisticalMechanics.Code.Universality.HexCorrectedStripGeometry.Part2
+public import Theorem.StatisticalMechanics.Code.Universality.HexCorrectedStripGeometry.Part5
+public import Abbrev.Universality.Type.Nat.Nat.HexCSIncidence
 
 
 public section
@@ -19,6 +20,7 @@ open Complex HexWalk
 
 noncomputable section
 
+@[expose]
 def hexCSIsInterior {T L : ℕ} (e : HexCSIncidence T L) : Prop :=
   hexAWNeighbor e.vtx.1 e.edge ∈ hexCSVertexSet T L
 

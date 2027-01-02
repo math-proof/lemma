@@ -31,7 +31,11 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 public import Mathlib.Topology.NoetherianSpace
 public import Mathlib.Topology.TietzeExtension
 public import Mathlib.Topology.UniformSpace.HeineCantor
-public import Def.Analysis.Calculus.KolmogorovSuperposition.Part2
+public import Def.SetKsPsi.KsXReal.Nat
+public import Def.Real.Nat.FinAddMul2_1.Nat
+public import Def.Prop.Real.FinAddMul2_1.Nat.Nat
+public import Def.Nat.Real.FinAddMul2_1.Nat.Nat
+public import Def.ksI.Nat.FinAddMul2_1.Nat.Nat
 open scoped BoundedContinuousFunction
 
 public section

@@ -1,4 +1,20 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointVertex.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointVertex.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointVertex
+import all Def.StatisticalMechanics.Code.Universality.HexReturnUniqueness
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part5
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part8
+import all Def.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointWalk
+import all Def.StatisticalMechanics.Code.Universality.HexVertexBijection
+import all Def.StatisticalMechanics.Code.Universality.HexVertexSeparation
+import all Def.StatisticalMechanics.Code.Universality.HexVertexSeparation.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexStripBandClose
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointWalk.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part9
 public import Theorem.StatisticalMechanics.Code.Universality.HexReturnUniqueness.Part3
@@ -612,7 +628,7 @@ theorem specialMidCount_ge_two_of_labels (a : ℂ) (h0 : ℤ) (v du : ℂ)
     (hl : PassesThrough a h0 ts (labelMid v du l)) :
     2 ≤ specialMidCount a h0 v du ts := by
   fin_cases j <;> fin_cases l <;>
-    simp_all [specialMidCount, labelMid]
+    simp_all [specialMidCount, labelMid] <;> split_ifs <;> first | omega | contradiction
 
 
 theorem hexEndpoint_count_ge_two_of_lookahead_mem
@@ -758,11 +774,15 @@ theorem HexCyclicLaunch.extension_counts_of_one
     simp only [specialMidCount, PassesThrough] at hcount hjpass ⊢
     simp only [hsuccMids, hpredMids, List.mem_append,
       List.mem_singleton] at *
-    simp only [labelMid, hexCyclicSucc, hexCyclicPred] at *
+    simp only [hexCyclicSucc, hexCyclicPred,
+      show labelMid v du 0 = v + du from rfl,
+      show labelMid v du 1 = v + hexOmega * du from rfl,
+      show labelMid v du 2 = v + hexOmega ^ 2 * du from rfl] at *
     by_cases hp : v + du ∈ (ofTurns a h0 ts).mids
     all_goals by_cases hq : v + hexOmega * du ∈ (ofTurns a h0 ts).mids
     all_goals by_cases hr : v + hexOmega ^ 2 * du ∈ (ofTurns a h0 ts).mids
     all_goals simp_all
+    all_goals contradiction
 
 
 theorem hexEndpoint_erase_last_launch

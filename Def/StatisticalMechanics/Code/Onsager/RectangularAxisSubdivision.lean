@@ -21,7 +21,7 @@ def onsAnisotropicStepScale (width height : ℕ) (d : Fin 4) : ℕ :=
   if d = 0 ∨ d = 2 then height else width
 
 
-def onsAnisotropicDirectionWord (width height : ℕ)
+@[expose] def onsAnisotropicDirectionWord (width height : ℕ)
     (word : List (Fin 4)) : List (Fin 4) :=
   word.flatMap fun d ↦ List.replicate (onsAnisotropicStepScale width height d) d
 

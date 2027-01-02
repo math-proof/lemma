@@ -15,6 +15,7 @@ public import Mathlib.CategoryTheory.Comma.Final
 public import Mathlib.Topology.Separation.Hausdorff
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section34.Part3
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section34
+public import Class.v1.Atlas.AlgebraicTopologyI.code.Section37
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Section37.Part3
 open CategoryTheory
 open CategoryTheory TopologicalSpace Limits

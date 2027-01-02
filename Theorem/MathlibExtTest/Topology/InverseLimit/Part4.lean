@@ -1,7 +1,8 @@
 module
 public import Def.Topology.InverseLimit
 public import Theorem.Set.InverseLimit
-public import Def.MathlibExtTest.Topology.InverseLimit.Part4
+public import Theorem.MathlibExtTest.Topology.InverseLimit.Part3
+public import Def.InverseLimitTest.All_Function_FunctionFinS3
 
 
 public section

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.FiniteIsingFKBridge.Part4
+import all Def.StatisticalMechanics.Code.Exact3D.FiniteIsingFKBridge.Part2
+import all Def.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge
+import all Def.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets
 public import Theorem.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge.Part5
 public import Theorem.StatisticalMechanics.Code.FK.EsCorrelations.Part4
 public import Theorem.StatisticalMechanics.Code.FK.ThetaZeroBelowPc

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexCorrectedStripAssembly.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexCorrectedStripGeometry.Part11
 public import Def.StatisticalMechanics.Code.Universality.HexCorrectedStripAssembly.Part4
 
@@ -23,12 +24,12 @@ noncomputable section
 
 @[simp] theorem hexCSInteriorMate_edge {T L : ℕ}
     (e : HexCSInteriorIncidence T L) :
-    (hexCSInteriorMate e).1.edge = e.1.edge := rfl
+    (hexCSInteriorMate e).1.edge = e.1.edge := by rfl
 
 @[simp] theorem hexCSInteriorMate_vtx {T L : ℕ}
     (e : HexCSInteriorIncidence T L) :
     (hexCSInteriorMate e).1.vtx.1 =
-      hexAWNeighbor e.1.vtx.1 e.1.edge := rfl
+      hexAWNeighbor e.1.vtx.1 e.1.edge := by rfl
 
 @[simp] theorem hexCSInteriorMate_invol {T L : ℕ}
     (e : HexCSInteriorIncidence T L) :

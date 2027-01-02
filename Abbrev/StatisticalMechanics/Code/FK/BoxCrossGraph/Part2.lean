@@ -8,12 +8,10 @@ public import Theorem.StatisticalMechanics.Code.FK.DomainMarkov.Part5
 public import Theorem.StatisticalMechanics.Code.FK.WiredDominationInner.Part3
 public import Theorem.StatisticalMechanics.Code.Lattice.BoundaryConditions.Part10
 public import Theorem.StatisticalMechanics.Code.FK.BoxCrossGraph.Part15
-open scoped BigOperators
-open SimpleGraph
+public import Abbrev.FK.Type.Nat.Nat
 set_option linter.unusedVariables false
-
-
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/FK/BoxCrossGraph.lean -/
 /-
@@ -26,11 +24,6 @@ LICENSE file in the root directory of this source tree.
 namespace StatMech
 
 namespace FK
-
-open StatMech.Lattice
-
-
-abbrev AnnulusVert (d n : ℕ) : Type := {v : boxVerts d (n+1) // ¬ IsInnerVert d n v}
 
 
 end FK

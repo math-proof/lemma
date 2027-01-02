@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.RectangularAxisSubdivision.Part5
+import all Def.StatisticalMechanics.Code.Onsager.RectangularAxisSubdivision.Part4
 public import Theorem.StatisticalMechanics.Code.Onsager.TorusPrimitiveParity
 public import Def.StatisticalMechanics.Code.Onsager.RectangularAxisSubdivision.Part5
 
@@ -35,13 +37,13 @@ theorem onsCyclicDirectionNonUturn_ofFn
       exact Fin.val_add_one_of_lt (lt_of_le_of_ne (Fin.le_last k) hk)
     simpa [k, hnext] using hnu k
   · intro a ha b hb
-    rw [List.getLast?_eq_getLast (by simp), List.getLast_ofFn] at ha
+    rw [List.getLast?_eq_some_getLast (by simp), List.getLast_ofFn] at ha
     simp only [Option.mem_def, Option.some.injEq] at ha
     rw [List.ofFn_succ] at hb
     simp only [List.head?_cons, Option.mem_def, Option.some.injEq] at hb
     subst a
     subst b
-    simpa using hnu (Fin.last m)
+    simpa using! hnu (Fin.last m)
 
 theorem onsCyclicDirectionNonUturn_ofFn_apply
     {n : ℕ} [NeZero n] (dir : Fin n → Fin 4)
@@ -52,7 +54,7 @@ theorem onsCyclicDirectionNonUturn_ofFn_apply
   by_cases hk : k = Fin.last m
   · subst k
     apply hcyclic.2 (dir (Fin.last m))
-    · rw [List.getLast?_eq_getLast (by simp), List.getLast_ofFn]
+    · rw [List.getLast?_eq_some_getLast (by simp), List.getLast_ofFn]
       simp only [Option.mem_def, Option.some.injEq]
       apply congrArg dir
       apply Fin.ext
@@ -67,7 +69,7 @@ theorem onsCyclicDirectionNonUturn_ofFn_apply
     have h := hchain k.val (by omega)
     have hnext : k + 1 = ⟨k.val + 1, by omega⟩ := by
       apply Fin.ext
-      exact Fin.val_add_one_of_lt (by simpa using hklt)
+      exact Fin.val_add_one_of_lt hklt
     simpa [hnext] using h
 
 theorem onsDirectionNonUturn_comm (d e : Fin 4) :

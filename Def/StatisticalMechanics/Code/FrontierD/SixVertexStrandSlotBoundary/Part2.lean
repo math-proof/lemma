@@ -18,7 +18,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
-noncomputable def fkColoredBlackDartStrandSlotEquiv
+@[expose] noncomputable def fkColoredBlackDartStrandSlotEquiv
     {T : EvenTorus} (pairing : FKMedialLoopPairing T) :
     FKMedialBlackDart T ≃ T.Vertex × Bool :=
   Equiv.ofBijective (fkColoredBlackDartStrandSlot pairing) (by

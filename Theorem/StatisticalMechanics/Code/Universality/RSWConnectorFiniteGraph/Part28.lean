@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part6
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part38
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part39
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part41
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -60,12 +65,17 @@ theorem rlc_extremalSelection_badCollar_inside_not_augmented :
         rlc_traceSplitCounterexampleLeft := by
     rw [rlc_connectorCollaredWallEdges]
     apply Finset.mem_union_right
+    have hmap := rlc_pimsEdgeEquiv_horizontal 1 0
+    norm_num at hmap
+    rw [← hmap]
     apply rlc_pimsEdgeEquiv_mem_connectorPIMSExteriorPreimages
       rlc_traceSplitCounterexampleRight
       rlc_traceSplitCounterexampleLeft
       rlc_extremalSelection_bad_target_mem_connectorEdges
-    · exact rlc_extremalSelection_bad_source_not_connectorEdges
-    · exact rlc_extremalSelection_bad_source_not_traceEdges
+    · rw [hmap]
+      exact rlc_extremalSelection_bad_source_not_connectorEdges
+    · rw [hmap]
+      exact rlc_extremalSelection_bad_source_not_traceEdges
   constructor
   · refine ⟨?_, ?_⟩
     · simp [rlc_connectorVertexToCollared,

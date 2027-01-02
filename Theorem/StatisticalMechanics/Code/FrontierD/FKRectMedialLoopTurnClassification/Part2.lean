@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnClassification
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnGeometry.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnClassification
 open Equiv Finset

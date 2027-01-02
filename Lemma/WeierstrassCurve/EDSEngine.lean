@@ -28,7 +28,7 @@ import Mathlib.Data.Set.Card
 import Mathlib.Algebra.Module.Torsion.Basic
 import Inductive.WeierstrassCurve_EDSEngine_Param
 import Inductive.WeierstrassCurve_Coeff
-import Syntax.Macro.WeierstrassCurve_EDSEngine
+import Syntax.Macro.Tactic.CSimp
 import Instance.WeierstrassCurve_EDSEngine
 import Abbrev.WeierstrassCurve_EDSEngine
 

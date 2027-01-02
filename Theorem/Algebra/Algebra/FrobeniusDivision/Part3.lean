@@ -16,7 +16,8 @@ public import Mathlib.Tactic.NoncommRing
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.Ring
-public import Def.Algebra.Algebra.FrobeniusDivision.Part2
+public import Theorem.Algebra.Algebra.FrobeniusDivision.Part2
+public import Def.FrobeniusDivision.FunctionQuaternionReal.EqAddMulS.Eq_Neg1.Eq_Neg1
 
 /-!
 # Frobenius theorem on real division algebras

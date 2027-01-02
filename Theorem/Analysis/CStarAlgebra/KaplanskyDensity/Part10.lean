@@ -13,7 +13,8 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range
-public import Def.Analysis.CStarAlgebra.KaplanskyDensity.Part10
+public import Theorem.Analysis.CStarAlgebra.KaplanskyDensity.Part9
+public import Def.KaplanskyDensityWanted.Function.FunctionWithLp2Prod
 open scoped PointwiseConvergenceCLM
 open Topology
 

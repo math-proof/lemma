@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectBoundaryConnectivityTransfer.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusRandomCluster.Part5
 public import Theorem.StatisticalMechanics.Code.Foundations.FiniteNonnegativeMatrixRate.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.EulerFaces2.Part2
@@ -83,7 +84,6 @@ theorem finiteBoundaryEdgeRun_component_cross_sum
         have hK := StatMech.Lattice.card_components_sup_edge_of_reachable
           K e.1 e.2 hk
         dsimp only [G', K'] at hind
-        simp only [id_eq] at hind
         rw [hG, hK] at hind
         exact hind
       · have hg : ¬G.Reachable (embed e.1) (embed e.2) := by

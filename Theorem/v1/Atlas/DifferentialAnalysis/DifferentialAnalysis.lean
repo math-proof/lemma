@@ -87,7 +87,10 @@ public import Def.v1.Atlas.DifferentialAnalysis.code.CauchyKernelIntegrability
 public import Theorem.v1.Atlas.DifferentialAnalysis.code.CkBanach.Part2
 public import Instance.v1.Atlas.DifferentialAnalysis.code.CkBanachFix
 public import Def.v1.Atlas.DifferentialAnalysis.code.CommutatorEstimates
-public import Def.v1.Atlas.DifferentialAnalysis.code.CompactSobolevEmbedding.Part2
+public import Instance.v1.Atlas.DifferentialAnalysis.code.CompactSobolevEmbedding
+public import Instance.CoeFun.MemAllWeightedSobolev
+public import Def.SchwartzWeightedSobolev.SchwartzTestFunctionSpace.MemAllWeightedSobolev
+public import Def.SchwartzWeightedSobolev.Prop.FunctionEuclideanSpaceRealFin_Complex.Nat
 public import Theorem.v1.Atlas.DifferentialAnalysis.code.ConeSupportCorollary
 public import Theorem.v1.Atlas.DifferentialAnalysis.code.ConeSupportDef
 public import Def.v1.Atlas.DifferentialAnalysis.code.ContinuousFunctions.Part2

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexResolvedLoopBigradeBridge
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLoopPairBigrade.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairResolvedInjection.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexLoopPairBigrade.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexResolvedLoopBigradeBridge

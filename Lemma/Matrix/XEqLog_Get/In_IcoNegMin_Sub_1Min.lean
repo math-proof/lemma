@@ -49,7 +49,7 @@ private lemma main
   (h₀ : h[i] ∈ Set.Ico (-(i ⊓ (l - 1) : ℤ)) (((n - i) ⊓ u : ℕ) : ℤ)) :
 -- imply
   let z : ℝ* ^ (n × n) :=
-    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
+    ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞).softmax
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
   have : Fact (n - u ⊓ n + u ⊓ n = n) := ⟨Nat.sub_add_cancel inf_le_right⟩
   have : Fact (l ⊓ n - 1 + u ⊓ n = l ⊓ n + u ⊓ n - 1) := by
@@ -171,15 +171,6 @@ private lemma main
     rw [hslice, Real.exp_sub, Real.exp_log (A.Lt0SumExpGet (l := l) (u := u) i)]
     simp only [HDiv.hDiv]
   have hX := XEqSoftmaxAdd_Mul_InftyDivBandPartExp (l := l - 1) (u := u - 1) A i j
-  have hbr :
-    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
-      ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞) := by
-    ext i j
-    change (A : ℝ* ^ (n × n)) i j + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
-      (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) i j * ∞
-    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
-    ring
-  rw [← hbr] at hX
   have hlog := XEqCoeLog.of.XEqCoe.Ne_0 (Real.exp_ne_zero _)
     ((hX).trans
       (XEq.of.Eq (congrArg Hyperreal.ofReal hr)))
@@ -235,7 +226,7 @@ private lemma tf
   (h₀ : h[i] ∈ Set.Ico (-(i ⊓ (l - 1) : ℤ)) (((n - i) ⊓ u : ℕ) : ℤ)) :
 -- imply
   let z : ℝ* ^ (n × n) :=
-    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
+    ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞).softmax
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
   have : Fact (n - u ⊓ n + u ⊓ n = n) := ⟨Nat.sub_add_cancel inf_le_right⟩
   have : Fact (l ⊓ n - 1 + u ⊓ n = l ⊓ n + u ⊓ n - 1) := by

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexCheckerHorizontalBigrade
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexArrowPairBigradeAlignment
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexArrowPairBigradeAlignment.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexCheckerHorizontalBigrade
 

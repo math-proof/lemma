@@ -1,4 +1,19 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoAlignedSlotRoute.Part5
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredLoopPairing
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexStrandSlotBoundary
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part9
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part11
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part13
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part14
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part15
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part20
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part23
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part31
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexStrandSlotBoundary.Part7
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoAlignedSlotRoute.Part5
@@ -154,7 +169,7 @@ theorem sixVertexDegreeTwoAlignedColoredSource_falseDart_true_color
       homega heta hdegree (doubledAlignedBranchSwap x)
     simp only [doubledAlignedBranchSwap_fst,
       doubledAlignedBranchSwap_self] at hdart
-    rw [if_neg heq] at hdart
+    erw [if_neg heq] at hdart
     rw [← hdart, FKColoredLoopPairing.color_blackDart_eq_slotColor]
     exact congrArg
       (fkColoredLayeredSlotColor
@@ -557,6 +572,8 @@ theorem sixVertexDegreeTwoAlignedColoredSource_true_branchSwap_bne_of_false_eq
     have hcrossSwap := sixVertexDegreeTwoAlignedColoredSource_activeSlot_bne
       homega heta hdegree (doubledAlignedBranchSwap x)
     have hswapBranch : (doubledAlignedBranchSwap x).2 = !x.2 := rfl
+    have hpairingSwap : (orientedDartAlignedRetie homega heta hdegree (doubledAlignedBranchSwap x).1).pairingP =
+        (orientedDartAlignedRetie homega heta hdegree (doubledAlignedBranchSwap x).1).pairingQ := hpairing
     by_cases hbranch : x.2 = true
     · have hsameX :
           fkColoredLayeredSlotColor
@@ -579,7 +596,7 @@ theorem sixVertexDegreeTwoAlignedColoredSource_true_branchSwap_bne_of_false_eq
               (true, doubledAlignedVertex (doubledAlignedBranchSwap x),
                 doubledAlignedSlot homega heta hdegree true
                   (doubledAlignedBranchSwap x)) := by
-        simpa [retie, hpairing, hbranch, hswapBranch] using hcrossSwap
+        simpa [retie, hpairingSwap, hbranch, hswapBranch] using hcrossSwap
       apply bne_iff_ne.mpr
       intro heq
       apply hneSwap
@@ -605,7 +622,7 @@ theorem sixVertexDegreeTwoAlignedColoredSource_true_branchSwap_bne_of_false_eq
               (true, doubledAlignedVertex (doubledAlignedBranchSwap x),
                 doubledAlignedSlot homega heta hdegree true
                   (doubledAlignedBranchSwap x)) := by
-        simpa [retie, hpairing, hbranch, hswapBranch] using hcrossSwap
+        simpa [retie, hpairingSwap, hbranch, hswapBranch] using hcrossSwap
       apply bne_iff_ne.mpr
       intro heq
       apply hneX

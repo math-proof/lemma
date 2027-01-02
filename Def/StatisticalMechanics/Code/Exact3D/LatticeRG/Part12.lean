@@ -3,7 +3,8 @@ public import Mathlib
 public import Def.StatisticalMechanics.Code.Exact3D.RG.Part2
 public import Theorem.StatisticalMechanics.Code.Foundations.ConfigSpace
 public import Theorem.StatisticalMechanics.Code.Lattice.HypercubicLattice.Part5
-public import Abbrev.StatisticalMechanics.Code.Exact3D.LatticeRG.Part2
+public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part11
+public import Abbrev.PolymerSupport.Type.Nat
 
 
 public section

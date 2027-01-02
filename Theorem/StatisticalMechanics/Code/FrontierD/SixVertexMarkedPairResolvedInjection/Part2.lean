@@ -1,7 +1,13 @@
 module
+import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairResolvedInjection
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part6
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairExplicitDecoration.Part8
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part11
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairResolvedInjection.Part2
+public import Abbrev.FrontierD.Type.Nat.FinAddWidth_1.FinAddWidth_1.EvenTorus
 
 
 public section
@@ -55,15 +61,11 @@ theorem sixVertexMarkedSectorPairMass_le_of_resolvedInjection
     (hinjective : Function.Injective matching) :
     sixVertexMarkedSectorPairMass T sourceLeft sourceRight k <=
       sixVertexMarkedSectorPairMass T targetLeft targetRight k := by
-  have hcard := card_sixVertexMarkedDecoratedPair_le_of_resolvedInjection
-    matching hinjective
-  have hcardReal :
-      (Fintype.card
-          (SixVertexMarkedDecoratedPair T sourceLeft sourceRight k) : Real) <=
-        Fintype.card
-          (SixVertexMarkedDecoratedPair T targetLeft targetRight k) := by
-    exact_mod_cast hcard
-  simpa only [card_sixVertexMarkedDecoratedPair_eq_pairMass] using hcardReal
+  have hcard := card_sixVertexMarkedDecoratedPair_le_of_resolvedInjection matching hinjective
+  rw [← card_sixVertexMarkedDecoratedPair_eq_pairMass,
+    ← card_sixVertexMarkedDecoratedPair_eq_pairMass]
+  simp only [← Nat.card_eq_fintype_card] at hcard ⊢
+  exact_mod_cast hcard
 
 
 theorem sixVertexMarkedTraceCoefficientwiseLogConcave_of_resolvedInjections

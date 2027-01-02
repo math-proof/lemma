@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalTwoCutSwitch.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalPairSwitch.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalTwoCutSwitch
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalPairSwitch.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalTwoCutSwitch.Part2
 

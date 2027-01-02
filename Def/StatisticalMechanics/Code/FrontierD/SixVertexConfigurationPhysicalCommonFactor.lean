@@ -67,15 +67,19 @@ def SixVertexConfigurationPhysicalCommonFactor.lift
   distinct source := by
     intro heq
     apply embeddings.distinct (factorization.sourceEquiv source).1
-    have hpair := congrArg factorization.targetEquiv heq
-    simpa [SixVertexConfigurationPhysicalCommonFactor.liftBranch] using
-      congrArg Prod.fst hpair
+    have hpair := factorization.targetEquiv.symm.injective heq
+    exact congrArg Prod.fst hpair
   aggregateTotalC source := by
     have hsmall := embeddings.aggregateTotalC
       (factorization.sourceEquiv source).1
     rw [factorization.source_totalC,
       factorization.target_totalC, factorization.target_totalC]
-    simp [SixVertexConfigurationPhysicalCommonFactor.liftBranch]
+    have htarget (choice : Bool) :
+        factorization.targetEquiv (factorization.liftBranch embeddings choice source) =
+          (embeddings.branch choice (factorization.sourceEquiv source).1,
+            (factorization.sourceEquiv source).2) :=
+      factorization.targetEquiv.apply_symm_apply _
+    simp only [htarget]
     omega
 
 

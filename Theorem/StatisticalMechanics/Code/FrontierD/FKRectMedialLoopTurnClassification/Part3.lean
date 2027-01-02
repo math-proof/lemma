@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnClassification.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnGeometry.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnClassification.Part2
 open Equiv Finset
@@ -52,9 +53,8 @@ theorem fkRectBlackOrbitList_get
       (fkMedialBlackBoundaryPerm pairing)^[i.val] d := by
   change (fkRectBlackOrbitList pairing d).get i =
     ((fkMedialBlackBoundaryPerm pairing) ^ i.val) d
-  simpa [fkRectBlackOrbitList, List.get_eq_getElem] using
-    Equiv.Perm.getElem_toList (fkMedialBlackBoundaryPerm pairing)
-      d i.val i.isLt
+  exact Equiv.Perm.getElem_toList (fkMedialBlackBoundaryPerm pairing)
+    d i.val i.isLt
 
 end
 end StatMech.FrontierD

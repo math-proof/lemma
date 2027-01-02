@@ -1,6 +1,6 @@
 import Mathlib
 import Lemma.WeierstrassCurve.VeluBundledMap
-import Syntax.Macro.WeierstrassCurve_VeluEquivariance
+import Syntax.Macro.Tactic.MapSimp
 
 open Polynomial
 

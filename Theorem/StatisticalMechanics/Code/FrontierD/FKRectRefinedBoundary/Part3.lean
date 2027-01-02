@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundary
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundary.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part8
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectMedialBoundaryWalk.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundary.Part3
 

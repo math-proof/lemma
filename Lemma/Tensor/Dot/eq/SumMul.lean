@@ -4,6 +4,7 @@ import Lemma.Tensor.SEqRepeatS.of.SEq.Val.Eq
 import Lemma.Tensor.SEqSumS.of.SEq.Eq
 import Lemma.Tensor.SEqTS.of.SEq
 import Lemma.Tensor.SEqUnsqueezeS.of.SEq.Eq
+import Def.Tensor.Tensor_Set.Nat.FinLength
 open Bool Tensor Vector
 
 

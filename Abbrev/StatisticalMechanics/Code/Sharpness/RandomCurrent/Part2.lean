@@ -1,11 +1,10 @@
 module
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Sharpness.RandomCurrent.Part7
-open SimpleGraph Finset
+public import Abbrev.Sharpness.Type.Type.Type.Current.SimpleGraph
 set_option linter.unusedSectionVars false
-
-
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/StatisticalMechanics/Code/Sharpness/RandomCurrent.lean -/
 /-
@@ -18,15 +17,6 @@ LICENSE file in the root directory of this source tree.
 namespace StatMech
 
 namespace Sharpness
-
-variable {V : Type*} [Fintype V] [DecidableEq V]
-
-variable (G : SimpleGraph V) [DecidableRel G.Adj]
-
-
-abbrev IsBackbonePath (n : Current V) (x y : V) : Type _ :=
-  (oddSubgraph G n).Path x y
-
 
 end Sharpness
 end StatMech

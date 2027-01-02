@@ -1,6 +1,11 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.AlgebraicGeometry.CubicSurface.Part2
+import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Theorem.AlgebraicGeometry.CubicSurface.Part2
+import Def.AlgebraicGeometry.CubicSurface.Type
 
 open AlgebraicGeometry
 open MvPolynomial

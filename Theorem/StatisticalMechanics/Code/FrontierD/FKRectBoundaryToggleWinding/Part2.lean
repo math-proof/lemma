@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.PermOrbitWeightSum
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectBoundaryCycleWeight
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectBoundaryToggleWinding
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialToggle
 public import Theorem.StatisticalMechanics.Code.FrontierD.PermSameCycleWeightSplit
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectBoundaryCycleWeight.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectMedialToggle.Part2
@@ -127,7 +135,7 @@ theorem fkRectBlackBoundaryWeight_toggle_of_ne
     subst w
     cases side <;> by_cases hp : fkMedialVertexParity v <;>
       simp [fkMedialBlackDart0, fkMedialBlackDart1,
-        fkMedialCheckerColor, fkMedialSideVertical, hp] at hd hd0 hd1
+        fkMedialCheckerColor, fkMedialSideVertical, hp] at hd hd0 hd1 <;> contradiction
   unfold fkRectBlackBoundaryWeight fkRectMedialBoundaryPrimalSeamIncrement
   simp only [fkMedialBoundaryStep_apply]
   simp [fkMedialLocalMate, fkMedialTogglePairingAt, hw]

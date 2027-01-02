@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSignedChargeBridge.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSignedChargeBridge.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusRandomCluster.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4ParameterBridge
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSignedChargeBridge.Part3

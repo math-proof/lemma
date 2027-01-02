@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusAllChargeReduction
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSignedChargeBridge.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusSignedChargeBridge.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopTopology.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusAllChargeReduction

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexResolvedRoutedKey
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part10
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part11
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexIndexedOccurrenceSplice.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairResolvedInjection.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexResolvedRoutedKey

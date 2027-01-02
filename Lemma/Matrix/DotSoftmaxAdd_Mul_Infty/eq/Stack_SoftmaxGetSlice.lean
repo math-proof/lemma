@@ -11,7 +11,7 @@ For a lower-triangular causal mask the banded softmax of `A` applied to `V` is i
 close to the ordinary softmax over the causal window `[0, i]` of each row:
 
 \[
-\left(\mathrm{softmax}(A + (\Xi - 1)\infty)\,V\right)_{ia}
+\left(\mathrm{softmax}(A - (1 - \Xi)\infty)\,V\right)_{ia}
 \approx
 \sum_{j \le i}
   \frac{e^{A_{ij}}}{\sum_{j' \le i} e^{A_{ij'}}}\,V_{ja}.
@@ -27,7 +27,7 @@ private lemma main
 -- imply
   let Ξ := (𝟙[n, n] : ℝ* ^ (n × n)).tril
   ∀ i a,
-    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) i a ≈
+    ((([i < n] [j < n] (A i j : ℝ*)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - Ξ) * ∞).softmax * ([i < n] [j < d_z] (V i j : ℝ*))) i a ≈
       ↑(∑ j : Fin n,
         (if 0 ≥ (j : ℤ) - (i : ℤ) then Real.exp (A i j) else 0) / (∑ j' : Fin n, if 0 ≥ (j' : ℤ) - (i : ℤ) then Real.exp (A i j') else 0) * V[j] a) := by
 -- proof
@@ -40,8 +40,8 @@ private lemma main
     XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS
       (n := n) (d_z := d_z) (l := n - 1) (u := 0) A V
   have hLHS :
-    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) =
-      (((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (n - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) := by
+    ((([i < n] [j < n] (A i j : ℝ*)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - Ξ) * ∞).softmax * ([i < n] [j < d_z] (V i j : ℝ*))) =
+      (((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (n - 1) 0) * ∞).softmax * (V : ℝ* ^ (n × d_z))) := by
     simp only [Ξ, hband]
   rw [hLHS]
   refine (hslice i a).trans (XEq.of.Eq ?_)
@@ -71,11 +71,11 @@ private lemma main
       (fun k : Fin n => Real.exp (A i k)) β ζ
   have hslice_num :
     (∑ x, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) x * Function.getSliceFin (fun j => V[j]) ⟨↑β, ↑ζ, 1⟩ x a) =
-      Function.sum (Function.getSliceFin (fun k : Fin n => Real.exp (A i k) * V[k] a) ⟨↑β, ↑ζ, 1⟩) := by
+      (Function.getSliceFin (fun k : Fin n => Real.exp (A i k) * V[k] a) ⟨↑β, ↑ζ, 1⟩).sum := by
     simp only [Function.sum, finsum_eq_sum_of_fintype, Function.getSliceFin, Matrix.getElem_apply, Exp.exp]
   have hslice_den :
     (∑ x, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) x) =
-      Function.sum (Function.getSliceFin (fun k : Fin n => Real.exp (A i k)) ⟨↑β, ↑ζ, 1⟩) := by
+      (Function.getSliceFin (fun k : Fin n => Real.exp (A i k)) ⟨↑β, ↑ζ, 1⟩).sum := by
     simp only [Function.sum, finsum_eq_sum_of_fintype, Function.getSliceFin, Matrix.getElem_apply, Exp.exp]
   have hLHS_sum :
     (∑ x, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) x / (∑ y, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) y) * Function.getSliceFin (fun j => V[j]) ⟨↑β, ↑ζ, 1⟩ x a) =
@@ -120,4 +120,4 @@ private lemma main
 
 
 -- created on 2026-11-29
--- updated on 2026-12-25
+-- updated on 2027-01-02

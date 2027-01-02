@@ -1,6 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_6_1.Part17
+import Theorem.Analysis.Section_5_1.Part9
+import Theorem.Analysis.Section_5_3.Part12
+import Theorem.Analysis.Section_5_epilogue.Part5
+import Theorem.Analysis.Section_6_1.Part24
+import Abbrev.Sequence.Prop.FunctionNatRat.FunctionNatRat
 open Chapter6
 open Chapter6.Chapter5
 

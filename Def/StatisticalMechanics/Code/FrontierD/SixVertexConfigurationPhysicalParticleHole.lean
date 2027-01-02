@@ -17,7 +17,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
-def sixVertexArrowsComplement {T : EvenTorus}
+@[expose] def sixVertexArrowsComplement {T : EvenTorus}
     (omega : SixVertexArrows T) : SixVertexArrows T where
   horizontal v := !omega.horizontal v
   vertical v := !omega.vertical v

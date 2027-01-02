@@ -1,7 +1,8 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialLoopVerticalWinding.Part3
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairLoopFiber.Part2
+public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairLoopFiber.Part2
+public import Abbrev.FrontierD.Type.FinAddWidth_1.FinAddWidth_1.EvenTorus
 open Finset Matrix Polynomial
 
 

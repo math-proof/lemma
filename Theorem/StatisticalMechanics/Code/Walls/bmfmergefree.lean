@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Percolation.TrifurcationConstruction
+import all Def.StatisticalMechanics.Code.Walls.bmfmergefree
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bdecdecouple
 public import Def.StatisticalMechanics.Code.Walls.bmfmergefree

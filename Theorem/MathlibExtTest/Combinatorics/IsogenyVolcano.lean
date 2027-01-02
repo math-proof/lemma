@@ -10,9 +10,8 @@ public import Theorem.Finset.IsogenyVolcano
 public import Mathlib.Tactic.FinCases
 public import Def.MathlibExtTest.Combinatorics.IsogenyVolcano
 set_option autoImplicit false
-
-
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Combinatorics/IsogenyVolcano.lean -/
 
@@ -29,9 +28,9 @@ example : singletonLoopVolcano.IsHorizontalEdge () () := by
   decide
 
 example :
-    singletonLoopVolcano.IsHorizontalEdge () () ∨
-      singletonLoopVolcano.IsDescendingEdge () () ∨
-        singletonLoopVolcano.IsAscendingEdge () () := by
-  apply IsogenyVolcano.edge_direction (C := singletonLoopVolcano) () ()
+  singletonLoopVolcano.IsHorizontalEdge () () ∨
+    singletonLoopVolcano.IsDescendingEdge () () ∨
+      singletonLoopVolcano.IsAscendingEdge () () := by
+  apply Finset.IsogenyVolcano.edge_direction (C := singletonLoopVolcano)
   decide
 

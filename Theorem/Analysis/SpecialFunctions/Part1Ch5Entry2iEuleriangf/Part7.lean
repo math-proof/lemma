@@ -36,7 +36,8 @@ public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.NormNum.NatFactorial
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import Def.Analysis.SpecialFunctions.Part1Ch5Entry2iEuleriangf.Part7
+public import Theorem.Analysis.SpecialFunctions.Part1Ch5Entry2iEuleriangf.Part6
+public import Def.Entry2iEuleriangf.PowerSeriesReal.Nat
 
 
 public section

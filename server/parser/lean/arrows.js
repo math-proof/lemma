@@ -18,7 +18,7 @@ function isPropLogical(node) {
         node instanceof L.Lean_lor ||
         node instanceof L.Lean_leftrightarrow ||
         node instanceof L.Lean_lnot ||
-        node instanceof L.LeanNot;
+        (node instanceof L.LeanNot && node.isProp());
 }
 
 /**
@@ -32,7 +32,7 @@ function markPropAtoms(node, propVars) {
         if (isMathVariable(node.text)) propVars.add(node.text);
         return;
     }
-    if (node instanceof L.Lean_lnot || node instanceof L.LeanNot)
+    if (node instanceof L.Lean_lnot || (node instanceof L.LeanNot && node.isProp()))
         return markPropAtoms(node.arg, propVars);
     if (node instanceof L.Lean_land || node instanceof L.Lean_lor ||
         node instanceof L.Lean_leftrightarrow || node instanceof L.Lean_rightarrow) {

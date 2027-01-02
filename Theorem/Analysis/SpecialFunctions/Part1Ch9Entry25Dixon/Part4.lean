@@ -27,7 +27,9 @@ public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Basic
-public import Def.Analysis.SpecialFunctions.Part1Ch9Entry25Dixon.Part4
+public import Theorem.Analysis.SpecialFunctions.Part1Ch9Entry25Dixon.Part3
+public import Def.Entry25Dixon.Complex.Complex
+public import Def.Entry25Dixon.SetComplex
 
 @[expose] public section
 

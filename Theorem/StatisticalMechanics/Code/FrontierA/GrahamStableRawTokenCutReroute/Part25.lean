@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part23
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part7
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part15
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part17
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part18
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part24
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part26
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part24
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity.Part5
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part24
@@ -40,7 +49,7 @@ variable {I W : Type*} [Fintype I] [DecidableEq I]
       ends m j k l zero hloop hjk hkl hk0 p hno component x).1 =
       canonicalStableRawReferenceSourceLeftToken
         ends m j k l zero hloop hjk hkl hk0 p
-          x.1.1.1.1.1 x.1.1.1.1.2.2 := rfl
+          x.1.1.1.1.1 x.1.1.1.1.2.2 := by rfl
 
 theorem canonicalStableRawComponentReferenceSourceCollisionEmbedding_ne_first
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)

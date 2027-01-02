@@ -1,5 +1,10 @@
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_5_3.Part2
+import Mathlib
+import Mathlib.Algebra.Group.MinimalAxioms
+import Theorem.Analysis.Section_5_2.Part2
+import Theorem.Analysis.Section_5_3.Part3
+import Theorem.Analysis.Section_5_1.Part5
+import Abbrev.Chapter5.Real.FunctionNatRat
 open Chapter5 hiding Real
 open Chapter5.CauchySequence
 

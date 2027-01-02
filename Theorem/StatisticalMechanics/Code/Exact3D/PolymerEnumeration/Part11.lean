@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part13
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17
 public import Def.StatisticalMechanics.Code.Exact3D.Intervals.Part12
 public import Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part13
@@ -27,40 +28,40 @@ namespace BoundedPolymerCase
 @[simp] theorem translateLocalCoordinate_support {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d) :
     (translateLocalCoordinate c v).support = c.support.translate v :=
-  rfl
+  by rfl
 
 @[simp] theorem translateLocalCoordinate_degree {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d) :
     (translateLocalCoordinate c v).degree = c.degree :=
-  rfl
+  by rfl
 
 @[simp] theorem translateLocalCoordinate_range {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d) :
     (translateLocalCoordinate c v).range = c.range :=
-  rfl
+  by rfl
 
 @[simp] theorem translateLocalCoordinate_symmetry {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d) :
     (translateLocalCoordinate c v).symmetry = c.symmetry :=
-  rfl
+  by rfl
 
 @[simp] theorem translateLocalCoordinate_translationQuotiented {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d) :
     (translateLocalCoordinate c v).symmetry.translationQuotiented =
       c.symmetry.translationQuotiented :=
-  rfl
+  by rfl
 
 @[simp] theorem translateLocalCoordinate_cubicQuotiented {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d) :
     (translateLocalCoordinate c v).symmetry.cubicQuotiented =
       c.symmetry.cubicQuotiented :=
-  rfl
+  by rfl
 
 @[simp] theorem translateLocalCoordinate_spinFlipEven {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d) :
     (translateLocalCoordinate c v).symmetry.spinFlipEven =
       c.symmetry.spinFlipEven :=
-  rfl
+  by rfl
 
 @[simp] theorem translateLocalCoordinate_zero {d : ℕ}
     (c : LocalPolymerCoordinate d) :

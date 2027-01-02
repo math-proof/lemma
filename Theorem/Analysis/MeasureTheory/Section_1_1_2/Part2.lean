@@ -1,7 +1,10 @@
 module
 public import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part16
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
-public import Abbrev.Analysis.MeasureTheory.Section_1_1_2.Part3
+public import Def.Analysis.MeasureTheory.Section_1_1_2
+public import Abbrev.JordanMeasurable.Prop.SetEuclideanSpace'
+public import Abbrev.Nat.Int.SetEuclideanSpace'
+public import Abbrev.Prop.SetEuclideanSpace'
 open Pointwise
 
 

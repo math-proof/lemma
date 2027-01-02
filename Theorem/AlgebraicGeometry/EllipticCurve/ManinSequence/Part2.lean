@@ -4,7 +4,8 @@ public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Algebra.Ring.Int.Parity
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
-public import Def.AlgebraicGeometry.EllipticCurve.ManinSequence.Part2
+public import Theorem.AlgebraicGeometry.EllipticCurve.ManinSequence
+public import Def.ManinDegreeData.ManinDegreeData.All_Imp_FunctionEqAddAddSquare_Mul_Add_1_0False.All_Le0AddAddSquare_Mul.Eq_SubAdd_1.Int.Nat.Nat
 
 /-!
 # Integer sequences in Manin's proof

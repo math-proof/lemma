@@ -573,14 +573,14 @@ function updateMysql(src, dst, sublemma, imports) {
   }
 }
 
-function logRename(src, realDst, dst, sublemma, now, today) {
+function logRename(src, realDst, dst, sublemma, now, today, marker = '') {
   const logFile = process.env.RENAME_LOG || path.join(root, 'scripts', 'lemmaMove.tsv');
   const offset = -now.getTimezoneOffset();
   const zone = (offset < 0 ? '-' : '+') + datePart(Math.floor(Math.abs(offset) / 60)) + datePart(Math.abs(offset) % 60);
   const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(datePart).join(':');
   const header = isFile(logFile) ? '' : '# timestamp\tsrc\treal_dst\tdst\tnote\n';
-  fs.appendFileSync(logFile, header + [today + 'T' + time + zone, src, realDst, dst,
-    sublemma ? 'sublemma=' + sublemma : ''].join('\t') + '\n');
+  const note = [sublemma ? 'sublemma=' + sublemma : '', marker].filter(Boolean).join(' ');
+  fs.appendFileSync(logFile, header + [today + 'T' + time + zone, src, realDst, dst, note].join('\t') + '\n');
   console.log('logged rename: ' + src + ' -> ' + realDst + ' (' + logFile + ')');
 }
 
@@ -1253,6 +1253,10 @@ function renameModule(from, to, options = {}) {
     })
     : makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast });
   const skipBuild = process.env.LEMMA_MOVE_SKIP_BUILD === '1';
+  // `LEMMA_MOVE_SKIP_BUILD=1` skips build verification and the rename log.
+  // `LEMMA_MOVE_LOG_RENAME=1` records the move anyway, marked `skipBuild` in
+  // the note column so unverified renames stay distinguishable.
+  const logSkippedBuild = skipBuild && process.env.LEMMA_MOVE_LOG_RENAME === '1';
   const mergedSource = sublemma && !sameFile
     ? mergeSource(source, destinationExists ? fs.readFileSync(dstFile, 'utf8') : undefined, sublemma, today, { realDst })
     : null;
@@ -1400,7 +1404,9 @@ function renameModule(from, to, options = {}) {
   if (!sameFile) updateMysql(src, realDst, sublemma, lib === 'Lemma'
     ? importEntries(fs.readFileSync(dstFile, 'utf8')).map(e => e.module) : undefined);
   else retireGeneratedAliasMysql(publishedName(src, srcLemma), publishedName(src, dstLemma));
-  if (!skipBuild) logRename(src, realDst, dst, sublemma, now, today);
+  if (!skipBuild || logSkippedBuild) {
+    logRename(src, realDst, dst, sublemma, now, today, skipBuild ? 'skipBuild' : '');
+  }
 
   if (created && created < '2024-07-01') {
     console.warn('warning: ' + srcFile + ': -- created on ' + created + ' is earlier than 2024-07-01');

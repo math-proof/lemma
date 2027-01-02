@@ -18,7 +18,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
-def SixVertexCompatibleLoopPairing.toColored
+@[expose] def SixVertexCompatibleLoopPairing.toColored
     {T : EvenTorus} {omega : SixVertexArrows T}
     (pairing : SixVertexCompatibleLoopPairing omega) :
     FKColoredLoopPairing T where

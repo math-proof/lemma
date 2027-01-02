@@ -1,6 +1,22 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TensorCategories.code.SkewPrimitiveCategorical.Part6
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.Algebra.Category.ModuleCat.Basic
+import Mathlib.Algebra.Category.FGModuleCat.Basic
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.CategoryTheory.Simple
+import Mathlib.CategoryTheory.Monoidal.Category
+import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.RingTheory.Artinian.Module
+import Mathlib.RingTheory.Spectrum.Maximal.Basic
+import Def.v1.Atlas.TensorCategories.code.SkewPrimitiveCategorical.Part5
+import Instance.AddCommGroup.ComoduleExt1
+import Instance.Module.Type.ComoduleExt1
+import Def.Simeq.MaximalSpectrum.Type.Type
 open Coalgebra CategoryTheory MonoidalCategory Category Limits
 open scoped TensorProduct
 open CategoryTheory MonoidalCategory Category Limits

@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part73
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part75
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part76
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part77
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part4
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part21
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part22
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part23
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -129,6 +138,9 @@ theorem rlc_extremalSelection_exterior_badEdge :
             rlc_extremalSelectionExteriorBadX ∧
           rlc_connectorOnLeft rlc_traceSplitCounterexampleLeft
             rlc_extremalSelectionExteriorBadY)) := by
+  have hmap : rlc_pimsEdgeEquiv s((![1, 0] : Site 2), ![2, 0]) =
+      s(![-2, -1], ![-2, 0]) := by
+    simpa using rlc_pimsEdgeEquiv_horizontal 1 0
   constructor
   · refine ⟨⟨?_, rlc_extremalSelection_bad_target_mem_connectorEdges⟩,
       ?_, ?_⟩
@@ -137,11 +149,11 @@ theorem rlc_extremalSelection_exterior_badEdge :
         Fin.sum_univ_two]
     · simpa [rlc_extremalSelectionExteriorBadX,
         rlc_extremalSelectionExteriorBadY, Sym2.map_mk,
-        rlc_pimsEdgeEquiv_horizontal] using
+        hmap] using
           rlc_extremalSelection_bad_source_not_connectorEdges
     · simpa [rlc_extremalSelectionExteriorBadX,
         rlc_extremalSelectionExteriorBadY, Sym2.map_mk,
-        rlc_pimsEdgeEquiv_horizontal] using
+        hmap] using
           rlc_extremalSelection_bad_source_not_traceEdges
   · rintro (⟨hx, _hy⟩ | ⟨hx, _hy⟩)
     · change (![1, 0] : Site 2) ∈

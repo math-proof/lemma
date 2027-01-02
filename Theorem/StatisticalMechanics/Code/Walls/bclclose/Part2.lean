@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bclclose
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bpt2corridors.Part4
 public import Theorem.StatisticalMechanics.Code.Walls.bfc2indep

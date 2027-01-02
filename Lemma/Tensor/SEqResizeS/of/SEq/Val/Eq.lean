@@ -1,9 +1,17 @@
 import Notation.Logic.SEq
-import Def.Data.Tensor.Resize
+import Def.ListNat.SimeqSize_FinProd
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Init.Data.List.Nat.Prod
+import Lemma.List.ProdSet.eq.MulProd_Mul_Prod.of.GtLength
 import Def.Tensor.Nat
 import Def.Logic.SEq
 import Instance.HEqual.Tensor.Tensor
 import Notation.Logic.HEqual
+import Def.Tensor.Tensor_Set.Nat.FinLength
 
 
 @[path]

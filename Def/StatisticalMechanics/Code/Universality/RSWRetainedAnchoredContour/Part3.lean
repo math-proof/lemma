@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWRetainedAnchoredContour.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWWindingSideObstruction
 public import Theorem.StatisticalMechanics.Code.Universality.RSWFailureSelectedCarryObstruction
 public import Theorem.StatisticalMechanics.Code.Universality.RSWRetainedAnchoredContour.Part3
 open Function MeasureTheory Set

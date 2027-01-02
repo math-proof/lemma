@@ -1,4 +1,12 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part17
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part7
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part20
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFive.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFiveAggregateFiber
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFiveAggregateFiber.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part4
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFive.Part5
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFiveAggregateFiber.Part2
 open Finset
@@ -43,7 +51,7 @@ theorem lpReplicaOffdiagDecoratedSourceCrossTraceFiberLowRowRankFive_card_le_thr
       · intro z hz
         have hz' := (Finset.mem_filter.mp hz)
         have htrace := (Finset.mem_filter.mp hz'.1).2
-        simpa only [inactivePair, htrace] using
+        simpa only [inactivePair, htrace] using!
           (lpReplicaOffdiagDecoratedSource_rank_five_lowRow_inactivePair_mem_eligible
             G sites hsite hij q hcard z hz'.2)
       · intro z hz w hw hpairs
@@ -101,7 +109,7 @@ theorem lpReplicaOffdiagDecoratedSource_rank_five_highRow_rowMask_eq_univ
     simpa only [lpReplicaOffdiagDecoratedSourceSlotState,
       lpReplicaOrientedFourColorSlotState,
       lpReplicaOrbitFourColorSlotStateOfTag, Equiv.apply_symm_apply,
-      Equiv.symm_apply_apply, iff_true] using
+      Equiv.symm_apply_apply, iff_true] using!
         (congrArg Prod.fst he').trans he
 
 

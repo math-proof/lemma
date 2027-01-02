@@ -7,7 +7,7 @@ public import Mathlib.Combinatorics.Enumerative.Composition
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/HZeroBasis.lean -/
 /-!

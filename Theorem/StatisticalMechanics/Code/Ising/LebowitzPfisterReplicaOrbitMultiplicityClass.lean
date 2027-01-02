@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitMultiplicityClass
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitExactTagSlotMove
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitMultiplicityClass
 open Finset

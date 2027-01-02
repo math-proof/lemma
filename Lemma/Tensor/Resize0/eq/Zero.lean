@@ -1,10 +1,18 @@
-import Def.Data.Tensor.Resize
+import Def.ListNat.SimeqSize_FinProd
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Init.Data.List.Nat.Prod
+import Lemma.List.ProdSet.eq.MulProd_Mul_Prod.of.GtLength
 import Lemma.Tensor.EqData0'0
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.EqSplitAt0_0
 import Lemma.Vector.EqMap0_0.of.EqUFn_0
 import Lemma.Vector.Resize0.eq.Zero
 import Lemma.Vector.Flatten0.eq.Zero
+import Def.Tensor.Tensor_Set.Nat.FinLength
 open Tensor Vector
 
 

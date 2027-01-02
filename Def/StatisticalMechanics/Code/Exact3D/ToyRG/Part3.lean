@@ -12,7 +12,8 @@ module
 
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Exact3D.Certificate.Part6
-public import Abbrev.StatisticalMechanics.Code.Exact3D.ToyRG.Part2
+public import Theorem.StatisticalMechanics.Code.Exact3D.ToyRG
+public import Abbrev.Exact3D.EffectiveHamiltonian
 
 @[expose] public section
 

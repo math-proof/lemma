@@ -29,3 +29,28 @@ def Torch.Tensor.repeat {α : Type _} {s : List Nat} (X : Torch.Tensor α s)
   let v := X.data ∘ s.equivFin.symm
   let h := ProdSet__Mul_Get.eq.MulProd_Mul_Prod.of.GtLength d.isLt n
   ⟨((v.splitAt d).map (·.repeat n)).flatten ∘ Fin.cast h ∘ (s.set d (n * s[d])).equivFin⟩
+
+/--
+[numpy.resize](https://numpy.org/doc/stable/reference/generated/numpy.resize.html)
+The closest PyTorch API is the `torch.Tensor` method
+[`resize_`](https://docs.pytorch.org/docs/stable/generated/torch.Tensor.resize_.html);
+there is no top-level `torch.resize`.
+-/
+def Tensor.resize [Zero α] (X : Tensor α s) (d : Fin s.length) (n : ℕ) : Tensor α (s.set d n) :=
+  ⟨cast (congrArg (List.Vector α) (MulProd_Mul_Prod.eq.ProdSet.of.GtLength d.isLt n)) ((X.data.splitAt d).map (·.resize (n * (s.drop d.succ).prod))).flatten⟩
+
+/-- [resize_](https://docs.pytorch.org/docs/stable/generated/torch.Tensor.resize_.html) counterpart with the same axis resize as `Tensor.resize`, indexed by `Fin`. -/
+def NDArray.resize [Zero α] (X : NDArray α s) (d : Fin s.length) (n : ℕ) : NDArray α (s.set d n) :=
+  let r := n * (s.drop d.succ).prod
+  have h_prod := MulProd_Mul_Prod.eq.ProdSet.of.GtLength d.isLt n
+  ⟨cast (congrArg (fun k => Fin k → α) h_prod)
+    (Function.flatten fun i => Function.resize (Function.splitAt X.data d i) r)⟩
+
+/-- Axis variant of [resize_](https://docs.pytorch.org/docs/stable/generated/torch.Tensor.resize_.html)
+for Torch tensors. Repeat whole blocks and zero-fill the remainder. -/
+def Torch.Tensor.resize {α : Type _} {s : List ℕ} [Zero α] (X : Torch.Tensor α s)
+  (d : Fin s.length) (n : ℕ) : Torch.Tensor α (s.set d n) :=
+  let v := X.data ∘ s.equivFin.symm
+  let r := n * (s.drop d.succ).prod
+  have h := MulProd_Mul_Prod.eq.ProdSet.of.GtLength d.isLt n
+  ⟨((v.splitAt d).map (·.resize r)).flatten ∘ Fin.cast h.symm ∘ (s.set d n).equivFin⟩

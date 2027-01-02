@@ -114,7 +114,7 @@ private lemma main
       ([i < n - l ⊓ n] ((A[(i : ℕ) + l ⊓ n, (i + 1 : ℕ):(i + l ⊓ n + 1 : ℕ)] : Fin (l ⊓ n) → ℝ) + (V'[(i : ℕ) + l ⊓ n] : Fin (l ⊓ n) → ℝ) * (C'[(i : ℕ) + l ⊓ n]'(by have := i.isLt; omega) ᵥ* (C'[(i + 1 : ℕ):(i + l ⊓ n + 1 : ℕ)] : Fin (l ⊓ n) → Fin d → ℝ)ᵀ + 1) : Fin (l ⊓ n) → ℝ*)) :
       ℝ* ^ (n × l ⊓ n)) - (([i < n] (((A[i, (i + 1 - l : ℕ):(i : ℤ) + 1] : Fin (l ⊓ n ⊓ (i + 1)) → ℝ) + (V'[i, :(l ⊓ n ⊓ (i + 1) : ℕ)] : Fin (l ⊓ n ⊓ (i + 1)) → ℝ) * (C'[i] ᵥ* (C'[(i + 1 - l : ℕ):(i : ℤ) + 1] : Fin (l ⊓ n ⊓ (i + 1)) → Fin d → ℝ)ᵀ + 1)).exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  ((([i < n] [j < n] (A[i, j] + V[i, j] * (C'[i] ⬝ᵥ C'[j] + 1)) : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  ((([i < n] [j < n] (A[i, j] + V[i, j] * (C'[i] ⬝ᵥ C'[j] + 1)) : ℝ ^ (n × n)) : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0) * ∞).softmax ≈
     (Matrix.vstack
       ([i < l ⊓ n]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ*).exp ++ (0 : Fin (n - 1 - i) → ℝ*) : Fin n → ℝ*))
@@ -336,7 +336,7 @@ private lemma tf
       ([i < n + 1 - l ⊓ n] ((A[(i : ℕ) + l ⊓ n - 1, (i : ℕ):(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → ℝ) + (V'[(i : ℕ) + l ⊓ n - 1] : Fin (l ⊓ n) → ℝ) * (C'[(i : ℕ) + l ⊓ n - 1]'(by have := i.isLt; have := NeZero.pos l; have := NeZero.pos n; omega) ᵥ* (C'[(i : ℕ):(i + l ⊓ n : ℕ)] : Fin (l ⊓ n) → Fin d → ℝ)ᵀ + 1) : Fin (l ⊓ n) → ℝ*)) :
       ℝ* ^ (n × l ⊓ n)) - (([i < n] (((A[i, (i + 1 - l ⊓ n : ℕ):(i : ℤ) + 1] : Fin (l ⊓ n ⊓ (i + 1)) → ℝ) + (V'[i, :(l ⊓ n ⊓ (i + 1) : ℕ)] : Fin (l ⊓ n ⊓ (i + 1)) → ℝ) * (C'[i] ᵥ* (C'[(i + 1 - l ⊓ n : ℕ):(i : ℤ) + 1] : Fin (l ⊓ n ⊓ (i + 1)) → Fin d → ℝ)ᵀ + 1)).exp.sum.log : ℝ*) : Fin n → ℝ*) :
         Fin 1 → Fin n → ℝ*)ᵀ
-  ((([i < n] [j < n] (A[i, j] + V[i, j] * (C'[i] ⬝ᵥ C'[j] + 1)) : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  ((([i < n] [j < n] (A[i, j] + V[i, j] * (C'[i] ⬝ᵥ C'[j] + 1)) : ℝ ^ (n × n)) : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0) * ∞).softmax ≈
     (Matrix.vstack
       ([i < l ⊓ n - 1]
         (((z[i]'(Fin.LtVal i))[(l ⊓ n - i - 1 : ℕ):(l ⊓ n : ℕ)] : Fin (i + 1) → ℝ*).exp ++ (0 : Fin (n - i - 1) → ℝ*) : Fin n → ℝ*))
@@ -467,4 +467,4 @@ private lemma tf
 
 
 -- created on 2022-04-02
--- updated on 2026-12-23
+-- updated on 2027-01-02

@@ -22,7 +22,7 @@ namespace Exact3D
 
 namespace FiniteHyperbolicSplitting
 
-noncomputable def exactScaleObservable {n : ℕ} {ι : Type*}
+@[expose] noncomputable def exactScaleObservable {n : ℕ} {ι : Type*}
     (H : FiniteHyperbolicSplitting n) (scale : BlockScale)
     (M : CriticalModel ι) : ℝ → ℝ :=
   fun β : ℝ =>

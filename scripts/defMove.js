@@ -663,8 +663,12 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     const targetRows = requireRows(targetRel, target);
     const sourceBefore = new Map(fingerprintRows(before));
     const targetAfter = new Map(fingerprintRows(targetRows));
-    const moved = targetAfter.get(name);
-    if (moved === undefined || !sameFingerprintValue(sourceBefore.get(name), moved)) {
+    // Name.toString drops keyword escapes. Keep the source spelling for
+    // #check, and never flatten a quoted component containing a dot.
+    const key = name.replace(/«([^»]*)»/gu, (quoted, part) =>
+      /^[\p{L}_][\p{L}\p{N}_'!?]*$/u.test(part) ? part : quoted);
+    const moved = targetAfter.get(key);
+    if (!sourceBefore.has(key) || moved === undefined || !sameFingerprintValue(sourceBefore.get(key), moved)) {
       throw new Error(`Moving ${name} changes its elaborated type or value`);
     }
     const targetBefore = new Map(fingerprintRows(
@@ -723,7 +727,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     if (built.status !== 0) throw new Error(`Could not build temporary target: ${built.error?.message || built.stdout || built.stderr}`);
     const sourceRows = requireRows(sourceRel, source);
     const sourceAfter = new Map(fingerprintRows(sourceRows));
-    const movedAux = verifiedMovedAuxiliaries(name, sourceBefore, sourceAfter, targetBefore, targetAfter);
+    const movedAux = verifiedMovedAuxiliaries(key, sourceBefore, sourceAfter, targetBefore, targetAfter);
     const sourceHelpersBefore = generatedHelperMultiset(sourceBefore);
     const sourceHelpersAfter = generatedHelperMultiset(sourceAfter);
     const targetHelpersBefore = generatedHelperMultiset(targetBefore);
@@ -737,7 +741,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
         !sameFingerprintValue(sourceBefore.get(decl), value))
       .map(([decl]) => decl);
     const droppedSourceDecls = [...sourceBefore]
-      .filter(([decl]) => !isGeneratedHelperName(decl, sourceBefore) && decl !== name && !movedAux.has(decl) && !sourceAfter.has(decl))
+      .filter(([decl]) => !isGeneratedHelperName(decl, sourceBefore) && decl !== key && !movedAux.has(decl) && !sourceAfter.has(decl))
       .map(([decl]) => decl);
     const changedSourceHelpers = uncoveredHelpers(sourceHelpersAfter, sourceHelpersBefore);
     if (changedSourceDecls.length || droppedSourceDecls.length || changedSourceHelpers.length) {
@@ -759,7 +763,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     }
     const introducedTargetHelpers = uncoveredHelpers(targetHelpersAfter, knownHelpers);
     const introducedTargetDecls = [...targetAfter]
-      .filter(([decl]) => !isGeneratedHelperName(decl, targetAfter) && !targetBefore.has(decl) && decl !== name && !movedAux.has(decl))
+      .filter(([decl]) => !isGeneratedHelperName(decl, targetAfter) && !targetBefore.has(decl) && decl !== key && !movedAux.has(decl))
       .map(([decl]) => decl);
     if (introducedTargetDecls.length || introducedTargetHelpers.length) {
       throw new Error(`Moving ${name} introduces elaborated declarations: ` +

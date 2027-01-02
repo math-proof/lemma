@@ -26,7 +26,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
-public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part3
+public import Abbrev.TensorCategories.Prop.Definition_1_34_1_IsNormalized
+public import Abbrev.TensorCategories.Prop.Definition_1_34_1
 
 @[expose] public section
 

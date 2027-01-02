@@ -3,7 +3,7 @@ import Lemma.WeierstrassCurve.AddFormula
 import Lemma.WeierstrassCurve.Basic
 import Def.NetPairing_Basic
 import Structure.TateCurve_XMultAlignment
-import Syntax.Macro.WeierstrassCurve_DivPolyMulFormula
+import Syntax.Macro.Tactic.DivPolyMulFormula.EvalSimp
 import Def.WeierstrassCurve_DivPolyMulFormula
 
 set_option autoImplicit false

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexCorrectedStripGeometry.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexCorrectedStripAssembly
+import all Def.StatisticalMechanics.Code.Universality.HexCorrectedStripAssembly.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexFiniteRegion
 public import Theorem.StatisticalMechanics.Code.Universality.HexCorrectedStripGeometry.Part11
 public import Def.StatisticalMechanics.Code.Universality.HexCorrectedStripAssembly.Part2
 
@@ -22,10 +27,10 @@ open scoped BigOperators
 noncomputable section
 
 @[simp] theorem hexCSFiniteRegion_start (T L : ℕ) (hT : 0 < T) :
-    (hexCSFiniteRegion T L hT).start = hexAWStart := rfl
+    (hexCSFiniteRegion T L hT).start = hexAWStart := by rfl
 
 @[simp] theorem hexCSFiniteRegion_mids (T L : ℕ) (hT : 0 < T) :
-    (hexCSFiniteRegion T L hT).mids = hexCSMids T L := rfl
+    (hexCSFiniteRegion T L hT).mids = hexCSMids T L := by rfl
 
 theorem hexCSMids_reflect {T L : ℕ} {z : ℂ}
     (hz : z ∈ hexCSMids T L) :

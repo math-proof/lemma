@@ -41,7 +41,7 @@ def discriminantLocus (k : Type*) [Field k] (n d : ℕ) :
   {f | f.IsHomogeneous d ∧ ∃ x : Fin (n + 1) → k, x ≠ 0 ∧ IsSingularZero f x}
 
 /-- Two `R`-modules are *equivalent* in `K₀` (with the length map) if they have the same length. -/
-def K0LengthRelation (M M' : Type*) [AddCommGroup M] [Module R M]
+def K0LengthRelation {R : Type*} [Ring R] (M M' : Type*) [AddCommGroup M] [Module R M]
     [AddCommGroup M'] [Module R M'] : Prop :=
   Module.length R M = Module.length R M'
 

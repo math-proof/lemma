@@ -14,7 +14,8 @@ public import Mathlib.Data.Int.Star
 public import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
 public import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Def.Analysis.SpecialFunctions.Part1Ch6Entry13Ramanujanfactorial.Part4
+public import Theorem.Analysis.SpecialFunctions.Part1Ch6Entry13Ramanujanfactorial.Part3
+public import Def.Entry13Ramanujanfactorial.Real.ProdNatS
 public import Notation.Data.PNat
 
 @[expose] public section

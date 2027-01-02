@@ -18,7 +18,7 @@ public import Mathlib.Topology.Separation.CompletelyRegular
 public import Theorem.Analysis.NormedSpace.Geometric.Part6
 
 
-public section
+@[expose] public section
 
 section
 

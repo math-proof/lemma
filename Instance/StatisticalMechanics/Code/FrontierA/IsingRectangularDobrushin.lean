@@ -1,7 +1,8 @@
 module
 public import Theorem.StatisticalMechanics.Code.Ising.PressureBCIndep
 public import Theorem.StatisticalMechanics.Code.Ising.MonomialDisorder
-public import Abbrev.StatisticalMechanics.Code.FrontierA.IsingRectangularDobrushin.Part2
+public import Def.StatisticalMechanics.Code.FrontierA.IsingRectangularDobrushin
+public import Abbrev.Ising.Type.Nat.Nat.Nat
 open scoped BigOperators
 open Finset
 

@@ -1,4 +1,20 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part32
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawHoleCollisionSplit
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part3
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part5
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part10
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part15
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part17
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part18
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part19
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part20
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part22
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part23
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part24
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part30
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part22
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part33
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawHoleCollisionSplit
 open Finset
@@ -29,7 +45,7 @@ theorem canonicalStableRawDirectLeftToken_source
     (hdirect : s.target.1 ≠ canonicalStableRawSelfBase
       ends m j k l zero hloop hjk hkl hk0 p s.source) :
     (canonicalStableRawDirectLeftToken
-      ends m j k l zero hloop hjk hkl hk0 p s hdirect).1 = s.source := rfl
+      ends m j k l zero hloop hjk hkl hk0 p s hdirect).1 = s.source := by rfl
 
 theorem canonicalStableRawDirectLeftToken_target
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
@@ -41,7 +57,7 @@ theorem canonicalStableRawDirectLeftToken_target
     (hdirect : s.target.1 ≠ canonicalStableRawSelfBase
       ends m j k l zero hloop hjk hkl hk0 p s.source) :
     (canonicalStableRawDirectLeftToken
-      ends m j k l zero hloop hjk hkl hk0 p s hdirect).2.1 = s.target.1 := rfl
+      ends m j k l zero hloop hjk hkl hk0 p s hdirect).2.1 = s.target.1 := by rfl
 
 theorem canonicalStableRawLeftTokenTarget_val
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
@@ -51,7 +67,7 @@ theorem canonicalStableRawLeftTokenTarget_val
     (token : CanonicalStableRawLeftSurplusToken
       ends m j k l zero hloop hjk hkl hk0 p) :
     (canonicalStableRawLeftTokenTarget
-      ends m j k l zero hloop hjk hkl hk0 p token).1 = token.2.1 := rfl
+      ends m j k l zero hloop hjk hkl hk0 p token).1 = token.2.1 := by rfl
 
 theorem canonicalStableRawLeftSurplusToken_target_ne_self
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)

@@ -23,7 +23,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
-def SixVertexLocallyDegreeTwo
+@[expose] def SixVertexLocallyDegreeTwo
     {T : EvenTorus} (omega eta : SixVertexArrows T) : Prop :=
   ∀ v, (sixVertexLocalDisagreementSides
       (sixVertexLocalIncomingPattern omega v)

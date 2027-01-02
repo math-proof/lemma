@@ -166,6 +166,7 @@ export class LeanPairedGroup extends Closable(LeanUnary) {
             parent instanceof L.LeanBinaryBoolean ||
             parent instanceof L.LeanRightarrow ||
             parent instanceof L.LeanUnaryArithmeticPre ||
+            parent instanceof L.LeanNot ||
             parent instanceof L.LeanArithmetic ||
             parent instanceof L.LeanProperty ||
             parent instanceof L.LeanColon ||
@@ -1274,6 +1275,42 @@ export class LeanAttributeList extends LeanPairedGroup {
  * parent is `LeanModule` (no separate method in the reference class).
  */
 export class LeanBracket extends LeanPairedGroup {
+    // Literal separators own their whitespace. A line break here is not an
+    // indented application or a new statement.
+    static takeSpace(parser) {
+        const start = parser.start_idx + 1;
+        const {tokens} = parser;
+        let end = start;
+        while (tokens[end] === ' ' || tokens[end] === '\n') end++;
+        if (end === start) return '';
+        parser.start_idx = end - 1;
+        return tokens.slice(start, end).join('');
+    }
+
+    static withLeadingSpace(parser) {
+        const {tokens, start_idx} = parser;
+        let start = start_idx;
+        while (tokens[start - 1] === ' ') start--;
+        // Empty cells already attached their whitespace to the preceding delimiter.
+        if (['[', ',', ';', '\n'].includes(tokens[start - 1])) start = start_idx;
+        return tokens.slice(start, start_idx + 1).join('');
+    }
+
+    static afterSeparator(caret, parser) {
+        const list = caret?.parent;
+        if (!(list instanceof L.LeanArgsCommaSeparated || list instanceof L.LeanSemicolon)) return caret;
+        const bracket = list.parent instanceof L.LeanSemicolon ? list.parent.parent : list.parent;
+        if (bracket instanceof LeanBracket && bracket.parent instanceof L.LeanNot) {
+            const separator = LeanBracket.withLeadingSpace(parser) + LeanBracket.takeSpace(parser);
+            (list.literalSeparators ??= []).push(separator);
+        }
+        return caret;
+    }
+
+    argFormat() {
+        return (this.leadingSpace ?? '') + '%s' + (this.trailingSpace ?? '');
+    }
+
     static { this.register(); }
 
     is_Expr() {
@@ -1289,6 +1326,10 @@ export class LeanBracket extends LeanPairedGroup {
     }
 
     insert_newline(caret, newline_count, indent, next) {
+        if (next === ']' && this.parent instanceof L.LeanNot && this.parent.isBracketNotation) {
+            this.trailingSpace = '\n'.repeat(newline_count) + ' '.repeat(indent);
+            return caret;
+        }
         if (this.indent <= indent && caret === this.arg) {
             if (this.indent === indent) {
                 if (next != ']')
@@ -1313,6 +1354,10 @@ export class LeanBracket extends LeanPairedGroup {
      */
     push_right(funcName) {
         if (funcName === this.constructor.name) {
+            if (this.parent instanceof L.LeanNot) {
+                super.push_right(funcName);
+                return this.parent.parent instanceof L.LeanNot && this.parent.parent.isBracketNotation ? this.parent.parent : this.parent;
+            }
             let binder = null;
             const {arg} = this;
             if (arg instanceof L.Lean_lt && arg.lhs instanceof L.LeanToken)
@@ -1376,49 +1421,6 @@ export class LeanBracket extends LeanPairedGroup {
 
     strArgs() {
         return [this.arg];
-    }
-}
-
-/**
- * Mathlib `![a, b, …]` (`Matrix.vecCons` / `vecEmpty`) and `!![a, b; c, d]` (matrix notation).
- * The bangs are part of the delimiter, so LaTeX keeps brackets (`!\left[ a, b \right]`)
- * instead of factorial-plus-subscript (`{!}_{a, b}`).
- */
-export class LeanVecNotation extends LeanPairedGroup {
-    static { this.register(); }
-
-    /** @type {1 | 2} one bang is a vector; two bangs is a matrix. */
-    bangs = 1;
-
-    get stack_priority() {
-        return 17;
-    }
-
-    get operator() {
-        return this.bangs === 2 ? '!![]' : '![]';
-    }
-
-    latexFormat() {
-        const bang = this.bangs === 2 ? '!!' : '!';
-        return `${bang}\\left[ {%s} \\right]`;
-    }
-
-    strFormat() {
-        const bang = this.bangs === 2 ? '!!' : '!';
-        const inner = this.argFormat();
-        const c = this.is_closed;
-        if (c) return `${bang}[${inner}]`;
-        if (c == null) return `${bang}[${inner}`;
-        return `${inner}]`;
-    }
-
-    /** `]` closes this list (the token handler always asks for `LeanBracket`). */
-    push_right(funcName) {
-        if (funcName === 'LeanBracket') {
-            this.is_closed = true;
-            return this;
-        }
-        return super.push_right(funcName);
     }
 }
 

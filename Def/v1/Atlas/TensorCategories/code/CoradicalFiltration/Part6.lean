@@ -44,7 +44,11 @@ public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
 public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
-public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
+public import Mathlib.CategoryTheory.Functor.EpiMono
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Structure.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part3
 public import Theorem.v1.Atlas.TensorCategories.code.SimpleObjectHelpers
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination

@@ -21,7 +21,7 @@ noncomputable section
 
 instance hexCSInStrip_decidable (T L : ℕ) (c : HexAWCoord) :
     Decidable (hexCSInStrip T L c) := by
-  unfold hexCSInStrip hexAWBookRe2 hexAWDepth hexAWLong
+  unfold hexCSInStrip
   infer_instance
 
 

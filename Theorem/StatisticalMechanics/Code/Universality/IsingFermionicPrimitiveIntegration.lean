@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.IsingFermionicPrimitiveIntegration
 public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicPrimitive.Part2
 public import Def.StatisticalMechanics.Code.Universality.IsingFermionicPrimitiveIntegration
 open Finset

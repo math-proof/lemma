@@ -2,7 +2,8 @@ module
 
 public import Mathlib
 public import Theorem.Analysis.Section_4_3.Part2
-public import Abbrev.Analysis.Section_5_1.Part3
+public import Abbrev.Sequence.Sequence.Int.from
+public import Instance.Analysis.Section_5_1
 set_option doc.verso.suggestions false
 
 /-!

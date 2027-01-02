@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalPairSwitch.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalColumnClassification
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalPairSwitch.Part2
 open Finset

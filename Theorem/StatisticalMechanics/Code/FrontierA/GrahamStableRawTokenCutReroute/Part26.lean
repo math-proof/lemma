@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part15
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part18
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part24
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity.Part5
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part25
@@ -42,7 +45,7 @@ theorem canonicalStableRawComponentReferenceSource_directCollision_source
   simpa only [canonicalStableRawComponentReferenceSourceCollisionEmbedding_apply,
     canonicalStableRawComponentDirectEmbedding_apply,
     canonicalStableRawReferenceSourceLeftToken_source,
-    canonicalStableRawStateLeftToken, dif_neg collision.1.2.2.2] using
+    canonicalStableRawStateLeftToken, dif_neg collision.1.2.2.2] using!
       hsource.symm
 
 

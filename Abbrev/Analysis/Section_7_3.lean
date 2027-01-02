@@ -3,7 +3,11 @@ public import Mathlib
 public import Mathlib.Algebra.Field.Power
 public import Mathlib.NumberTheory.LSeries.RiemannZeta
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
-public import Abbrev.Analysis.Section_6_1.Part17
+public import Theorem.Analysis.Section_5_1.Part9
+public import Theorem.Analysis.Section_5_3.Part12
+public import Theorem.Analysis.Section_5_epilogue.Part5
+public import Theorem.Analysis.Section_6_1.Part24
+public import Abbrev.Sequence.Prop.FunctionNatRat.FunctionNatRat
 public import Theorem.Analysis.Section_6_epilogue.Part2
 public import Theorem.Analysis.Section_7_2.Part7
 public import Abbrev.Series.Series.Int

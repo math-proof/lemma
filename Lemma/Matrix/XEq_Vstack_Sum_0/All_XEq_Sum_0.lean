@@ -9,6 +9,7 @@ import Instance.Transpose.Matrix.Matrix
 import Instance.Transpose.Function_Matrix_Fin.Function_Matrix_Fin
 import Notation.Transpose
 import Instance.Add.Tensor
+import Instance.Sub.Tensor
 import Instance.Coe.Tensor.Tensor_Cons
 import Instance.Coe.Matrix_Fin.Tensor
 import Syntax.Term.Get_SliceSlice
@@ -62,7 +63,7 @@ private lemma representative
   (Q K V : ℝ ^ (n × p)) :
 -- imply
   ∃ H : ℝ ^ (n × p), (H : ℝ* ^ (n × p)) ≈
-    ((Q : ℝ* ^ (n × p)) * (K : ℝ* ^ (n × p))ᵀ + ((𝟙[n, n] : ℝ* ^ (n × n)).tril - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × p)) := by
+    ((Q : ℝ* ^ (n × p)) * (K : ℝ* ^ (n × p))ᵀ - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).tril) * ∞).softmax * (V : ℝ* ^ (n × p)) := by
 -- proof
   have mask (A : ℝ* ^ (n × n)) : A.triu (-(n : ℤ)) = A := by
     ext i j
@@ -122,7 +123,7 @@ private lemma main
   {«W^o» : ℝ ^ (h × p × d)}
 -- given
   (h₀ : ∀ n, (Z n : ℝ* ^ (n × d)) ≈
-    (((((((Q[:, :n] : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ ((K[:, :n]ᵀ : ℝ ^ (h × p × n)) : ℝ* ^ (h × p × n)) : ℝ* ^ (h × n × n)) + ((((𝟙[n, n] : ℝ* ^ (n × n)).tril - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞ : ℝ* ^ (n × n)) : ℝ* ^ (h × n × n))).softmax ⬝ ((V[:, :n] : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ («W^o» : ℝ* ^ (h × p × d))).sum 0 : ℝ* ^ (n × d))) :
+    (((((((Q[:, :n] : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ ((K[:, :n]ᵀ : ℝ ^ (h × p × n)) : ℝ* ^ (h × p × n)) : ℝ* ^ (h × n × n)) - ((((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).tril) * ∞ : ℝ* ^ (n × n)) : ℝ* ^ (h × n × n))).softmax ⬝ ((V[:, :n] : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ («W^o» : ℝ* ^ (h × p × d))).sum 0 : ℝ* ^ (n × d))) :
 -- imply
   (Z (n + 1) : ℝ* ^ (n + 1 × d)) ≈
     (Z n : ℝ* ^ (n × d)).vstack
@@ -134,7 +135,7 @@ private lemma main
     rw [batch_mul (α := ℝ*) (h := h) (m := m) (n := p) (k := m), batch_mul (α := ℝ*) (h := h) (m := m) (k := p) (n := m)]
   rw [batch_mul (α := ℝ*) (h := h) (m := 1) (n := p) (k := n + 1), batch_mul (α := ℝ*) (h := h) (m := 1) (n := n + 1) (k := p)]
   let W : Fin h → ℝ ^ (p × d) := «W^o»
-  let A (n : ℕ) (i : Fin h) := (((Q[i][:n] : ℝ ^ (n × p)) : ℝ* ^ (n × p)) * ((K[i][:n] : ℝ ^ (n × p)) : ℝ* ^ (n × p))ᵀ + ((𝟙[n, n] : ℝ* ^ (n × n)).tril - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * ((V[i][:n] : ℝ ^ (n × p)) : ℝ* ^ (n × p))
+  let A (n : ℕ) (i : Fin h) := (((Q[i][:n] : ℝ ^ (n × p)) : ℝ* ^ (n × p)) * ((K[i][:n] : ℝ ^ (n × p)) : ℝ* ^ (n × p))ᵀ - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).tril) * ∞).softmax * ((V[i][:n] : ℝ ^ (n × p)) : ℝ* ^ (n × p))
   let R (i : Fin h) := ((Q[i][n] : ℝ* ^ (1 × p)) * ((K[i][:(n + 1 : ℕ)] : ℝ ^ (n + 1 × p)) : ℝ* ^ (n + 1 × p))ᵀ).softmax * ((V[i][:(n + 1 : ℕ)] : ℝ ^ (n + 1 × p)) : ℝ* ^ (n + 1 × p))
   have exists_head (i : Fin h) (n : ℕ) : ∃ H : ℝ ^ (n × p), (H : ℝ* ^ (n × p)) ≈ A n i :=
     representative (Q[i][:n] : ℝ ^ (n × p)) (K[i][:n] : ℝ ^ (n × p)) (V[i][:n] : ℝ ^ (n × p))
@@ -188,7 +189,7 @@ private lemma mqa
   {«W^o» : ℝ ^ (h × p × d)}
 -- given
   (h₀ : ∀ n, (Z n : ℝ* ^ (n × d)) ≈
-    (((((((Q[:, :n] : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ (((K[:n] : ℝ ^ (n × p))ᵀ : ℝ ^ (h × p × n)) : ℝ* ^ (h × p × n)) : ℝ* ^ (h × n × n)) + ((((𝟙[n, n] : ℝ* ^ (n × n)).tril - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞ : ℝ* ^ (n × n)) : ℝ* ^ (h × n × n))).softmax ⬝ (((V[:n] : ℝ ^ (n × p)) : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ («W^o» : ℝ* ^ (h × p × d))).sum 0 : ℝ* ^ (n × d))) :
+    (((((((Q[:, :n] : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ (((K[:n] : ℝ ^ (n × p))ᵀ : ℝ ^ (h × p × n)) : ℝ* ^ (h × p × n)) : ℝ* ^ (h × n × n)) - ((((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).tril) * ∞ : ℝ* ^ (n × n)) : ℝ* ^ (h × n × n))).softmax ⬝ (((V[:n] : ℝ ^ (n × p)) : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ («W^o» : ℝ* ^ (h × p × d))).sum 0 : ℝ* ^ (n × d))) :
 -- imply
   (Z (n + 1) : ℝ* ^ (n + 1 × d)) ≈
     (Z n : ℝ* ^ (n × d)).vstack
@@ -215,8 +216,8 @@ private lemma absorb
   (Q : ℝ ^ (n × p)) (C : ℝ ^ (n × r))
   (U V : ℝ ^ (r × p)) (W : ℝ ^ (p × d)) (M : ℝ* ^ (n × n)) :
 -- imply
-  ((Q : ℝ* ^ (n × p)) * ((C * U : ℝ ^ (n × p)) : ℝ* ^ (n × p))ᵀ + M).softmax * ((C * V : ℝ ^ (n × p)) : ℝ* ^ (n × p)) * (W : ℝ* ^ (p × d)) =
-  (((Q * Uᵀ : ℝ ^ (n × r)) : ℝ* ^ (n × r)) * (C : ℝ* ^ (n × r))ᵀ + M).softmax * (C : ℝ* ^ (n × r)) * ((V * W : ℝ ^ (r × d)) : ℝ* ^ (r × d)) := by
+  ((Q : ℝ* ^ (n × p)) * ((C * U : ℝ ^ (n × p)) : ℝ* ^ (n × p))ᵀ - M).softmax * ((C * V : ℝ ^ (n × p)) : ℝ* ^ (n × p)) * (W : ℝ* ^ (p × d)) =
+  (((Q * Uᵀ : ℝ ^ (n × r)) : ℝ* ^ (n × r)) * (C : ℝ* ^ (n × r))ᵀ - M).softmax * (C : ℝ* ^ (n × r)) * ((V * W : ℝ ^ (r × d)) : ℝ* ^ (r × d)) := by
 -- proof
   simp only [lift_product, Matrix.mul_assoc]
   have ht : ((C : ℝ* ^ (n × r)) * (U : ℝ* ^ (r × p)))ᵀ = ((Uᵀ : ℝ ^ (p × r)) : ℝ* ^ (p × r)) * (C : ℝ* ^ (n × r))ᵀ :=
@@ -245,7 +246,7 @@ private lemma mla
   {«W^o» : ℝ ^ (h × p × d)}
 -- given
   (h₀ : ∀ n, (Z n : ℝ* ^ (n × d)) ≈
-    (((((((Q[:, :n] : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ (((fun i : Fin h => ((C[:n] : ℝ ^ (n × r)) * («W^k» : Fin h → ℝ ^ (r × p))[i])ᵀ) : ℝ ^ (h × p × n)) : ℝ* ^ (h × p × n)) : ℝ* ^ (h × n × n)) + ((((𝟙[n, n] : ℝ* ^ (n × n)).tril - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞ : ℝ* ^ (n × n)) : ℝ* ^ (h × n × n))).softmax ⬝ (((fun i : Fin h => (C[:n] : ℝ ^ (n × r)) * («W^v» : Fin h → ℝ ^ (r × p))[i]) : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ («W^o» : ℝ* ^ (h × p × d))).sum 0 : ℝ* ^ (n × d))) :
+    (((((((Q[:, :n] : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ (((fun i : Fin h => ((C[:n] : ℝ ^ (n × r)) * («W^k» : Fin h → ℝ ^ (r × p))[i])ᵀ) : ℝ ^ (h × p × n)) : ℝ* ^ (h × p × n)) : ℝ* ^ (h × n × n)) - ((((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).tril) * ∞ : ℝ* ^ (n × n)) : ℝ* ^ (h × n × n))).softmax ⬝ (((fun i : Fin h => (C[:n] : ℝ ^ (n × r)) * («W^v» : Fin h → ℝ ^ (r × p))[i]) : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ («W^o» : ℝ* ^ (h × p × d))).sum 0 : ℝ* ^ (n × d))) :
 -- imply
   let Q' (i : Fin h) (t : ℕ) := Q[i][t] ᵥ* («W^k» : Fin h → ℝ ^ (r × p))[i]ᵀ
   let W' : ℝ ^ (h × r × d) := fun i : Fin h => («W^v» : Fin h → ℝ ^ (r × p))[i] * («W^o» : Fin h → ℝ ^ (p × d))[i]
@@ -265,7 +266,7 @@ private lemma mla
   exact absorb (Q[i][:t] : ℝ ^ (t × p)) (C[:t] : ℝ ^ (t × r))
     («W^k» : Fin h → ℝ ^ (r × p))[i] («W^v» : Fin h → ℝ ^ (r × p))[i]
     («W^o» : Fin h → ℝ ^ (p × d))[i]
-    (((𝟙[t, t] : ℝ* ^ (t × t)).tril - (𝟙[t, t] : ℝ* ^ (t × t))) * ∞)
+    ((((𝟙[t, t] : ℝ* ^ (t × t)) - (𝟙[t, t] : ℝ* ^ (t × t)).tril) * ∞))
 
 private lemma append_scores
   {m n p s : ℕ}
@@ -305,8 +306,8 @@ private lemma absorb_rotary
   (Q : ℝ ^ (n × p)) (C : ℝ ^ (n × r))
   (U : ℝ ^ (r × p)) (V : ℝ ^ (r × v)) (W : ℝ ^ (v × d)) (R T : ℝ ^ (n × s)) (M : ℝ* ^ (n × n)) :
 -- imply
-  ((((Matrix.of fun i => Q[i] ++ R[i]) : ℝ ^ (n × p + s)) : ℝ* ^ (n × p + s)) * (((Matrix.of fun i => (C * U)[i] ++ T[i]) : ℝ ^ (n × p + s)) : ℝ* ^ (n × p + s))ᵀ + M).softmax * ((C * V : ℝ ^ (n × v)) : ℝ* ^ (n × v)) * (W : ℝ* ^ (v × d)) =
-    ((((Matrix.of fun i => (Q * Uᵀ)[i] ++ R[i]) : ℝ ^ (n × r + s)) : ℝ* ^ (n × r + s)) * (((Matrix.of fun i => C[i] ++ T[i]) : ℝ ^ (n × r + s)) : ℝ* ^ (n × r + s))ᵀ + M).softmax * (C : ℝ* ^ (n × r)) * ((V * W : ℝ ^ (r × d)) : ℝ* ^ (r × d)) := by
+  ((((Matrix.of fun i => Q[i] ++ R[i]) : ℝ ^ (n × p + s)) : ℝ* ^ (n × p + s)) * (((Matrix.of fun i => (C * U)[i] ++ T[i]) : ℝ ^ (n × p + s)) : ℝ* ^ (n × p + s))ᵀ - M).softmax * ((C * V : ℝ ^ (n × v)) : ℝ* ^ (n × v)) * (W : ℝ* ^ (v × d)) =
+    ((((Matrix.of fun i => (Q * Uᵀ)[i] ++ R[i]) : ℝ ^ (n × r + s)) : ℝ* ^ (n × r + s)) * (((Matrix.of fun i => C[i] ++ T[i]) : ℝ ^ (n × r + s)) : ℝ* ^ (n × r + s))ᵀ - M).softmax * (C : ℝ* ^ (n × r)) * ((V * W : ℝ ^ (r × d)) : ℝ* ^ (r × d)) := by
 -- proof
   have hs {k : ℕ} (A B : ℝ ^ (n × k)) :
     (A : ℝ* ^ (n × k)) * (B : ℝ* ^ (n × k))ᵀ = ((A * Bᵀ : ℝ ^ (n × n)) : ℝ* ^ (n × n)) :=
@@ -367,7 +368,7 @@ private lemma mla_rope
   {«W^o» : ℝ ^ (h × v × d)}
 -- given
   (h₀ : ∀ n, (Z n : ℝ* ^ (n × d)) ≈
-    ((((((([i < h] (Q[i][:n] : ℝ ^ (n × p)).hstack ([j < n] (θ[j].rotary *ᵥ R[i][j])) : ℝ ^ (h × n × p + (b + b))) : ℝ* ^ (h × n × p + (b + b))) ⬝ (([i < h] ((((C[:n] : ℝ ^ (n × r)) : ℝ ^ (h × n × r)) ⬝ «W^k» : Fin h → ℝ ^ (n × p))[i]ᵀ).vstack ([j < n] (θ[j].rotary *ᵥ T[j]) : ℝ ^ (n × b + b))ᵀ : ℝ ^ (h × p + (b + b) × n)) : ℝ* ^ (h × p + (b + b) × n)) : ℝ* ^ (h × n × n)) + ((((𝟙[n, n] : ℝ* ^ (n × n)).tril - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞ : ℝ* ^ (n × n)) : ℝ* ^ (h × n × n))).softmax ⬝ ((((C[:n] : ℝ ^ (n × r)) : ℝ ^ (h × n × r)) ⬝ «W^v» : ℝ ^ (h × n × v)) : ℝ* ^ (h × n × v)) : ℝ* ^ (h × n × v)) ⬝ («W^o» : ℝ* ^ (h × v × d))).sum 0 : ℝ* ^ (n × d))) :
+    ((((((([i < h] (Q[i][:n] : ℝ ^ (n × p)).hstack ([j < n] (θ[j].rotary *ᵥ R[i][j])) : ℝ ^ (h × n × p + (b + b))) : ℝ* ^ (h × n × p + (b + b))) ⬝ (([i < h] ((((C[:n] : ℝ ^ (n × r)) : ℝ ^ (h × n × r)) ⬝ «W^k» : Fin h → ℝ ^ (n × p))[i]ᵀ).vstack ([j < n] (θ[j].rotary *ᵥ T[j]) : ℝ ^ (n × b + b))ᵀ : ℝ ^ (h × p + (b + b) × n)) : ℝ* ^ (h × p + (b + b) × n)) : ℝ* ^ (h × n × n)) - ((((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).tril) * ∞ : ℝ* ^ (n × n)) : ℝ* ^ (h × n × n))).softmax ⬝ ((((C[:n] : ℝ ^ (n × r)) : ℝ ^ (h × n × r)) ⬝ «W^v» : ℝ ^ (h × n × v)) : ℝ* ^ (h × n × v)) : ℝ* ^ (h × n × v)) ⬝ («W^o» : ℝ* ^ (h × v × d))).sum 0 : ℝ* ^ (n × d))) :
 -- imply
   (Z (n + 1) : ℝ* ^ (n + 1 × d)) ≈
     (Z n : ℝ* ^ (n × d)).vstack
@@ -419,10 +420,10 @@ private lemma mla_rope
     let W := («W^o» : Fin h → ℝ ^ (v × d))[i]
     let S : ℝ ^ (t × b + b) := fun j => θ[j].rotary *ᵥ R[i][j]
     let L : ℝ ^ (t × b + b) := fun j => θ[j].rotary *ᵥ T[j]
-    let M := ((𝟙[t, t] : ℝ* ^ (t × t)).tril - (𝟙[t, t] : ℝ* ^ (t × t))) * ∞
+    let M := (((𝟙[t, t] : ℝ* ^ (t × t)) - (𝟙[t, t] : ℝ* ^ (t × t)).tril) * ∞)
     let D := ((Q'[i][:t] : ℝ ^ (t × r + (b + b))) : ℝ* ^ (t × r + (b + b)))
     let E := ((K'[:t] : ℝ ^ (t × r + (b + b))) : ℝ* ^ (t × r + (b + b)))
-    exact (absorb_rotary A B U V W S L M).trans (read_latent (D * Eᵀ + M).softmax B L (V * W)).symm
+    exact (absorb_rotary A B U V W S L M).trans (read_latent (D * Eᵀ - M).softmax B L (V * W)).symm
   simp only [Sum_0.eq.Sum_MulGetS] at step ⊢
   rw [batch_mul (α := ℝ*) (h := h) (m := 1) (n := r + (b + b)) (k := n + 1)] at step
   rw [batch_mul (α := ℝ*) (h := h) (m := 1) (n := r) (k := n + 1)]
@@ -434,4 +435,4 @@ private lemma mla_rope
 
 
 -- created on 2026-12-30
--- updated on 2027-01-01
+-- updated on 2027-01-02

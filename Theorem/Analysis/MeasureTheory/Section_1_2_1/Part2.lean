@@ -3,6 +3,7 @@ public import Def.Analysis.MeasureTheory.Section_1_2_0.Part2
 public import Theorem.Analysis.Misc.RealERealENNReal
 public import Theorem.Analysis.Misc.Combinatorics
 public import Def.Analysis.MeasureTheory.Section_1_2_1
+public import Abbrev.BoundedInterval.Real
 open BoundedInterval
 
 

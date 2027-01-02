@@ -1,7 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalCompletionBigrade
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexCheckerHorizontalBigrade
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationPairBigrade.Part2
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalCompletionBigrade.Part2
+public import Abbrev.FrontierD.Type.SixVertexHorizontalField.FinAddWidth_1.EvenTorus.SixVertexHorizontalSectorCompletion
 open Finset
 
 

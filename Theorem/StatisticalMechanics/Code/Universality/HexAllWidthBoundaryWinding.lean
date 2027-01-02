@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexEndpointWalk
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part4
+import all Def.StatisticalMechanics.Code.Universality.HexLattice.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexStripCountsClose
 public import Theorem.StatisticalMechanics.Code.Universality.HexAllWidthStripOrbits.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointVertex.Part14
 

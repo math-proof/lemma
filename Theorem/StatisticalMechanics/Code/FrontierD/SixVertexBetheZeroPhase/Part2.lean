@@ -1,7 +1,6 @@
 module
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBetheWordAlgebra.Part2
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part14
-import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part3
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalExpansion.Part4
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBethePhysicalReduction

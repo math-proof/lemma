@@ -14,7 +14,9 @@ public import Mathlib.Algebra.Order.Round
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Separation.CompletelyRegular
-public import Def.Analysis.Fourier.Bochner.Part2
+public import Theorem.Analysis.Fourier.Bochner.Part2
+public import Def.BochnerWanted.Int.Nat.Real
+public import Def.BochnerWanted.MeasureReal.Nat.FunctionRealComplex
 
 public section
 

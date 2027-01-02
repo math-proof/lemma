@@ -21,7 +21,7 @@ private lemma log_entry
     else -∞) :
 -- imply
   let z : ℝ* ^ (n × n) :=
-    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
+    ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0) * ∞).softmax
   let z' : ℝ* ^ (n × l ⊓ n) := B - (([i < n] (A[i, (i + 1 - l : ℕ):i + 1].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
   have : (((i : ℤ) + h[i] : ℤ) : ℕ) < n := by rw [Set.mem_Ico] at h₀; omega
   have : (((l ⊓ n : ℤ) + h[i] - 1 : ℤ) : ℕ) < l ⊓ n := by have := NeZero.pos l; rw [Set.mem_Ico] at h₀; omega
@@ -51,15 +51,6 @@ private lemma log_entry
   have hp := A.Lt0SumExpGet (l := l) (u := 1) i
   rw [Nat.cast_one, inf_eq_right.mpr (show (i : ℤ) + 1 ≤ (n : ℤ) by omega)] at hp
   have he := XEqSoftmaxAdd_Mul_InftyDivBandPartExp (l := l - 1) (u := 0) A i j
-  have hbr :
-    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞) =
-      ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0) * ∞) := by
-    ext i j
-    change (A : ℝ* ^ (n × n)) i j + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) i j * ∞ =
-      (A : ℝ* ^ (n × n)) i j - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0) i j * ∞
-    simp only [Matrix.sub_apply, Matrix.of_apply, Nat.cast_one]
-    ring
-  rw [← hbr] at he
   have hr : z i j ≈ ↑(Real.exp (A i j - A[i, (i + 1 - l : ℕ):i + 1].exp.sum.log)) := by
     refine he.trans (XEq.of.Eq ?_)
     change Hyperreal.ofReal ((A.exp.band_part (l - 1) 0) i j / A[i][((i : ℕ) - (l - 1) : ℕ):(n ⊓ ((i : ℕ) + 0 + 1) : ℕ)].exp.sum) = _
@@ -102,7 +93,7 @@ private lemma main
   (h₀ : h[i] ∈ Set.Ico (-(i ⊓ (l - 1) : ℤ)) 1) :
 -- imply
   let z : ℝ* ^ (n × n) :=
-    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
+    ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0) * ∞).softmax
   have : n > 0 := NeZero.pos n
   have : l > 0 := NeZero.pos l
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨by omega⟩
@@ -145,7 +136,7 @@ private lemma tf
   (h₀ : h[i] ∈ Set.Ico (-(i ⊓ (l - 1) : ℤ)) 1) :
 -- imply
   let z : ℝ* ^ (n × n) :=
-    ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0 - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax
+    ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) 0) * ∞).softmax
   have : Fact (l ⊓ n - 1 + (n + 1 - l ⊓ n) = n) := ⟨by have := NeZero.pos l; have := NeZero.pos n; have := inf_le_right (a := l) (b := n); omega⟩
   have : ∀ i : Fin (l ⊓ n - 1), Fact (Slice.length ⟨((0 : ℕ) : ℤ), ((i.val + 1 : ℕ) : ℤ), 1⟩ n = i + 1) := by
     intro i
@@ -186,4 +177,4 @@ private lemma tf
 
 
 -- created on 2022-01-05
--- updated on 2027-01-01
+-- updated on 2027-01-02

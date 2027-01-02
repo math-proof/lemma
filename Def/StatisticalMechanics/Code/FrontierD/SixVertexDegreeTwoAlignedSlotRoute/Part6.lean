@@ -1,7 +1,8 @@
 module
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part31
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexStrandSlotBoundary.Part7
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoAlignedSlotRoute.Part2
+public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoAlignedSlotRoute.Part6
+public import Abbrev.FrontierD.Type.Lt0.Nat.SixVertexLocallyDegreeTwo.IceRule.IceRule
 
 
 public section

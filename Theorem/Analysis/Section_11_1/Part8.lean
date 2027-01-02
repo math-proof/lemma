@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Syntax.Macro.Analysis.Section_11_1
+public import Syntax.Macro.Term.Chapter11.Length
 public import Abbrev.Analysis.Section_11_1
 public import Abbrev.BoundedInterval.Real
 public import Instance.Analysis.Section_11_1

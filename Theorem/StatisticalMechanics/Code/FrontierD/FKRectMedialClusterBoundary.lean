@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialClusterBoundary
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectMedialReachability
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusRibbonReduction
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectEulerDefectClassification

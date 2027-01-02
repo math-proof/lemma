@@ -79,7 +79,7 @@ private lemma masked_rows
   {Q K V : ℕ → Fin d_z → ℝ}
 -- given
   (h : (Z k : ℝ* ^ (k × d_z)) ≈
-      (((Q[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z)) * ((K[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z))ᵀ + ((𝟙[k, k] : ℝ* ^ (k × k)).tril.triu (-l) - (𝟙[k, k] : ℝ* ^ (k × k))) * ∞).softmax * ((V[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z))) :
+      (((Q[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z)) * ((K[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z))ᵀ - ((𝟙[k, k] : ℝ* ^ (k × k)) - (𝟙[k, k] : ℝ* ^ (k × k)).tril.triu (-l)) * ∞).softmax * ((V[:k] : ℝ ^ (k × d_z)) : ℝ* ^ (k × d_z))) :
 -- imply
   let lift (X : ℕ → Fin d_z → ℝ) (i : ℕ) (b : Fin d_z) := (X i b : ℝ*)
   let R (k : ℕ) : ℝ* ^ (k × d_z) := [i < k]
@@ -137,7 +137,7 @@ private lemma main
 -- given
   (h : ∀ n,
     (Z n : ℝ* ^ (n × d_z)) ≈
-      (((Q[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) * ((K[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))ᵀ + ((𝟙[n, n] : ℝ* ^ (n × n)).tril - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * ((V[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))) :
+      (((Q[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) * ((K[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))ᵀ - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).tril) * ∞).softmax * ((V[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))) :
 -- imply
   (Z (n + 1) : ℝ* ^ (n + 1 × d_z)) ≈
     (Z n : ℝ* ^ (n × d_z)).vstack
@@ -177,7 +177,7 @@ private lemma slide_window
 -- given
   (h : ∀ n,
     (Z n : ℝ* ^ (n × d_z)) ≈
-      (((Q[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) * ((K[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))ᵀ + ((𝟙[n, n] : ℝ* ^ (n × n)).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * ((V[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))) :
+      (((Q[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z)) * ((K[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))ᵀ - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).tril.triu (-l)) * ∞).softmax * ((V[:n] : ℝ ^ (n × d_z)) : ℝ* ^ (n × d_z))) :
 -- imply
   (Z (n + 1) : ℝ* ^ (n + 1 × d_z)) ≈
     (Z n : ℝ* ^ (n × d_z)).vstack
@@ -207,4 +207,4 @@ private lemma slide_window
 
 
 -- created on 2024-02-28
--- updated on 2026-12-30
+-- updated on 2027-01-02

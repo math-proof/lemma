@@ -19,11 +19,11 @@ namespace Exact3D
 
 namespace RatInterval
 
-def pointVector {n : ℕ} (x : Fin n → ℚ) : IntervalVector n :=
+@[expose] def pointVector {n : ℕ} (x : Fin n → ℚ) : IntervalVector n :=
   fun i => point (x i)
 
 
-def pointMatrix {m n : ℕ} (A : Fin m → Fin n → ℚ) : IntervalMatrix m n :=
+@[expose] def pointMatrix {m n : ℕ} (A : Fin m → Fin n → ℚ) : IntervalMatrix m n :=
   fun i j => point (A i j)
 
 end RatInterval

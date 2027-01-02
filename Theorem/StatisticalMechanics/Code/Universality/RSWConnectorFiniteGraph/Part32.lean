@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part33
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part34
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part35
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part45
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part32
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -54,7 +59,7 @@ theorem rlc_connectorOuterDualEdge_open_iff {n : Int}
   induction hxy : rlc_connectorOuterDualEdge gamma gamma' f using
       Sym2.inductionOn with
   | _ x y =>
-      rw [SimpleGraph.mem_edgeSet, FK.openSub_adj]
+      erw [SimpleGraph.mem_edgeSet, FK.openSub_adj]
       have hrandom :
           (rlc_connectorOuterRandomGraph gamma gamma').Adj x y := by
         rw [← SimpleGraph.mem_edgeSet, ← hxy]
@@ -70,7 +75,7 @@ theorem rlc_connectorOuterDualEdge_open_iff {n : Int}
           induction hfedge : f.1 using Sym2.inductionOn with
           | _ u v =>
               rw [hfedge] at hprimal
-              rw [SimpleGraph.mem_edgeSet, FK.openSub_adj] at hprimal
+              erw [SimpleGraph.mem_edgeSet, FK.openSub_adj] at hprimal
               simpa [hfedge] using hprimal.2
         rw [htrue] at hopen
         simp at hopen
@@ -87,7 +92,7 @@ theorem rlc_connectorOuterDualEdge_open_iff {n : Int}
                   (rlc_connectorAugmentedPlanarDomain gamma gamma').G.edgeSet :=
                 f.2
               rw [hfedge] at hfmem
-              rw [SimpleGraph.mem_edgeSet, FK.openSub_adj]
+              erw [SimpleGraph.mem_edgeSet, FK.openSub_adj]
               exact ⟨(SimpleGraph.mem_edgeSet _).mp hfmem,
                 by simpa [hfedge] using hopen⟩
         simp [hfalse]

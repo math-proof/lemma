@@ -1,5 +1,9 @@
 module
-public import Abbrev.Analysis.MeasureTheory.Section_1_1_2.Part4
+public import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part16
+public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
+public import Theorem.Analysis.MeasureTheory.Section_1_1_2.Part2
+public import Abbrev.Prop.SetEuclideanSpace'.SetEuclideanSpace'
+public import Abbrev.SetEuclideanSpace'2
 public import Abbrev.Analysis.MeasureTheory.Section_1_1_3
 open BoundedInterval
 

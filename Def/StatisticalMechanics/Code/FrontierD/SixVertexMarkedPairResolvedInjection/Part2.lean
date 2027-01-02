@@ -1,7 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairCTypeHall
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairDecoratedHall
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairLoopFiber.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairExplicitDecoration.Part8
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part11
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairResolvedInjection.Part2
+public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairResolvedInjection
+public import Abbrev.FrontierD.Type.Nat.FinAddWidth_1.FinAddWidth_1.EvenTorus
 
 
 public section

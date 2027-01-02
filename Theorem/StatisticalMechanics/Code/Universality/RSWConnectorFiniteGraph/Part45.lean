@@ -1,4 +1,17 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part34
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part61
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.Ising.KWGeometricDual.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part30
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part31
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part35
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part53
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part57
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part60
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part63
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -46,13 +59,14 @@ theorem rlc_connectorOuterDualEdge_innerAugmented {n : Int}
   have hret : RlcConnectorRetainedDualEdge gamma gamma' f :=
     ⟨v, hreflected.symm⟩
   unfold rlc_connectorOuterDualEdge
-  rw [dif_pos hret]
+  rw [dite_eq_left hret]
   have hedge : hret.choose.1 = v.1 := by
     apply rlc_sym2Map_subtypeVal_injective
     exact hret.choose_spec.trans hreflected
   rw [hedge]
   simp [v, rlc_connectorInnerEdgeToVariable,
     rlc_connectorInnerOuterVertex, Sym2.map_map]
+  rfl
 
 theorem rlc_connectorReflectedDualEdge_innerAugmented {n : Int}
     (gamma : RlcRightDiagonalPath n) (gamma' : RlcLeftDiagonalPath n)

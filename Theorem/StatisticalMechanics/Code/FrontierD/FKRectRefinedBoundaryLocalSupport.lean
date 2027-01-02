@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedOrbitInteraction.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedOrbitInteraction.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedSupportInteraction.Part2
 

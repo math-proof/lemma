@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.FKPositiveSubcriticalQ2Bridge
 public import Theorem.StatisticalMechanics.Code.Exact3D.FiniteIsingFKBridge.Part4
 public import Theorem.StatisticalMechanics.Code.Exact3D.SurfaceTensionConvexity
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPrimitives

@@ -36,7 +36,8 @@
  * (Matrix.col.unexpand → Matrix). Otherwise use the last component.
  *
  * An occupied Abbrev path that indirectly imports the source cannot absorb
- * its upstream declaration. Append the declaration name in that case only.
+ * its upstream declaration. Likewise a required provider may depend on the
+ * occupied path. Append the declaration name to break either cycle.
  * Direct imports remain eligible for defMove's verified consolidation.
  *
  * Usage:
@@ -499,6 +500,63 @@ const DECLARATION_ROOTS = {
   LeanTheorem: "Theorem",
 };
 
+// Escape outputs start with `U` and consist of ASCII alphanumerics or
+// `_` + exactly six hexadecimal digits per escaped codepoint.
+const ESCAPE_SHAPE_RE = /^U(?:[A-Za-z0-9]|_[0-9A-Fa-f]{6})+$/;
+const ESCAPE_GROUP_RE = /_[0-9A-Fa-f]{6}/;
+
+/**
+ * Encode one proposed module/path segment into a stable ASCII segment.
+ *
+ * The classifier can emit Unicode tokens (`FractionalIdealA⁰`, `≅`, `𝔥`)
+ * that cannot be Lean module names. Plain ASCII segments are returned
+ * byte-identically so existing destinations do not move. A segment that
+ * already looks like an escape output is re-encoded, which keeps the mapping
+ * injective across the ASCII/Unicode branches (otherwise the raw ASCII
+ * segment `U_002070` and the Unicode segment `⁰` would collide).
+ *
+ * The encoding is deterministic and lossless: inside an escaped segment every
+ * codepoint outside `[A-Za-z0-9]` (including the underscore itself, so escape
+ * groups are unambiguous and fixed-width) becomes `_HHHHHH`. ASCII-only
+ * segments never enter this branch unless they already look like an escape
+ * output or still contain a raw `@`, so historical ASCII destinations are
+ * byte-identical apart from the explicit-marker normalization below.
+ *
+ * A single leading `@` is Lean's explicit-argument marker, not part of the
+ * head symbol (`@LinearEquiv` names `LinearEquiv` with implicits explicit), so
+ * exactly one leading marker is dropped before encoding. A lone `@` is data
+ * and is encoded; any `@` surviving after that strip is encoded as `_000040`
+ * because a raw `@` makes the destination module unimportable. The only
+ * intentional collision is `@Foo` with `Foo`; two distinct non-marker inputs
+ * still cannot collide.
+ */
+export function asciiPathSegment(raw) {
+  let text = String(raw ?? "");
+  // Lean explicit-argument marker on a head symbol: drop exactly one leading @.
+  // A lone "@" has no name after it, so leave it for the encoder.
+  if (text.length > 1 && text[0] === "@") text = text.slice(1);
+  if (!text.includes("@") &&
+      /^[\x00-\x7F]*$/.test(text) &&
+      !(ESCAPE_SHAPE_RE.test(text) && ESCAPE_GROUP_RE.test(text))) {
+    return text;
+  }
+  let out = "U";
+  for (const ch of text) {
+    const cp = ch.codePointAt(0);
+    if (cp < 0x80 && /[A-Za-z0-9]/.test(ch)) out += ch;
+    else out += "_" + cp.toString(16).toUpperCase().padStart(6, "0");
+  }
+  return out;
+}
+
+/** Apply {@link asciiPathSegment} to every `/`-separated segment of a proposed `.lean` path. */
+export function asciiModulePath(destination) {
+  const text = String(destination ?? "");
+  const suffix = text.endsWith(".lean") ? ".lean" : "";
+  const stem = suffix ? text.slice(0, -".lean".length) : text;
+  return stem.split("/").map(asciiPathSegment).join("/") + suffix;
+}
+
 /**
  * `Def/FunctionFin/FunctionFin/Function.lean` for a `Function.map` definition;
  * abbrev and theorem signatures use the same components under `Abbrev/` and
@@ -509,7 +567,10 @@ export function suggestedDefPath(namespace, signature, kind = "LeanDef") {
   const result = componentsFor(namespace, signature);
   if (!result || !result.components.length) return null;
   const root = DECLARATION_ROOTS[kind] || "Def";
-  return { ...result, path: [root, ...result.components].join("/") + ".lean" };
+  // Encode at path assembly only: raw `components` stay available for the
+  // advisory warning logic, while every proposed destination is ASCII-only.
+  const segments = [root, ...result.components].map(asciiPathSegment);
+  return { ...result, path: segments.join("/") + ".lean" };
 }
 
 const leanReceiverTypes = new Set(["TSyntax", "Syntax", "Expr", "Name", "Environment", "Level", "MessageData"]);
@@ -973,16 +1034,57 @@ export function moduleDependsOn(moduleName, targetModule, root = REPO_ROOT) {
   return false;
 }
 
-function cycleSafePath(expected, actual, name, root) {
+// defMove must omit imports that lead back to its destination. Only split
+// for a directly imported provider of a call in this abbrev's body.
+function needsDownstreamProvider(root, target, text, node, signature, namespace) {
+  const body = node.args.find(a => cls(a) === "LeanAssign")?.rhs;
+  if (!body) return false;
+  const bound = new Set(boundVarNames(signature));
+  const calls = new Set();
+  for (const term of body.traverse()) {
+    if (cls(term) !== "LeanArgsSpaceSeparated") continue;
+    const head = term.args[0];
+    if (cls(head) === "LeanToken" && !bound.has(head.text))
+      calls.add([namespace, head.text].filter(Boolean).join("."));
+    if (cls(head) === "LeanProperty") calls.add(nameText(head));
+  }
+  if (!calls.size) return false;
+  for (const {module} of moduleHeader(text).imports) {
+    if (!/^(?:Abbrev|Def)\./.test(module) || module === target) continue;
+    const file = path.join(root, module.replaceAll(".", "/") + ".lean");
+    if (!fs.existsSync(file)) continue;
+    const provider = fs.readFileSync(file, "utf8");
+    if (![...calls].some(call => provider.includes(call.split(".").at(-1)))) continue;
+    let used = false;
+    walkModule(compileForDefPath(provider), (decl, enclosing) => {
+      const id = defSignature(decl)?.name;
+      if (id && calls.has([...enclosing,id].join("."))) used = true;
+    });
+    if (used && moduleDependsOn(module, target, root)) return true;
+  }
+  return false;
+}
+
+function cycleSafePath(expected, actual, name, root, text, node, signature, namespace) {
   if (!expected?.startsWith("Abbrev/") || expected === actual || !actual.startsWith("Abbrev/")) return expected;
   const leaf = name.split(".").at(-1);
   if (!/^[\p{L}][\p{L}\p{N}_']*$/u.test(leaf)) return expected;
   const asModule = file => file.slice(0, -5).replaceAll("/", ".");
   const source = asModule(actual);
-  const imports = localDependencies(root, asModule(expected));
-  // The same indirect path remains after callers switch to the new module.
-  if (imports.some(m => m !== source && moduleDependsOn(m, source, root)))
-    return expected.slice(0, -5) + "/" + leaf + ".lean";
+  // The first leaf may itself contain a downstream declaration of the
+  // same name (Chapter6.Sequence.IsCauchy vs Chapter5.Sequence.IsCauchy).
+  // Recheck each occupied candidate, stopping at the current module so
+  // that moving an upstream declaration never displaces its namesake.
+  const qualifiers = namespace.split(".").filter(part =>
+    part !== expected.split("/")[1] && /^[\p{L}][\p{L}\p{N}_']*$/u.test(part));
+  const components = [leaf, ...qualifiers.reverse()];
+  while (expected !== actual && fs.existsSync(path.join(root, expected))) {
+    const target = asModule(expected);
+    const indirect = localDependencies(root, target)
+      .some(m => m !== source && moduleDependsOn(m, source, root));
+    if (!indirect && !needsDownstreamProvider(root, target, text, node, signature, namespace)) break;
+    expected = expected.slice(0, -5) + "/" + (components.shift() ?? leaf) + ".lean";
+  }
   return expected;
 }
 
@@ -990,7 +1092,7 @@ function cycleSafePath(expected, actual, name, root) {
  * Every `def`, `abbrev`, or `theorem` of a Lean file with its prescribed and actual path.
  *
  * @param {string} filePath
- * @param {{ source?: string, ast?: object, firstDefOnly?: boolean, def?: string, root?: string }} [options]
+ * @param {{ source?: string, ast?: object, firstDefOnly?: boolean, def?: string, root?: string, skipLean?: boolean }} [options]
  * @returns {{ defs: object[], ok: boolean, warnings?: string[] }}
  */
 export function defPaths(filePath, options = {}) {
@@ -1048,7 +1150,9 @@ export function defPaths(filePath, options = {}) {
     );
   }
   const missingReturns = entries.filter((entry) => !entry.signature.returnNode);
-  if (missingReturns.length) {
+  // `skipLean` is the AST-only mode for tooling/tests: omit return annotations
+  // instead of spawning `lake env lean`; classification still runs on source.
+  if (missingReturns.length && !options.skipLean) {
     const inferred = inferReturnNodes(source, missingReturns.map((entry) => entry.fullName));
     for (const entry of missingReturns) {
       const returnNode = inferred.get(entry.fullName);
@@ -1060,7 +1164,8 @@ export function defPaths(filePath, options = {}) {
     const inferable = cls(node) === "LeanDef" && inferableInputWarnings(signature, warnings);
     const receiverWarning = receiverNamespaceWarning(node, fullName, signature, suggestion, leanOpen, inferable);
     if (receiverWarning) warnings.push(receiverWarning);
-    const expected = cycleSafePath(suggestion?.path ?? null, actual, fullName, options.root || REPO_ROOT);
+    const expected = cycleSafePath(suggestion?.path ?? null, actual, fullName, options.root || REPO_ROOT,
+      source, node, signature, namespace);
     return {
       name: fullName,
       ...declarationWarnings(node, signature.name, warnings),
@@ -1123,7 +1228,7 @@ function cli() {
   try {
     for (let i = 0; i < argv.length; i++) {
       const arg = argv[i];
-      if (arg === "--json" || arg === "--table") {
+      if (arg === "--json" || arg === "--table" || arg === "--skip-lean") {
         options.set(arg, true);
       } else if (arg === "--def") {
         const value = argv[++i];
@@ -1134,10 +1239,13 @@ function cli() {
     }
     if (!file) {
       throw new Error(
-        "Usage: node scripts/defPath.js [--json|--table] [--def <name>] <file.lean>",
+        "Usage: node scripts/defPath.js [--json|--table] [--def <name>] [--skip-lean] <file.lean>",
       );
     }
-    const result = defPaths(file, { def: options.get("--def") });
+    const result = defPaths(file, {
+      def: options.get("--def"),
+      skipLean: options.has("--skip-lean"),
+    });
     const { defs, ok } = result;
     if (!options.has("--json")) {
       for (const warning of result.warnings || []) console.warn(warning);

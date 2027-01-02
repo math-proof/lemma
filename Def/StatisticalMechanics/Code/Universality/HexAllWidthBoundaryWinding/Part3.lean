@@ -22,12 +22,12 @@ open scoped BigOperators
 
 noncomputable section
 
-def hexAWLowerSlantWitness (L : ℕ) : HexAWIncidence 2 L :=
+@[expose] def hexAWLowerSlantWitness (L : ℕ) : HexAWIncidence 2 L :=
   ⟨⟨hexAWLowerSlantWitnessCoord L,
       hexAWLowerSlantWitnessCoord_mem L⟩, 1⟩
 
 
-def hexAWUpperSlantWitness (L : ℕ) : HexAWIncidence 2 L :=
+@[expose] def hexAWUpperSlantWitness (L : ℕ) : HexAWIncidence 2 L :=
   ⟨⟨hexAWUpperSlantWitnessCoord L,
       hexAWUpperSlantWitnessCoord_mem L⟩, 2⟩
 

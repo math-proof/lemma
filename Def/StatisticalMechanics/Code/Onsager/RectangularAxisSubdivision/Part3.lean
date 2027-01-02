@@ -25,7 +25,7 @@ def onsDiagonalShearDirectionBlock (d : Fin 4) : List (Fin 4) :=
   | _ => [2, 1]
 
 
-def onsDiagonalShearDirectionWord (word : List (Fin 4)) : List (Fin 4) :=
+@[expose] def onsDiagonalShearDirectionWord (word : List (Fin 4)) : List (Fin 4) :=
   word.flatMap onsDiagonalShearDirectionBlock
 
 end StatMech.Onsager

@@ -1,4 +1,17 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part9
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part14
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part10
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part11
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part15
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexStrandSlotBoundary
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexStrandSlotBoundary.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part8
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexAlignedFirstReturn.Part31
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexStrandSlotBoundary.Part7
 public import Instance.StatisticalMechanics.Code.FrontierD.SixVertexDegreeTwoAlignedSlotRoute

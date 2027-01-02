@@ -130,7 +130,13 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.DivisorLineRatio
 public import Def.v1.Atlas.ArithmeticGeometry.code.Divisors.Part11
 public import Def.v1.Atlas.ArithmeticGeometry.code.EffectiveDivisors
 public import Def.v1.Atlas.ArithmeticGeometry.code.EllipticCurves.Part7
-public import Def.v1.Atlas.ArithmeticGeometry.code.FaltingsTheorem.Part2
+public import Mathlib.Data.Finite.Defs
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Data.Setoid.Basic
+public import Mathlib.RingTheory.Ideal.Basic
+public import Mathlib.RingTheory.KrullDimension.Basic
+public import Def.IrreducibleCurveOverQ.Type
 public import Def.v1.Atlas.ArithmeticGeometry.code.FiniteFields
 public import Instance.v1.Atlas.ArithmeticGeometry.code.FunctionFieldEquiv.Part4
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree

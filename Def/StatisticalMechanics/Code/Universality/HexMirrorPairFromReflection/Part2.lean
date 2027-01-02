@@ -32,7 +32,7 @@ variable {P : D.InteriorPairing}
 variable {C : HexFiniteStripBoundaryCore R h0 D P}
 
 
-noncomputable def pair (S : HexFiniteStripReflectedPairing (ι := ι) C)
+@[expose] noncomputable def pair (S : HexFiniteStripReflectedPairing (ι := ι) C)
     (i : ι) : HexMirrorBoundaryPair D S.heading :=
   hexMirrorBoundaryPair_of_reflection C S.heading (S.neg i) (S.pos i)
     (S.pair_ne i) (S.headNeg i) (S.headPos i)

@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part10
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17
 public import Def.StatisticalMechanics.Code.Exact3D.Intervals.Part12
 public import Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part10
@@ -31,7 +32,7 @@ namespace BoundedPolymerCase
     (hrange : c.range ≤ maxRange) :
     (ofLocalCoordinate c hbox hdegree hrange).support =
       boundedSupportOf c.support hbox :=
-  rfl
+  by rfl
 
 
 @[simp] theorem mem_ofLocalCoordinate_support {d R maxDegree maxRange : ℕ}
@@ -50,7 +51,7 @@ namespace BoundedPolymerCase
     (hdegree : c.degree ≤ maxDegree)
     (hrange : c.range ≤ maxRange) :
     ((ofLocalCoordinate c hbox hdegree hrange).degree : ℕ) = c.degree :=
-  rfl
+  by rfl
 
 
 @[simp] theorem ofLocalCoordinate_range_val {d R maxDegree maxRange : ℕ}
@@ -59,7 +60,7 @@ namespace BoundedPolymerCase
     (hdegree : c.degree ≤ maxDegree)
     (hrange : c.range ≤ maxRange) :
     ((ofLocalCoordinate c hbox hdegree hrange).range : ℕ) = c.range :=
-  rfl
+  by rfl
 
 
 theorem ofLocalCoordinate_support_card {d R maxDegree maxRange : ℕ}

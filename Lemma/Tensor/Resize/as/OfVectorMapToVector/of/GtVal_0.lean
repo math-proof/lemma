@@ -20,6 +20,7 @@ import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetResize.eq.Ite_Get_Mod
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
+import Def.Tensor.Tensor_Set.Nat.FinLength
 open Bool List Nat Tensor Vector Fin
 set_option maxHeartbeats 500000
 

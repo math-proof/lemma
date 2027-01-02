@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.ClusterAdaptiveProjection
+import all Def.StatisticalMechanics.Code.FK.ClusterExplorationFreeBoundary.Part3
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
 public import Theorem.StatisticalMechanics.Code.FK.ClusterExplorationFreeBoundary
 public import Theorem.StatisticalMechanics.Code.FK.FKDisjointBoxDomainMarkov.Part3
 public import Def.StatisticalMechanics.Code.FK.ClusterAdaptiveProjection
@@ -31,7 +34,7 @@ theorem mem_clusterAdaptiveInsideEdges_iff (roots : Finset V)
         ¬ ClusterExploredVertex G rho roots x ∧
         ¬ ClusterExploredVertex G rho roots y := by
   classical
-  rw [clusterAdaptiveInsideEdges, clusterUnexploredPairEdges,
+  erw [clusterAdaptiveInsideEdges, clusterUnexploredPairEdges,
     ocd_mem_innerEdgeFinset]
   constructor
   · rintro ⟨edge, rfl⟩

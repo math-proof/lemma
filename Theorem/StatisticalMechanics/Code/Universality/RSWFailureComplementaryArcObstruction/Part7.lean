@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part73
+import all Def.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction.Part4
+import all Def.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction.Part6
+import all Def.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction.Part7
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part80
+import all Def.StatisticalMechanics.Code.Universality.RSWLowestCrossing.Part93
 public import Theorem.StatisticalMechanics.Code.Universality.RSWRetainedAnchoredContour.Part4
 public import Def.StatisticalMechanics.Code.Universality.RSWFailureComplementaryArcObstruction.Part7
 open Function MeasureTheory Set

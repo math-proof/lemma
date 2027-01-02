@@ -3,7 +3,7 @@ public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquar
 public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredTangentCode
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardAdaptiveClosure
 public import Theorem.StatisticalMechanics.Code.FrontierA.KacWardRectilinearPolygonBridge.Part2
-public import Syntax.Macro.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredPortGeometry
+public import Syntax.Macro.Tactic.SouthCoboundarySimp
 public import Def.Nat.Prop.FKIsingMedialDartFkSquareBoxPlanar.ConfigSpaceSym2VFkSquareBoxPlanar.Lt0
 public import Abbrev.Universality.Type.Nat
 public section

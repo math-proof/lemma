@@ -1,7 +1,8 @@
 module
 public import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part16
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
-public import Abbrev.Analysis.MeasureTheory.Section_1_1_2.Part2
+public import Theorem.Analysis.MeasureTheory.Section_1_1_2
+public import Abbrev.EuclideanSpace'2.Fun_Real1.EuclideanSpace'2
 open Pointwise
 
 

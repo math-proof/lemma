@@ -2,7 +2,8 @@ module
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Order.Hom.PowersetCard
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertex.Part3
+public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertex.Part4
+public import Abbrev.FrontierD.SetFinsetFin.Nat.Nat
 open Finset Matrix
 
 

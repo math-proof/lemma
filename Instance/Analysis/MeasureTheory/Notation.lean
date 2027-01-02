@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Abbrev.Analysis.MeasureTheory.Notation.Part2
+public import Theorem.Analysis.MeasureTheory.Notation
+public import Abbrev.Real.SimeqRealEuclideanSpace'1
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Def.WeierstrassCurve_VeluQuotientMap
-public import Syntax.Macro.WeierstrassCurve_VeluPointMap
+public import Syntax.Macro.Tactic.VeluPointMap.EvalSimp
 
 @[expose] public section
 

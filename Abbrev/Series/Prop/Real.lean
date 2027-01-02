@@ -1,5 +1,8 @@
 module
-public import Abbrev.Analysis.Section_7_2.Part2
+public import Mathlib
+public import Mathlib.Algebra.Field.Power
+public import Theorem.Analysis.Section_7_2.Part2
+public import Abbrev.Series.Real.Int
 @[expose] public section
 
 

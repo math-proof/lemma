@@ -6,6 +6,7 @@ import Theorem.Analysis.Section_11_6
 import Theorem.Analysis.Section_11_8.Part6
 import Abbrev.Chapter11.Real.FunctionRealS.BoundedInterval.FunctionRealS
 import Abbrev.Chapter11.Prop.FunctionRealS.BoundedInterval.FunctionRealS
+import Abbrev.ExtendedReal.ExtendedReal.SetReal
 open Chapter11.BoundedInterval Chapter9
 open Chapter11
 

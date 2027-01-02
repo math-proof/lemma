@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.Intervals.Part7
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Exact3D.Intervals.Part9
 

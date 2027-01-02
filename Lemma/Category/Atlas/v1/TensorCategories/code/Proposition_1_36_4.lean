@@ -1,7 +1,26 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TensorCategories.code.Proposition_1_36_4.Part4
-open CategoryTheory
+import Mathlib.CategoryTheory.Monoidal.Functor
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Functor.EpiMono
+import Mathlib.Algebra.Category.ModuleCat.Basic
+import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+import Mathlib.Algebra.Category.ModuleCat.Abelian
+import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.CategoryTheory.Monoidal.Preadditive
+import Mathlib.CategoryTheory.Monoidal.Linear
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.CategoryTheory.Preadditive.FunctorCategory
+import Mathlib.CategoryTheory.Linear.FunctorCategory
+import Structure.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part3
+import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
+import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
+import Def.Prop1364.TypeMax.Type.Type
+open CategoryTheory Category
 open scoped TensorProduct
 open TensorCategories
 
@@ -9,70 +28,58 @@ open TensorCategories
 /--
 [Prop1364.GaugeEquiv.equivalence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_36_4.lean)
 -/
-@[path]
 lemma Prop1364.GaugeEquiv.equivalence
-  {R : Type u}
-  [CommSemiring R]
-  {H : Type u}
-  [Semiring H]
-  [Bialgebra R H] :
+  {R H : Type u} [CommSemiring R] [Semiring H] [Bialgebra R H] :
 -- imply
-  Equivalence (Prop1364.GaugeEquiv (R := R) (H := H)) where refl :=
+  Equivalence (Prop1364.GaugeEquiv (R := R) (H := H)) :=
 -- proof
-  Prop1364.GaugeEquiv.refl
-    symm := Prop1364.GaugeEquiv.symm
-    trans := Prop1364.GaugeEquiv.trans
-section Prop1364Classes
-variable (R : Type u) [CommSemiring R]
-variable (H : Type u) [Semiring H] [Bialgebra R H]
+  ⟨Prop1364.GaugeEquiv.refl, Prop1364.GaugeEquiv.symm, Prop1364.GaugeEquiv.trans⟩
 
 /--
 [isMonoidal_inv_of_isMonoidal_hom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_36_4.lean)
 -/
 @[path]
 private lemma isMonoidal_inv_of_isMonoidal_hom_eq
-  [Category C]
-  [MonoidalCategory C]
-  {lmF : F.LaxMonoidal}
-  {lmG : G.LaxMonoidal}
+  [Category C] [MonoidalCategory C]
+  [Category D] [MonoidalCategory D]
+  {F G : C ⥤ D}
+  {l₁ : F.LaxMonoidal}
+  {l₂ : G.LaxMonoidal}
   {α : F ≅ G}
 -- given
-  (hα : @NatTrans.IsMonoidal _ _ _ _ _ _ F G α.hom lmF lmG) :
+  (h₀ : α.hom.IsMonoidal) :
 -- imply
-  @NatTrans.IsMonoidal _ _ _ _ _ _ G F α.inv lmG lmF := by
+  α.inv.IsMonoidal :=
 -- proof
-  apply isMonoidal_inv_of_isMonoidal_hom α hα
+  isMonoidal_inv_of_isMonoidal_hom α h₀
 
 /--
 [isMonoidal_comp_of_isMonoidal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_36_4.lean)
 -/
 @[path]
 private lemma isMonoidal_comp_of_isMonoidal_eq
-  [Category C]
-  [MonoidalCategory C]
-  {lmF : F.LaxMonoidal}
-  {lmG : G.LaxMonoidal}
-  {lmH : H.LaxMonoidal}
+  [Category C] [MonoidalCategory C]
+  [Category D] [MonoidalCategory D]
+  {F G H : C ⥤ D}
+  {l₁ : F.LaxMonoidal}
+  {l₂ : G.LaxMonoidal}
+  {l₃ : H.LaxMonoidal}
   {α : F ⟶ G}
   {β : G ⟶ H}
 -- given
-  (hα : @NatTrans.IsMonoidal _ _ _ _ _ _ F G α lmF lmG)
-  (hβ : @NatTrans.IsMonoidal _ _ _ _ _ _ G H β lmG lmH) :
+  (h₀ : α.IsMonoidal)
+  (h₁ : β.IsMonoidal) :
 -- imply
-  @NatTrans.IsMonoidal _ _ _ _ _ _ F H (α ≫ β) lmF lmH := by
+  (α ≫ β).IsMonoidal :=
 -- proof
-  apply isMonoidal_comp_of_isMonoidal α β hα hβ
+  isMonoidal_comp_of_isMonoidal α β h₀ h₁
 
 /--
 [Prop1364.GaugeEquiv.refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_36_4.lean)
 -/
 @[path]
 private lemma refl_eq
-  {R : Type u}
-  [CommSemiring R]
-  {H : Type u}
-  [Semiring H]
-  [Bialgebra R H]
+  {R H : Type u} [CommSemiring R] [Semiring H] [Bialgebra R H]
   {J : (H ⊗[R] H)ˣ} :
 -- imply
   Prop1364.GaugeEquiv J J := by
@@ -84,109 +91,86 @@ private lemma refl_eq
 -/
 @[path]
 private lemma symm_eq
-  {R : Type u}
-  [CommSemiring R]
-  {H : Type u}
-  [Semiring H]
-  [Bialgebra R H]
+  {R H : Type u} [CommSemiring R] [Semiring H] [Bialgebra R H]
   {J₁ J₂ : (H ⊗[R] H)ˣ}
 -- given
   (h : Prop1364.GaugeEquiv J₁ J₂) :
 -- imply
-  Prop1364.GaugeEquiv J₂ J₁ := by
+  Prop1364.GaugeEquiv J₂ J₁ :=
 -- proof
-  apply Prop1364.GaugeEquiv.symm h
+  h.symm
 
 /--
 [Prop1364.GaugeEquiv.trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_36_4.lean)
 -/
 @[path]
 private lemma trans_eq
-  {R : Type u}
-  [CommSemiring R]
-  {H : Type u}
-  [Semiring H]
-  [Bialgebra R H]
+  {R H : Type u} [CommSemiring R] [Semiring H] [Bialgebra R H]
   {J₁ J₂ J₃ : (H ⊗[R] H)ˣ}
 -- given
   (h₁₂ : Prop1364.GaugeEquiv J₁ J₂)
   (h₂₃ : Prop1364.GaugeEquiv J₂ J₃) :
 -- imply
-  Prop1364.GaugeEquiv J₁ J₃ := by
+  Prop1364.GaugeEquiv J₁ J₃ :=
 -- proof
-  apply Prop1364.GaugeEquiv.trans h₁₂ h₂₃
+  h₁₂.trans h₂₃
 
 /--
 [Prop1364.FiberFunctorMonoidalIsomorphic.refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_36_4.lean)
 -/
 @[path]
 private lemma refl_eq_2
-  {k : Type w}
-  [Field k]
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [Abelian C]
-  {FF : FiberFunctor k C} :
+  {k : Type w} [Field k]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [Abelian C]
+  {F : FiberFunctor k C} :
 -- imply
-  Prop1364.FiberFunctorMonoidalIsomorphic FF FF := by
+  Prop1364.FiberFunctorMonoidalIsomorphic F F := by
 -- proof
-  apply Prop1364.FiberFunctorMonoidalIsomorphic.refl FF
+  apply Prop1364.FiberFunctorMonoidalIsomorphic.refl F
 
 /--
 [Prop1364.FiberFunctorMonoidalIsomorphic.symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_36_4.lean)
 -/
 @[path]
 private lemma symm_eq_2
-  {k : Type w}
-  [Field k]
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [Abelian C]
-  {FF₁ FF₂ : FiberFunctor k C}
+  {k : Type w} [Field k]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [Abelian C]
+  {F₁ F₂ : FiberFunctor k C}
 -- given
-  (h : Prop1364.FiberFunctorMonoidalIsomorphic FF₁ FF₂) :
+  (h : Prop1364.FiberFunctorMonoidalIsomorphic F₁ F₂) :
 -- imply
-  Prop1364.FiberFunctorMonoidalIsomorphic FF₂ FF₁ := by
+  Prop1364.FiberFunctorMonoidalIsomorphic F₂ F₁ :=
 -- proof
-  apply Prop1364.FiberFunctorMonoidalIsomorphic.symm h
+  h.symm
 
 /--
 [Prop1364.FiberFunctorMonoidalIsomorphic.trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_36_4.lean)
 -/
 @[path]
 private lemma trans_eq_2
-  {k : Type w}
-  [Field k]
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [Abelian C]
-  {FF₁ FF₂ FF₃ : FiberFunctor k C}
+  {k : Type w} [Field k]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [Abelian C]
+  {F₁ F₂ F₃ : FiberFunctor k C}
 -- given
-  (h₁₂ : Prop1364.FiberFunctorMonoidalIsomorphic FF₁ FF₂)
-  (h₂₃ : Prop1364.FiberFunctorMonoidalIsomorphic FF₂ FF₃) :
+  (h₁₂ : Prop1364.FiberFunctorMonoidalIsomorphic F₁ F₂)
+  (h₂₃ : Prop1364.FiberFunctorMonoidalIsomorphic F₂ F₃) :
 -- imply
-  Prop1364.FiberFunctorMonoidalIsomorphic FF₁ FF₃ := by
+  Prop1364.FiberFunctorMonoidalIsomorphic F₁ F₃ :=
 -- proof
-  apply Prop1364.FiberFunctorMonoidalIsomorphic.trans h₁₂ h₂₃
+  h₁₂.trans h₂₃
 
 /--
 [Prop1364.FiberFunctorMonoidalIsomorphic.equivalence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Proposition_1_36_4.lean)
 -/
 @[path]
 private lemma equivalence_eq_2
-  {k : Type w}
-  [Field k]
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [Abelian C] :
+  {k : Type w} [Field k]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [Abelian C] :
 -- imply
-  Equivalence (Prop1364.FiberFunctorMonoidalIsomorphic (k := k) (C := C)) where refl := by
+  Equivalence (Prop1364.FiberFunctorMonoidalIsomorphic (k := k) (C := C)) :=
 -- proof
-  apply Prop1364.FiberFunctorMonoidalIsomorphic.equivalence
+  Prop1364.FiberFunctorMonoidalIsomorphic.equivalence
 
 
 -- created on 2026-10-23
+-- updated on 2027-01-02

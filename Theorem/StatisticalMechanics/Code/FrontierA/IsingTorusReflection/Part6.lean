@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.IsingTorusReflection.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsingTorusGaussianDomination.Part3
 public import Def.StatisticalMechanics.Code.FrontierA.IsingTorusReflection.Part5
 open Finset

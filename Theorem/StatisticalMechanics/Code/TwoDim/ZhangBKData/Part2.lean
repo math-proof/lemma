@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangBKData
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangRotSymmetry
 public import Theorem.StatisticalMechanics.Code.TwoDim.ZhangRotSymmetry.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.binsclosure.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.BXPAllAspect

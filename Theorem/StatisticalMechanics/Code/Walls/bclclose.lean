@@ -45,7 +45,7 @@ theorem bcl_cylinder_measurable (I : Finset (Sym2 (Site 2))) (η₀ : ConfigSpac
     MeasurableSet ((cylinder I ({η₀} : Set (ConfigSpace ↥I))) :
       Set (ConfigSpace (Sym2 (Site 2)))) := by
   have hrestr : Measurable (fun ω : ConfigSpace (Sym2 (Site 2)) => Finset.restrict I ω) :=
-    measurable_pi_lambda _ (fun i => measurable_pi_apply (i : Sym2 (Site 2)))
+    Measurable.of_eval (fun i => measurable_pi_apply (i : Sym2 (Site 2)))
   exact hrestr (MeasurableSet.of_discrete)
 
 

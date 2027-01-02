@@ -13,7 +13,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.Ring
-public import Def.Analysis.NormedSpace.RieszThorin.Part2
+public import Theorem.Analysis.NormedSpace.RieszThorin.Part2
+public import Def.RieszThorinWanted.Complex.Type.Function_Complex
 
 public section
 

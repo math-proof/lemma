@@ -1,4 +1,15 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFiveAggregateFiber
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitMultiplicityClass
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part10
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part18
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part16
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part11
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part7
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part20
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFive.Part5
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFiveAggregateFiber
 open Finset
@@ -213,7 +224,7 @@ theorem lpReplicaOffdiagDecoratedSource_rank_five_lowRow_crossTrace_edge_injOn_a
                   lpReplicaCurrentGhost1) q z)) ca
     simpa only [state, lpReplicaOffdiagDecoratedSourceSlotState,
       lpReplicaOrientedFourColorSlotState, ca, E,
-      Equiv.apply_symm_apply] using h
+      Equiv.apply_symm_apply] using! h
   have hxnorm := lpReplicaOrbitFourColorSlotEdge_crossToggle_of_mem
     G sites q (lpReplicaOrbitFourColorSlotRowMask G sites q state)
       state x hxmask

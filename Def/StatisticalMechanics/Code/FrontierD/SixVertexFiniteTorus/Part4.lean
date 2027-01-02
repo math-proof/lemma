@@ -1,7 +1,8 @@
 module
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertex.Part9
 public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexFiniteTorus.Part2
+public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexFiniteTorus.Part2
+public import Abbrev.FrontierD.Type.Real.Lt0.Nat.Nat
 open Finset Matrix
 
 

@@ -1,4 +1,19 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part9
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part57
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part72
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.FK.ActiveBoundaryEquiv
+import all Def.StatisticalMechanics.Code.FK.DomainMarkov
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part30
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part61
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part63
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part64
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part73
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part77
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part78
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part79
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -47,7 +62,7 @@ theorem rlc_connectorInnerCollared_outerWeight_factorization {n : Int}
           (rlc_connectorCollaredOuterDualGraph gamma gamma')
           (rlc_connectorInnerCollaredOuterVertex gamma gamma')
           (fun _ => False) psi p q := by
-  simpa [rlc_connectorInnerCollaredInducedWiring] using
+  simpa [rlc_connectorInnerCollaredInducedWiring] using!
     (FK.ocd_bcWeight_psiExt
       (Gin := rlc_connectorInnerGraph gamma gamma')
       (Gout := rlc_connectorCollaredOuterDualGraph gamma gamma')
@@ -75,7 +90,7 @@ theorem rlc_connectorInnerCollared_condProb_eq {n : Int}
       FK.bcProb (rlc_connectorInnerGraph gamma gamma')
         (rlc_connectorInnerCollaredInducedWiring gamma gamma' psi)
         p q omega := by
-  simpa [rlc_connectorInnerCollaredInducedWiring] using
+  simpa [rlc_connectorInnerCollaredInducedWiring] using!
     (FK.ocd_condBcProb_psiExt_eq_bcProb
       (Gin := rlc_connectorInnerGraph gamma gamma')
       (Gout := rlc_connectorCollaredOuterDualGraph gamma gamma')
@@ -108,6 +123,7 @@ theorem rlc_connectorCollaredOuterDualEdge_innerAugmented {n : Int}
   simp [v, rlc_connectorInnerEdgeToVariable,
     rlc_connectorInnerCollaredOuterVertex,
     rlc_connectorCollaredOuterTargetVertex, Sym2.map_map]
+  rfl
 
 @[simp] theorem rlc_connectorCollaredOuterDualConfig_randomEdge {n : Int}
     (gamma : RlcRightDiagonalPath n) (gamma' : RlcLeftDiagonalPath n)
@@ -206,10 +222,7 @@ theorem rlc_connectorCollaredOuterConfig_agreesOff_of_outerActive {n : Int}
           rw [← hrandom.choose_spec]
           apply rlc_connectorCollaredOuterDualEdge_mem_innerRange_of_source
             gamma gamma' f e
-          calc
-            f.1 = ef.1 := heq
-            _ = (rlc_connectorInnerSourceEdge gamma gamma' e).1 :=
-              (congrArg Subtype.val he).symm
+          exact heq.trans (congrArg Subtype.val he).symm
         have hcoord := congrFun houter ⟨ef, hef⟩
         simp only [rlc_connectorOuterActiveOfSource,
           FK.restrictActive] at hcoord

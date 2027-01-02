@@ -1,7 +1,24 @@
 module
+import Lemma.Category.Atlas.v1.TensorCategories.code.Proposition_1_34_7
 
 public import Mathlib
-public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
+public import Mathlib.CategoryTheory.Monoidal.Functor
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.CategoryTheory.Functor.EpiMono
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Mathlib.CategoryTheory.Linear.Basic
+public import Mathlib.CategoryTheory.Monoidal.Preadditive
+public import Mathlib.CategoryTheory.Monoidal.Linear
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
+public import Mathlib.CategoryTheory.Linear.FunctorCategory
+public import Structure.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part3
 public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 
 public section
@@ -29,7 +46,7 @@ public theorem Proposition_1_34_7
 -- imply
   Nonempty (F₁.F ≅ F₂.F) :=
 -- proof
-  TensorCategories.prop_1_34_7 k C hHomFiniteDim F₁ F₂
+  Category.Atlas.v1.TensorCategories.code.Proposition_1_34_7 (F₁ := F₁) (F₂ := F₂) hHomFiniteDim
 
 
 -- created on 2026-10-23

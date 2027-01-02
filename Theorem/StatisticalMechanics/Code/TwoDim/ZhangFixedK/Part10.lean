@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part10
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangRotSymmetry
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part3
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part5
 public import Def.StatisticalMechanics.Code.TwoDim.ZhangBKData.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.FrameChangeIso.Part8
 public import Theorem.StatisticalMechanics.Code.Universality.CrossingReflection.Part4
@@ -113,7 +117,7 @@ theorem zfk_rightArmEvent_eq_translate_preimage (k N : ℕ) :
     let x : Site 2 := y - ![1, 0]
     have hxK : x ∈ box 2 k := hyK
     have hxS : x ∈ zfk_leftSquare N := by
-      simpa [zfk_leftSquare, zfk_rightSquare, mem_rect, x] using hyS
+      simpa [zfk_leftSquare, zfk_rightSquare, mem_rect, x] using! hyS
     let a : StatMech.RSW.Box.rightSide
         (-(N : ℤ)) (N : ℤ) (-(N : ℤ)) (N : ℤ) :=
       ⟨(b : Site 2) - ![1, 0], by
@@ -145,7 +149,7 @@ theorem zfk_rightArmEvent_eq_translate_preimage (k N : ℕ) :
   · rintro ⟨x, hxK, hxInf, hxS, a, hax⟩
     let y : Site 2 := x + ![1, 0]
     have hyK : y ∈ zfk_rightCentralBox k := by
-      simpa [zfk_rightCentralBox, y] using hxK
+      simpa [zfk_rightCentralBox, y] using! hxK
     have hyS : y ∈ zfk_rightSquare N := by
       rw [zfk_rightSquare]
       simpa [y] using (cti_mem_rect_translate

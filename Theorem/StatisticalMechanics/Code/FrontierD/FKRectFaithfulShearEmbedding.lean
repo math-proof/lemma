@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectFaithfulShearEmbedding
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedDiagonalShearSubdivision.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectFaithfulShearEmbedding
 open SimpleGraph

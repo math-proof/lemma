@@ -4,6 +4,7 @@ public import Theorem.Analysis.Misc.RealERealENNReal
 public import Theorem.Analysis.Misc.Combinatorics
 public import Def.Analysis.MeasureTheory.Section_1_2_1.Part4
 public import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part8
+public import Abbrev.BoundedInterval.Real
 open BoundedInterval
 
 

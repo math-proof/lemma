@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part11
 public import Def.StatisticalMechanics.Code.TwoDim.ZhangBKData.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.FrameChangeIso.Part8
 public import Theorem.StatisticalMechanics.Code.Universality.CrossingReflection.Part4
@@ -55,7 +56,7 @@ theorem zfk_faithfulDualVertical_prob_eq_matched (N : ℕ) :
         (StatMech.RSW.Box.horizontalCrossingEvent
           (-(N : ℤ)) ((N : ℤ) + 1) (-(N : ℤ)) (N : ℤ)) := by
       symm
-      simpa using cti_horizontalCrossing_translation_invariant
+      simpa using! cti_horizontalCrossing_translation_invariant
         (-(N : ℤ) - 1) (N : ℤ) (-(N : ℤ)) (N : ℤ)
         (![1, 0] : Site 2) hmeasSwap
 

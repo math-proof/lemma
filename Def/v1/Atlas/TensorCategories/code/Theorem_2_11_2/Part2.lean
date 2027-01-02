@@ -25,19 +25,14 @@ set_option maxHeartbeats 800000
 
 set_option autoImplicit false
 
-universe v₁ v₂ u₁ u₂
-
-
 namespace CategoryTheory
 
 open Category MonoidalCategory
 
-attribute [reassoc (attr := simp)] RModHom₂.comm
-
 /-- Step 1 in the proof of Theorem 2.11.2: the natural map sending a morphism
 `hom.actOnGen.obj X ⟶ N₂` to its image under `F` is a bijection (Hom on free modules
 identifies with Hom in `M`). -/
-noncomputable def theorem_2_11_2_equiv
+noncomputable def theorem_2_11_2_equiv.{v₁, v₂, u₁, u₂}
     {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
     {M : Type u₂} [Category.{v₂} M]
     (hom : InternalHomData₂ C M)

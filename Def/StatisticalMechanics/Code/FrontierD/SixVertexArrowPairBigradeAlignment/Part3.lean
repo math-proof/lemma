@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexArrowPairBigradeAlignment
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexLoopPairBigrade
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexLoopPairBigrade.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexArrowPairBigradeAlignment.Part2
 

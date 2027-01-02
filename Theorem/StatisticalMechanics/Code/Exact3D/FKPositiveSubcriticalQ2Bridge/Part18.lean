@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.FKPositiveSubcriticalQ2Bridge.Part17
+import all Def.StatisticalMechanics.Code.Exact3D.FKPositiveSubcriticalQ2Bridge.Part18
+import all Def.StatisticalMechanics.Code.Exact3D.FKPositiveSubcriticalQ2Bridge.Part19
 public import Theorem.StatisticalMechanics.Code.Exact3D.FiniteIsingFKBridge.Part4
 public import Theorem.StatisticalMechanics.Code.Exact3D.SurfaceTensionConvexity
 public import Theorem.StatisticalMechanics.Code.FK.FKUniqPrimitives
@@ -79,7 +82,7 @@ theorem weight_ofEdgeFun_mono_beta
   classical
   have hγ : 0 ≤ γ := hβ.trans hβγ
   rw [Sharpness.weight_ofEdgeFun, Sharpness.weight_ofEdgeFun]
-  refine Finset.prod_le_prod ?_ ?_
+  refine Finset.prod_le_prod₀ ?_ ?_
   · intro e _he
     exact div_nonneg (pow_nonneg (mul_nonneg hβ (hJ e.1)) _)
       (by positivity)

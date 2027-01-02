@@ -10,6 +10,7 @@ import Lemma.Tensor.SelectRepeat.as.RepeatSelect.of.Lt
 import Lemma.Tensor.SelectSum.as.SumSelect.of.Gt
 import Lemma.Tensor.SelectUnsqueeze.as.UnsqueezeSelect.of.Lt.GeLength
 import Lemma.Tensor.UnsqueezeUnsqueeze_0
+import Def.Tensor.Tensor_Set.Nat.FinLength
 open Bool Nat Tensor Vector
 set_option maxHeartbeats 500000
 

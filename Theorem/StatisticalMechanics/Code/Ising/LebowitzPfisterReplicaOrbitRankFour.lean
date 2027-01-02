@@ -1,4 +1,27 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitSplitTag.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaRowTagged.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaBalancedOrbit.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedSourceTrace
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part6
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part7
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part16
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part17
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part18
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part20
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitOrientedFourColor.Part5
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedSecondTransfer.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedMatching.Part2
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedMatching.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent
+import all Def.StatisticalMechanics.Code.Sharpness.CurrentRep
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankThree
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCutParity.Part2
 public import Instance.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitRankFour
@@ -165,11 +188,11 @@ theorem lpReplicaOffdiagDecoratedSource_rank_four_rowMask_eq_univ
         (true, false) := by
     simpa only [d, lpReplicaDecoratedSourceRowGateData,
       lpReplicaOrientedFourColorTag,
-      lpReplicaDecoratedOrbitAtomEquivOrientedFourColor] using hc
+      lpReplicaDecoratedOrbitAtomEquivOrientedFourColor] using! hc
   simpa only [lpReplicaOffdiagDecoratedSourceSlotState,
     lpReplicaOrientedFourColorSlotState,
     lpReplicaOrbitFourColorSlotStateOfTag, Equiv.apply_symm_apply,
-    Equiv.symm_apply_apply, iff_true] using congrArg Prod.fst hc'
+    Equiv.symm_apply_apply, iff_true] using! congrArg Prod.fst hc'
 
 
 theorem lpReplicaOffdiagDecoratedSourceCrossTraceFiber_rank_four_card_le_one
@@ -234,7 +257,7 @@ theorem lpReplicaOffdiagDecoratedSource_rank_four_orientedTag
     G sites hsite hij q hcard z).2 c
   simpa only [d, lpReplicaDecoratedSourceRowGateData,
     lpReplicaOrientedFourColorTag,
-    lpReplicaDecoratedOrbitAtomEquivOrientedFourColor] using hc
+    lpReplicaDecoratedOrbitAtomEquivOrientedFourColor] using! hc
 
 
 theorem sum_randomCurrent_degK_le_two_mul_card
@@ -664,9 +687,11 @@ theorem lpReplicaBalancedSelector_rank_four_slotState
   have htag : targetTag =
       lpReplicaToggleRows G sites s.profile {c} sourceTag := by
     funext a
-    have hrow := Finset.ext_iff.mp htargetRows' a
-    simp only [lpReplicaRowCopies, Finset.mem_filter, Finset.mem_univ,
-      true_and, Finset.mem_singleton] at hrow
+    have hrow : (targetTag a).1 = false ↔ a = c := by
+      have hm := Finset.ext_iff.mp htargetRows' a
+      unfold lpReplicaRowCopies at hm
+      exact ⟨fun h => Finset.mem_singleton.mp (hm.mp (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)),
+        fun h => (Finset.mem_filter.mp (hm.mpr (Finset.mem_singleton.mpr h))).2⟩
     by_cases hac : a = c
     · subst a
       apply Prod.ext
@@ -802,11 +827,14 @@ theorem lpReplicaOffdiagDecoratedSource_rank_four_exists_balancedSelector
       simp [P, hdall]
     have hcends : E c = s(lpReplicaCurrentLeft sites i,
         lpReplicaCurrentRight sites i) := by
-      simpa only [E, m, StatMech.Sharpness.FluxEdgeCopy.endsM] using hc
+      simpa only [E, m, StatMech.Sharpness.FluxEdgeCopy.endsM] using! hc
     have hsingle : StatMech.Sharpness.RandomCurrent.sources E {c} = Si := by
-      simpa only [Si, lpMatchingSeamSource] using
-        (randomCurrent_sources_singleton_of_ends_eq E c (by
-          simp [lpReplicaCurrentLeft, lpReplicaCurrentRight]) hcends)
+      refine (randomCurrent_sources_singleton_of_ends_eq E c (by
+        simp [lpReplicaCurrentLeft, lpReplicaCurrentRight]) hcends).trans ?_
+      change _ = ({lpReplicaCurrentLeft sites i} : Finset _) ∆ {lpReplicaCurrentRight sites i}
+      rw [Finset.symmDiff_eq_union]
+      · rfl
+      · simp [lpReplicaCurrentLeft, lpReplicaCurrentRight]
     have hfalseSource : StatMech.Sharpness.RandomCurrent.sources E
         (P.filter fun a => (d.1 a).2 = false) = Sj ∆ T := by
       rw [hfalseFilter]
@@ -902,11 +930,14 @@ theorem lpReplicaOffdiagDecoratedSource_rank_four_exists_balancedSelector
       simp [P, hdall]
     have hcends : E c = s(lpReplicaCurrentLeft sites j,
         lpReplicaCurrentRight sites j) := by
-      simpa only [E, m, StatMech.Sharpness.FluxEdgeCopy.endsM] using hc
+      simpa only [E, m, StatMech.Sharpness.FluxEdgeCopy.endsM] using! hc
     have hsingle : StatMech.Sharpness.RandomCurrent.sources E {c} = Sj := by
-      simpa only [Sj, lpMatchingSeamSource] using
-        (randomCurrent_sources_singleton_of_ends_eq E c (by
-          simp [lpReplicaCurrentLeft, lpReplicaCurrentRight]) hcends)
+      refine (randomCurrent_sources_singleton_of_ends_eq E c (by
+        simp [lpReplicaCurrentLeft, lpReplicaCurrentRight]) hcends).trans ?_
+      change _ = ({lpReplicaCurrentLeft sites j} : Finset _) ∆ {lpReplicaCurrentRight sites j}
+      rw [Finset.symmDiff_eq_union]
+      · rfl
+      · simp [lpReplicaCurrentLeft, lpReplicaCurrentRight]
     have hfalseSource : StatMech.Sharpness.RandomCurrent.sources E
         (P.filter fun a => (d.1 a).2 = false) = Si ∆ T := by
       rw [hfalseFilter]

@@ -39,7 +39,7 @@ public import Mathlib.Tactic.Ring
 public import Theorem.Analysis.SpecialFunctions.Part1Ch5Entry2iEuleriangf.Part5
 
 
-public section
+@[expose] public section
 
 /-
 Author: @akiezun, Avocado

@@ -1,10 +1,11 @@
 module
 import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairFractionalTransport
-import all Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairFractionalTransport.Part2
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface.Part2
 import all Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedTraceExpansion.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairSwitchInterface.Part3
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairFractionalTransport.Part2
+public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairFractionalTransport
+public import Abbrev.FrontierD.Type.Nat.FinAddWidth_1.FinAddWidth_1.FinAddWidth_1.EvenTorus
+public import Abbrev.FrontierD.Type.GtGtSubS_Prop.Nat.FinAddWidth_1.FinAddWidth_1.FinAddWidth_1.EvenTorus
 open Finset Matrix Polynomial
 
 

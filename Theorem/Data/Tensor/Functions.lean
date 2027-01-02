@@ -6,7 +6,10 @@ public import Instance.Data.Tensor.Cot
 public import Instance.Data.Tensor.Tan
 public import Instance.Data.Tensor.Pow
 public import Instance.Data.Tensor.Log
-public import Def.Data.Tensor.Utils
+public import Lemma.Nat.NotLt.is.Ge
+public import Lemma.List.Lt_LengthInsertIdxEraseIdx.GtLength
+public import Lemma.List.EqEraseIdx.LeLength
+public import Def.Tensor_EraseIdx.Tensor
 public import Instance.Data.Tensor.Tensor
 public import Def.Tensor.ListNat
 public import Def.Data.Vector.Basic.Part2
@@ -38,7 +41,6 @@ public import Instance.Pow.Tensor.Int
 public import Instance.LE.Tensor
 public import Instance.LT.Tensor
 public import Def.Tensor_Append.Tensor_Append.Tensor_Append
-public import Def.Data.Tensor.Prod
 public import Def.Tensor.Tensor.DvdProdS.ListNat
 public import Def.Data.Tensor.Unsqueeze
 public import Def.Tensor.Tensor_Set.Nat.FinLength
@@ -47,11 +49,12 @@ public import Def.Tensor.Type
 public meta import Lean
 public import Def.Stack.Unexpander
 public import Def.Tensor.Unexpander
-public import Def.Data.Tensor.MaskedFill
-public import Def.Data.Tensor.Tril
-public import Def.Data.Tensor.Triu
-public import Def.Data.Tensor.Inv
-public import Def.Data.Tensor.Det
+public import Lemma.List.EqCons_Tail.NeLength_0
+public import Def.Tensor.Tensor.FunctionIntFunction_Bool.Int
+public import Def.ListNat.SimeqSize_FinProd
+public import Structure.Data.Tensor.Defs
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Def.Tensor.Tensor_Take_SubLength_2
 public import Def.Data.Tensor.Softmax
 public import Def.Data.Vector.Functions
 public import Def.Tensor.Tensor.Function
@@ -60,7 +63,7 @@ public import Def.FunctionFin_Tensor.Tensor_Cons
 public import Def.ListNat.ListNat.ListNat
 public import Def.Type.Type
 public import Def.Tensor.Tensor
-public import Def.Data.Tensor.Select
+public import Def.Tensor.Tensor_EraseIdx.FinGet.FinLength
 public import Def.Tensor_Cons_Cons.Tensor_Cons_ConsAdd.Tensor_Cons_Cons
 public import Def.Tensor.Tensor_EraseIdx.Nat.Function_Function_Prop
 public import Def.Tensor.TensorFin_EraseIdx.FinLength.Function_Function_Prop

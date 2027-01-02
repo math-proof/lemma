@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4DiscontinuityAssembly
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4DiscontinuityAssembly.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexGapCapstone
 open MeasureTheory Filter Topology
@@ -58,7 +59,7 @@ theorem fkQgt4CriticalFreeTheta_eq_zero_of_gapRate
         mu0.real (Set.inter (FK.clusterInfiniteEvent 2 (origin 2))
           (FK.clusterInfiniteEvent 2 x)) := by
     intro x
-    simpa [mu0] using FK.fkgq_freeInfiniteVolume_clusterInfinite_fkg
+    simpa [mu0] using! FK.fkgq_freeInfiniteVolume_clusterInfinite_fkg
       hp hp1 hq1 (origin 2) x
   exact percolationProbability_eq_zero_of_twoPoint_tendsto_zero
     mu0 hfreePA hfreeTI hfreeUniq

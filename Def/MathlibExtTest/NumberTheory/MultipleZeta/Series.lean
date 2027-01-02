@@ -4,7 +4,7 @@ public import Def.NumberTheory.MultipleZeta.Series.Part3
 public import Theorem.Nat.MultipleZeta.Series
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/NumberTheory/MultipleZeta/Series.lean -/
 namespace MetaMathlibExt.MultipleZeta

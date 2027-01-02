@@ -34,10 +34,11 @@ theorem fkIsingSquareWiredEuler_openCount_toggle
         insert e.1 ((fkSquareBoxPlanar n).G.edgeFinset.filter
           (fun f => setClosed e.1 omega f = true)) := by
     ext f
+    simp only [Finset.mem_filter, Finset.mem_insert]
     by_cases hf : f = e.1
     · subst f
-      simp [e.2]
-    · simp [setOpen, setClosed, hf]
+      simp only [SimpleGraph.mem_edgeFinset, e.2, true_and, setOpen, Function.update_self, eq_self_iff_true, true_or]
+    · simp only [setOpen, setClosed, hf, false_or, Function.update_of_ne hf]
   rw [hfilter, Finset.card_insert_of_notMem]
   simp
 
@@ -199,7 +200,7 @@ theorem fkIsingSquareWiredEulerDefect_congr_on_edges
     by_cases hxy : (fkSquareBoxPlanar n).G.Adj x y
     · simp only [hxy, true_and]
       rw [hagree s(x, y)
-        (by simpa only [SimpleGraph.mem_edgeFinset] using hxy)]
+        (by simpa only [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] using hxy)]
     · simp only [hxy, false_and]
   have hcount : openCount (fkSquareBoxPlanar n).G omega =
       openCount (fkSquareBoxPlanar n).G eta := by

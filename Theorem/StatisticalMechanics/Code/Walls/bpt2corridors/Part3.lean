@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bpt2corridors
+import all Def.StatisticalMechanics.Code.Walls.bpt2corridors.Part3
+import all Def.StatisticalMechanics.Code.Walls.bmfmergefree
+import all Def.StatisticalMechanics.Code.Walls.bmfmergefree.Part2
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bxpxpos.Part3
 public import Theorem.StatisticalMechanics.Code.Inequalities.DisjointOccurrence.Part3

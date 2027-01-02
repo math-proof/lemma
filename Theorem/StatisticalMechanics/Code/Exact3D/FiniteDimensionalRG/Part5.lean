@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.FiniteDimensionalRG.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Exact3D.Certificate.Part6
 public import Theorem.StatisticalMechanics.Code.Exact3D.RGBridgeCriteria

@@ -1,4 +1,4 @@
-import Def.Data.Tensor.Det
+import Def.Tensor.Tensor_Take_SubLength_2
 
 
 @[path]

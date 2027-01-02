@@ -5,7 +5,11 @@ import Lemma.Tensor.EqGetUnsqueeze_0
 import Lemma.Tensor.GetData.eq.GetDataGet.of.Lt
 import Lemma.Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0
 import Lemma.Vector.Div.eq.Div_Replicate
-import Def.Data.Tensor.Utils
+import Instance.Data.Tensor.Tensor
+import Lemma.Nat.NotLt.is.Ge
+import Lemma.List.Lt_LengthInsertIdxEraseIdx.GtLength
+import Lemma.List.EqEraseIdx.LeLength
+import Def.Tensor_EraseIdx.Tensor
 open Bool Nat Tensor Vector
 
 

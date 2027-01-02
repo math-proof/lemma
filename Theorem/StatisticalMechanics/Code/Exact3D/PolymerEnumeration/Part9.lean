@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part10
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part11
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17
 public import Def.StatisticalMechanics.Code.Exact3D.Intervals.Part12
 public import Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part11
@@ -28,14 +30,14 @@ namespace BoundedPolymerCase
     {d R maxDegree maxRange : ℕ}
     (c : BoundedLocalCoordinate d R maxDegree maxRange) :
     ((classifyBoundedLocalCoordinate c).degree : ℕ) = c.1.degree :=
-  rfl
+  by rfl
 
 
 @[simp] theorem classifyBoundedLocalCoordinate_range_val
     {d R maxDegree maxRange : ℕ}
     (c : BoundedLocalCoordinate d R maxDegree maxRange) :
     ((classifyBoundedLocalCoordinate c).range : ℕ) = c.1.range :=
-  rfl
+  by rfl
 
 
 end BoundedPolymerCase

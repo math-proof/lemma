@@ -30,7 +30,7 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Inductive.WeierstrassCurve_EDSEngine_Param
 public import Inductive.WeierstrassCurve_Coeff
-public import Syntax.Macro.WeierstrassCurve_EDSEngine
+public import Syntax.Macro.Tactic.CSimp
 public import Instance.WeierstrassCurve_EDSEngine
 
 namespace WeierstrassCurve.Affine

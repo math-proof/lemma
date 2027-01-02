@@ -4,7 +4,13 @@ import Lemma.Vector.GetMap.eq.UFnGet
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetProd.eq.ProdMapGet
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
-import Def.Data.Tensor.Prod
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Def.ListNat.SimeqSize_FinProd
+import Def.Tensor.Tensor_EraseIdx.Nat
 open Bool Vector
 
 

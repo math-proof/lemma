@@ -33,7 +33,7 @@ def HexAWLocalRelation (T L : ℕ) (hT : 0 < T) : Prop :=
         hexAWObservable T L hT (hexAWMid v.1 j) = 0
 
 
-noncomputable def hexAWDomain (T L : ℕ) (hT : 0 < T)
+@[expose] noncomputable def hexAWDomain (T L : ℕ) (hT : 0 < T)
     (hlocal : HexAWLocalRelation T L hT) :
     HexDomain (HexAWVertex T L) where
   interiorVertices := Finset.univ

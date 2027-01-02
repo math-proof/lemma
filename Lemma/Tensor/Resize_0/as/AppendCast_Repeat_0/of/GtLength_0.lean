@@ -11,6 +11,7 @@ import Lemma.Vector.GetFlatten.eq.Get.of.Lt_Mul
 import Lemma.Vector.GetMap.eq.UFnGet
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
+import Def.Tensor.Tensor_Set.Nat.FinLength
 open Bool List Nat Tensor Vector
 
 

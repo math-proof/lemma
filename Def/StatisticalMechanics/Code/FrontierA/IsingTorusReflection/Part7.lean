@@ -1,6 +1,7 @@
 module
 public import Theorem.StatisticalMechanics.Code.FrontierA.IsingTorusGaussianDomination.Part3
-public import Abbrev.StatisticalMechanics.Code.FrontierA.IsingTorusReflection.Part2
+public import Theorem.StatisticalMechanics.Code.FrontierA.IsingTorusReflection.Part7
+public import Abbrev.FrontierA.Type.Nat.Nat
 open Finset
 open scoped BigOperators
 

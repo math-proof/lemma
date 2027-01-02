@@ -3,26 +3,33 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.DifferentialAnalysis.code.FourierInversion.Part7
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.FourierInversion
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.FourierInversion.Part2
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.FourierInversion.Part3
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.FourierInversion.Part4
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.FourierInversion.Part5
+public import Theorem.v1.Atlas.DifferentialAnalysis.code.FourierInversion.Part6
 
 public section
 
-open Real MeasureTheory MeasureTheory.Measure TestFunctions FourierInversion SobolevSpace
+open Real MeasureTheory MeasureTheory.Measure TestFunctions FourierInversion
 open scoped FourierTransform ComplexInnerProductSpace SchwartzMap
 open FourierTransform TemperedDistribution LineDeriv
 open scoped SchwartzMap
 open TestFunctions
 
-
-namespace FourierInversion
-
 /--
 [fourier_schwartz_isomorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem fourier_schwartz_isomorphism
+private theorem fourier_schwartz_isomorphism
+  {V : Type*}
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
+  [MeasurableSpace V]
+  [BorelSpace V]
+  {E : Type*}
   [NormedAddCommGroup E]
   [NormedSpace ℂ E]
   [CompleteSpace E] :
@@ -33,18 +40,18 @@ public theorem fourier_schwartz_isomorphism
     fun f => FourierTransform.fourierCLE_apply f,
     fun f => FourierTransform.fourierCLE_symm_apply f⟩
 
-end FourierInversion
-
-namespace FourierInversion
-
 /--
 [fourierSchwartzCLE_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem fourierSchwartzCLE_apply
+private theorem fourierSchwartzCLE_apply
+  {V : Type*}
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
+  [MeasurableSpace V]
+  [BorelSpace V]
+  {E : Type*}
   [NormedAddCommGroup E]
   [NormedSpace ℂ E]
   [CompleteSpace E]
@@ -54,18 +61,18 @@ public theorem fourierSchwartzCLE_apply
 -- proof
   rfl
 
-end FourierInversion
-
-namespace FourierInversion
-
 /--
 [fourierSchwartzCLE_symm_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem fourierSchwartzCLE_symm_apply
+private theorem fourierSchwartzCLE_symm_apply
+  {V : Type*}
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
+  [MeasurableSpace V]
+  [BorelSpace V]
+  {E : Type*}
   [NormedAddCommGroup E]
   [NormedSpace ℂ E]
   [CompleteSpace E]
@@ -75,18 +82,17 @@ public theorem fourierSchwartzCLE_symm_apply
 -- proof
   rfl
 
-end FourierInversion
-
-namespace FourierInversion
-
 /--
 [parseval_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem parseval_identity
+private theorem parseval_identity
+  {V : Type*}
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
+  [MeasurableSpace V]
+  [BorelSpace V]
   {φ ψ : SchwartzMap V ℂ} :
 -- imply
   ∫ x, φ x * starRingEnd ℂ (ψ x) = ∫ ξ, 𝓕 φ ξ * starRingEnd ℂ (𝓕 ψ ξ) := by
@@ -96,25 +102,12 @@ public theorem parseval_identity
     simp [inner]
   simp_rw [key]
   exact (SchwartzMap.integral_inner_fourier_fourier ψ φ).symm
-section TemperedDistributionIsomorphism
-open FourierTransform TemperedDistribution LineDeriv
-variable {E F : Type*}
-  [NormedAddCommGroup E] [NormedAddCommGroup F]
-  [InnerProductSpace ℝ E] [NormedSpace ℂ F]
-  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-
-end FourierInversion
-
-namespace FourierInversion
 
 /--
 [fourier_iterDerivCoord_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem fourier_iterDerivCoord_eq
-  [NormedAddCommGroup V]
-  [InnerProductSpace ℝ V]
-  [FiniteDimensional ℝ V]
+private theorem fourier_iterDerivCoord_eq
   {n : ℕ}
   {j : Fin n}
   {k : ℕ}
@@ -128,20 +121,13 @@ public theorem fourier_iterDerivCoord_eq
     simp only [iterDistribDerivCoord, iterCoordMulFourier, Function.iterate_succ', Function.comp]
     rw [TemperedDistribution.fourier_lineDerivOp_eq]
     congr 1; congr 1
-    exact ih u
-
-end FourierInversion
-
-namespace FourierInversion
+    exact ih
 
 /--
 [fourier_iterDeriv_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem fourier_iterDeriv_eq
-  [NormedAddCommGroup V]
-  [InnerProductSpace ℝ V]
-  [FiniteDimensional ℝ V]
+private theorem fourier_iterDeriv_eq
   {n : ℕ}
   {α : Fin n → ℕ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)} :
@@ -156,18 +142,11 @@ public theorem fourier_iterDeriv_eq
     rw [fourier_iterDerivCoord_eq]
     congr 1
 
-end FourierInversion
-
-namespace FourierInversion
-
 /--
 [iterDerivCoord_fourier_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem iterDerivCoord_fourier_eq
-  [NormedAddCommGroup V]
-  [InnerProductSpace ℝ V]
-  [FiniteDimensional ℝ V]
+private theorem iterDerivCoord_fourier_eq
   {n : ℕ}
   {j : Fin n}
   {k : ℕ}
@@ -186,44 +165,33 @@ public theorem iterDerivCoord_fourier_eq
         (iterCoordNegMulDistrib j k u))
     rw [ih]
     exact TemperedDistribution.lineDerivOp_fourier_eq _ _
-end FourierInversion
-open scoped SchwartzMap
-open TestFunctions
-
-
-namespace SobolevSpace
 
 /--
 [sobolevWeight_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem sobolevWeight_ne_zero
+private theorem sobolevWeight_ne_zero
   {n : ℕ}
   {s : ℝ}
   {ξ : EuclideanSpace ℝ (Fin n)} :
 -- imply
   sobolevWeight n s ξ ≠ 0 :=
 -- proof
-  ne_of_gt (sobolevWeight_pos n s ξ)
-
-end SobolevSpace
-
-namespace SobolevSpace
+  ne_of_gt (sobolevWeight_pos (n := n) s ξ)
 
 /--
 [memHs_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem memHs_of_le
-  {n : ℕ}
+private theorem memHs_of_le
   {n : ℕ}
   {s t : ℝ}
   {u : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)}
 -- given
   (hst : t ≤ s)
-  (hu : MemHs n s u) :
+  (hu : MemHs (n := n) s u) :
 -- imply
-  MemHs n t u := by
+  MemHs (n := n) t u := by
 -- proof
   obtain ⟨g, hg_mem, hg_eq⟩ := hu
   refine ⟨fun ξ => (sobolevWeight n (t - s) ξ : ℂ) * g ξ, ?_, ?_⟩
@@ -237,7 +205,7 @@ public theorem memHs_of_le
         (by linarith)
     have hweight_nonneg : ∀ ξ : EuclideanSpace ℝ (Fin n),
       0 ≤ sobolevWeight n (t - s) ξ :=
-      fun ξ => le_of_lt (sobolevWeight_pos n (t - s) ξ)
+      fun ξ => le_of_lt (sobolevWeight_pos (n := n) (t - s) ξ)
     have hle : ∀ ξ : EuclideanSpace ℝ (Fin n),
       ‖(sobolevWeight n (t - s) ξ : ℂ) * g ξ‖ ≤ 1 * ‖g ξ‖ := by
       intro ξ
@@ -251,9 +219,9 @@ public theorem memHs_of_le
       show Continuous (fun ξ => japaneseBracket n ξ ^ (t - s))
       apply Continuous.rpow_const
       · exact continuous_sqrt.comp (by continuity)
-      · intro ξ; exact Or.inl (japaneseBracket_ne_zero n ξ)
+      · intro ξ; exact Or.inl (japaneseBracket_ne_zero (x := ξ))
     exact hg_mem.of_le_mul
-      (hweight_cont.aestronglyMeasurable.mul hg_mem.1)
+      (hweight_cont.aestronglyMeasurable.mul hg_mem.aestronglyMeasurable)
       (Filter.Eventually.of_forall hle)
   ·
     intro φ
@@ -275,39 +243,28 @@ public theorem memHs_of_le
       linarith
     rw [← hkey]; ring
 
-end SobolevSpace
-
-namespace SobolevSpace
-
 /--
 [Hs.instCompleteSpace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem Hs.instCompleteSpace
+private theorem instCompleteSpaceHs
   {n : ℕ}
   {s : ℝ} :
 -- imply
-  CompleteSpace (Hs n s) :=
+  CompleteSpace (Hs (n := n) s) :=
 -- proof
-  (completeSpace_congr (Isometry.of_dist_eq (fun _ _ => rfl)).isUniformEmbedding
-    (e := Hs.equivLp n s)).mpr inferInstance
-attribute [instance] Hs.instCompleteSpace
-
-end SobolevSpace
-
-namespace SobolevSpace
+  (completeSpace_congr (e := (fourierWeightEquiv (n := n) s).toEquiv)
+    (fourierWeightEquiv (n := n) s).isometry.isUniformEmbedding).mpr inferInstance
+attribute [instance] instCompleteSpaceHs
 
 /--
 [schwartz_dense_in_Hs](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem schwartz_dense_in_Hs
+private theorem schwartz_dense_in_Hs
   {n : ℕ}
   {s : ℝ}
-  [NormedAddCommGroup (Hs n s)]
-  [NormedSpace ℝ (Hs n s)]
-  [NormedSpace ℂ (Hs n s)]
-  {Φ : Hs n s ≃ₗᵢ[ℂ] MeasureTheory.Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n)))} :
+  {Φ : Hs (n := n) s ≃ₗᵢ[ℂ] MeasureTheory.Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n)))} :
 -- imply
   DenseRange (Φ.symm ∘ (SchwartzMap.toLpCLM ℝ ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n))))) :=
 -- proof
@@ -316,67 +273,51 @@ public theorem schwartz_dense_in_Hs
     (SchwartzMap.denseRange_toLpCLM ENNReal.ofNat_ne_top)
     (LinearIsometryEquiv.continuous Φ.symm)
 
-end SobolevSpace
-
-namespace SobolevSpace
-
 /--
 [dualIdentification_norm_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem dualIdentification_norm_map
+private theorem dualIdentification_norm_map
   {n : ℕ}
   {s : ℝ}
-  {u' : Hs n (-s)} :
+  {u' : Hs (n := n) (-s)} :
 -- imply
-  ‖dualIdentification n s u'‖ = ‖u'‖ :=
+  ‖dualIdentification (n := n) s u'‖ = ‖u'‖ :=
 -- proof
-  (dualIdentification n s).norm_map u'
-
-end SobolevSpace
-
-namespace SobolevSpace
+  (dualIdentification (n := n) s).norm_map u'
 
 /--
 [dualIdentification_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem dualIdentification_bijective
+private theorem dualIdentification_bijective
   {n : ℕ}
   {s : ℝ} :
 -- imply
-  Function.Bijective (dualIdentification n s) :=
+  Function.Bijective (dualIdentification (n := n) s) :=
 -- proof
-  (dualIdentification n s).bijective
-
-end SobolevSpace
-
-namespace SobolevSpace
+  (dualIdentification (n := n) s).bijective
 
 /--
 [proposition_9_8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem proposition_9_8
+private theorem proposition_9_8
   {n : ℕ}
   {s : ℝ} :
 -- imply
-  (∃ Φ : Hs n s ≃ₗᵢ[ℂ] MeasureTheory.Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n))), DenseRange (Φ.symm ∘ (SchwartzMap.toLpCLM ℝ ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n)))))) ∧ Nonempty (Hs n (-s) ≃ₗᵢ⋆[ℂ] (Hs n s →L[ℂ] ℂ)) := by
+  (∃ Φ : Hs (n := n) s ≃ₗᵢ[ℂ] MeasureTheory.Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n))), DenseRange (Φ.symm ∘ (SchwartzMap.toLpCLM ℝ ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n)))))) ∧ Nonempty (Hs (n := n) (-s) ≃ₗᵢ⋆[ℂ] (Hs (n := n) s →L[ℂ] ℂ)) := by
 -- proof
   constructor
-  · exact ⟨fourierWeightEquiv n s,
-    schwartz_dense_in_Hs n s (fourierWeightEquiv n s)⟩
-  · exact ⟨dualIdentification n s⟩
-
-end SobolevSpace
-
-namespace SobolevSpace
+  · exact ⟨fourierWeightEquiv (n := n) s,
+    schwartz_dense_in_Hs (s := s) (Φ := fourierWeightEquiv (n := n) s)⟩
+  · exact ⟨dualIdentification (n := n) s⟩
 
 /--
 [sobolevWeight_complex_hasTemperateGrowth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem sobolevWeight_complex_hasTemperateGrowth
+private theorem sobolevWeight_complex_hasTemperateGrowth
   {n : ℕ}
   {s : ℝ} :
 -- imply
@@ -395,25 +336,21 @@ public theorem sobolevWeight_complex_hasTemperateGrowth
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul (by positivity : (0 : ℝ) ≤ 1 + ‖ξ‖ ^ 2)]
     congr 1
     ring
-  exact Function.Complex.hasTemperateGrowth_ofReal.comp hreal
-
-end SobolevSpace
-
-namespace SobolevSpace
+  exact Function.HasTemperateGrowth.comp Complex.ofRealCLM.hasTemperateGrowth hreal
 
 /--
 [schwartz_memHs](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem schwartz_memHs
+private theorem schwartz_memHs
   {n : ℕ}
   {s : ℝ}
   {f : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)} :
 -- imply
-  MemHs n s (f : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)) := by
+  MemHs (n := n) s (f : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)) := by
 -- proof
   set weight : EuclideanSpace ℝ (Fin n) → ℂ := fun ξ => (sobolevWeight n s ξ : ℂ)
-  have htemp : weight.HasTemperateGrowth := sobolevWeight_complex_hasTemperateGrowth n s
+  have htemp : weight.HasTemperateGrowth := sobolevWeight_complex_hasTemperateGrowth (s := s)
   set h : 𝓢(EuclideanSpace ℝ (Fin n), ℂ) := SchwartzMap.smulLeftCLM ℂ weight (𝓕 f)
   refine ⟨fun ξ => h ξ, h.memLp 2, fun φ => ?_⟩
   have key : ∀ ξ : EuclideanSpace ℝ (Fin n),
@@ -424,7 +361,7 @@ public theorem schwartz_memHs
       exact this
     rw [hval]
     have hne : (sobolevWeight n s ξ : ℂ) ≠ 0 :=
-      Complex.ofReal_ne_zero.mpr (sobolevWeight_ne_zero n s ξ)
+      Complex.ofReal_ne_zero.mpr (sobolevWeight_ne_zero (s := s) (ξ := ξ))
     field_simp
   simp_rw [key]
   rw [TemperedDistribution.fourier_apply, SchwartzMap.coe_apply]
@@ -433,15 +370,11 @@ public theorem schwartz_memHs
   ext x
   simp [smul_eq_mul, mul_comm]
 
-end SobolevSpace
-
-namespace SobolevSpace
-
 /--
 [one_le_japaneseBracket](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem one_le_japaneseBracket
+private theorem one_le_japaneseBracket
   {n : ℕ}
   {ξ : EuclideanSpace ℝ (Fin n)} :
 -- imply
@@ -451,15 +384,11 @@ public theorem one_le_japaneseBracket
   rw [Real.le_sqrt (by linarith) (by positivity)]
   nlinarith [sq_nonneg ‖ξ‖]
 
-end SobolevSpace
-
-namespace SobolevSpace
-
 /--
 [abs_coord_le_japaneseBracket](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem abs_coord_le_japaneseBracket
+private theorem abs_coord_le_japaneseBracket
   {n : ℕ}
   {ξ : EuclideanSpace ℝ (Fin n)}
   {i : Fin n} :
@@ -480,16 +409,11 @@ public theorem abs_coord_le_japaneseBracket
       rw [Real.le_sqrt (norm_nonneg _) (by positivity)]
       nlinarith [sq_nonneg ‖ξ‖]
 
-end SobolevSpace
-
-namespace SobolevSpace
-
 /--
 [monomial_sobolevWeight_norm_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem monomial_sobolevWeight_norm_le_one
-  {n : ℕ}
+private theorem monomial_sobolevWeight_norm_le_one
   {n : ℕ}
   {m : ℕ}
   {α : Fin n → ℕ}
@@ -500,11 +424,12 @@ public theorem monomial_sobolevWeight_norm_le_one
   ‖SchwartzRepresentation.monomial α ξ * (sobolevWeight n (-(m : ℝ)) ξ : ℂ)‖ ≤ 1 := by
 -- proof
   have hα_ord : SchwartzRepresentation.multiIndexOrder α ≤ m :=
-    SchwartzRepresentation.mem_multiIndicesBall_iff.mp hα
+    Real.Atlas.v1.DifferentialAnalysis.code.SobolevEmbedding.mem_multiIndicesBall_iff.mp hα
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
   have hjb_pos : 0 < japaneseBracket n ξ := japaneseBracket_pos n ξ
-  have hjb_ge : 1 ≤ japaneseBracket n ξ := one_le_japaneseBracket n ξ
-  have hsw_pos : 0 < sobolevWeight n (-(m : ℝ)) ξ := sobolevWeight_pos n _ ξ
+  have hjb_ge : 1 ≤ japaneseBracket n ξ := one_le_japaneseBracket (ξ := ξ)
+  have hsw_pos : 0 < sobolevWeight n (-(m : ℝ)) ξ :=
+    sobolevWeight_pos (n := n) (-(m : ℝ)) ξ
   rw [abs_of_pos hsw_pos]
   unfold SchwartzRepresentation.monomial
   rw [norm_prod]
@@ -512,12 +437,12 @@ public theorem monomial_sobolevWeight_norm_le_one
   have h_prod : ∏ i : Fin n, |ξ i| ^ (α i) ≤ (japaneseBracket n ξ) ^ (∑ i, α i) := by
     rw [← Finset.prod_pow_eq_pow_sum]
     apply Finset.prod_le_prod
-    · intro i _; exact pow_nonneg (abs_nonneg _) _
-    · intro i _; exact pow_le_pow_left₀ (abs_nonneg _) (abs_coord_le_japaneseBracket n ξ i) _
+    · intro i _; exact pow_nonneg (abs_nonneg _) (α i)
+    · intro i _; exact pow_le_pow_left₀ (abs_nonneg _) (abs_coord_le_japaneseBracket (ξ := ξ) (i := i)) (α i)
   unfold sobolevWeight
   calc (∏ i : Fin n, |ξ i| ^ α i) * japaneseBracket n ξ ^ (-(m : ℝ))
     ≤ japaneseBracket n ξ ^ (∑ i, α i) * japaneseBracket n ξ ^ (-(m : ℝ)) := by
-      apply mul_le_mul_of_nonneg_right h_prod (le_of_lt (Real.rpow_pos_of_pos hjb_pos _))
+      apply mul_le_mul_of_nonneg_right h_prod (le_of_lt (Real.rpow_pos_of_pos hjb_pos (-(m : ℝ))))
     _ = japaneseBracket n ξ ^ ((↑(∑ i : Fin n, α i) : ℝ) + (-(m : ℝ))) := by
       rw [← Real.rpow_natCast (japaneseBracket n ξ) (∑ i, α i),
         ← Real.rpow_add hjb_pos]
@@ -528,15 +453,11 @@ public theorem monomial_sobolevWeight_norm_le_one
       simp only [SchwartzRepresentation.multiIndexOrder] at this
       linarith
 
-end SobolevSpace
-
-namespace SobolevSpace
-
 /--
 [monomial_sobolev_weight_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem monomial_sobolev_weight_bound
+private theorem monomial_sobolev_weight_bound
   {n : ℕ}
   {m : ℕ}
   {α : Fin n → ℕ}
@@ -546,17 +467,13 @@ public theorem monomial_sobolev_weight_bound
 -- imply
   ‖(∏ i : Fin n, ((ξ i : ℂ) ^ (α i))) * (sobolevWeight n (-(m : ℝ)) ξ : ℂ)‖ ≤ 1 :=
 -- proof
-  monomial_sobolevWeight_norm_le_one m α hα ξ
-
-end SobolevSpace
-
-namespace SobolevSpace
+  monomial_sobolevWeight_norm_le_one (n := n) (m := m) (α := α) hα
 
 /--
 [memLp_mul_of_bound_one_backward](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem memLp_mul_of_bound_one_backward
+private theorem memLp_mul_of_bound_one_backward
   {n : ℕ}
 -- given
   (h g : EuclideanSpace ℝ (Fin n) → ℂ)
@@ -571,20 +488,18 @@ public theorem memLp_mul_of_bound_one_backward
   calc ‖h x * g x‖ = ‖h x‖ * ‖g x‖ := norm_mul _ _
     _ ≤ 1 * ‖g x‖ := by gcongr
 
-end SobolevSpace
-
-namespace SobolevSpace
-
 /--
 [hasTemperateGrowth_prod'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem hasTemperateGrowth_prod'
-  {n : ℕ}
+private theorem hasTemperateGrowth_prod'
+  {E : Type*}
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
+  {R : Type*}
   [NormedCommRing R]
   [NormedAlgebra ℝ R]
+  {ι : Type*}
   [DecidableEq ι]
   {s : Finset ι}
   {f : ι → E → R}
@@ -603,32 +518,24 @@ public theorem hasTemperateGrowth_prod'
     exact (hf a (Finset.mem_insert_self a s')).mul
       (ih (fun i hi => hf i (Finset.mem_insert_of_mem hi)))
 
-end SobolevSpace
-
-namespace SobolevSpace
-
 /--
 [monomial_hasTemperateGrowth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem monomial_hasTemperateGrowth
+private theorem monomial_hasTemperateGrowth
   {n : ℕ}
   {α : Fin n → ℕ} :
 -- imply
   Function.HasTemperateGrowth (fun ξ : EuclideanSpace ℝ (Fin n) => ∏ i : Fin n, ((ξ i : ℂ) ^ (α i))) :=
 -- proof
-  hasTemperateGrowth_prod' _ _ (fun i _ =>
+  hasTemperateGrowth_prod' (fun i _ =>
     ((Complex.ofRealCLM.comp (EuclideanSpace.proj (𝕜 := ℝ) i)).hasTemperateGrowth).pow (α i))
-
-end SobolevSpace
-
-namespace SobolevSpace
 
 /--
 [memLp_monomial_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem memLp_monomial_mul
+private theorem memLp_monomial_mul
   {n : ℕ}
   {m : ℕ}
   {α : Fin n → ℕ}
@@ -642,23 +549,18 @@ public theorem memLp_monomial_mul
 -- proof
   let monφ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ) :=
     SchwartzMap.bilinLeftCLM (𝕜 := ℂ) (ContinuousLinearMap.mul ℂ ℂ).flip
-      (monomial_hasTemperateGrowth n α) φ
+      (monomial_hasTemperateGrowth (α := α)) φ
   suffices h : MeasureTheory.Integrable (fun ξ => f ξ * monφ ξ) MeasureTheory.volume from
     h.congr (by filter_upwards with ξ; simp only [monφ,
       SchwartzMap.bilinLeftCLM_apply, ContinuousLinearMap.flip_apply,
       ContinuousLinearMap.mul_apply']; ring)
   exact hf.integrable_mul (monφ.memLp 2)
 
-end SobolevSpace
-
-namespace SobolevSpace
-
 /--
 [mul_conj_div_norm_eq_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem mul_conj_div_norm_eq_norm
-  {n : ℕ}
+private theorem mul_conj_div_norm_eq_norm
   {z : ℂ} :
 -- imply
   z * (starRingEnd ℂ z / (↑‖z‖ : ℂ)) = ↑‖z‖ := by
@@ -669,15 +571,11 @@ public theorem mul_conj_div_norm_eq_norm
     rw [div_eq_mul_inv, ← mul_assoc, Complex.mul_conj', ← Complex.ofReal_pow,
       ← Complex.ofReal_inv, ← Complex.ofReal_mul, sq, mul_assoc, mul_inv_cancel₀ hn, mul_one]
 
-end SobolevSpace
-
-namespace SobolevSpace
-
 /--
 [memLp_mul_of_bound_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem memLp_mul_of_bound_one
+private theorem memLp_mul_of_bound_one
   {n : ℕ}
 -- given
   (h g : EuclideanSpace ℝ (Fin n) → ℂ)
@@ -692,15 +590,11 @@ public theorem memLp_mul_of_bound_one
   calc ‖h x * g x‖ = ‖h x‖ * ‖g x‖ := norm_mul _ _
     _ ≤ 1 * ‖g x‖ := by gcongr
 
-end SobolevSpace
-
-namespace SobolevSpace
-
 /--
 [sgn_denom_algebraic_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem sgn_denom_algebraic_identity
+private theorem sgn_denom_algebraic_identity
   {n : ℕ}
   {m : ℕ}
   {g : EuclideanSpace ℝ (Fin n) → ℂ}
@@ -723,7 +617,7 @@ public theorem sgn_denom_algebraic_identity
         ‖∏ i, ((ξ i : ℂ) ^ (β i))‖ :=
         Finset.single_le_sum (f := fun β => ‖∏ i, ((ξ i : ℂ) ^ (β i))‖)
           (fun _ _ => norm_nonneg _)
-          (SchwartzRepresentation.zero_mem_multiIndicesBall n m)
+          (Real.Atlas.v1.DifferentialAnalysis.code.SobolevEmbedding.zero_mem_multiIndicesBall (n := n))
   have step : ∀ α ∈ SchwartzRepresentation.multiIndicesBall n m,
     (∏ i : Fin n, ((ξ i : ℂ) ^ (α i))) *
       ((starRingEnd ℂ (∏ i : Fin n, ((ξ i : ℂ) ^ (α i))) /
@@ -731,7 +625,7 @@ public theorem sgn_denom_algebraic_identity
       ↑‖∏ i : Fin n, ((ξ i : ℂ) ^ (α i))‖ * S⁻¹ * W * (g ξ) := by
     intro α _
     rw [← mul_assoc, ← mul_assoc, ← mul_assoc,
-      mul_conj_div_norm_eq_norm (∏ i : Fin n, ((ξ i : ℂ) ^ (α i)))]
+      mul_conj_div_norm_eq_norm (z := (∏ i : Fin n, ((ξ i : ℂ) ^ (α i))))]
   rw [Finset.sum_congr rfl step]
   rw [← Finset.sum_mul, ← Finset.sum_mul, ← Finset.sum_mul,
     ← Complex.ofReal_sum, hS_def, mul_inv_cancel₀ hS_ne, one_mul]
@@ -740,141 +634,153 @@ public theorem sgn_denom_algebraic_identity
 -- `u = ∑_{|α| ≤ m} ∂^α v_α` with each `v_α ∈ L²`. The proof constructs an
 -- explicit `v_α` from the Fourier witness using the polar-decomposition
 -- identity.
-end SobolevSpace
-
 
 /--
 [fourier_inverse_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem fourier_inverse_left_eq
+private theorem fourier_inverse_left_eq
+  {V : Type*}
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
-  {u : 𝓢'(E, F)} :
+  [MeasurableSpace V]
+  [BorelSpace V]
+  {E : Type*}
+  [NormedAddCommGroup E]
+  [NormedSpace ℂ E]
+  [CompleteSpace E]
+  {u : 𝓢'(V, E)} :
 -- imply
-  𝓕⁻ (𝓕 u) = u := by
+  𝓕⁻ (𝓕 u) = u :=
 -- proof
-  apply FourierInversion.fourier_inverse_left u
+  fourier_inverse_left u
 
 /--
 [fourier_inverse_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem fourier_inverse_right_eq
+private theorem fourier_inverse_right_eq
+  {V : Type*}
   [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
-  {u : 𝓢'(E, F)} :
+  [MeasurableSpace V]
+  [BorelSpace V]
+  {E : Type*}
+  [NormedAddCommGroup E]
+  [NormedSpace ℂ E]
+  [CompleteSpace E]
+  {u : 𝓢'(V, E)} :
 -- imply
-  𝓕 (𝓕⁻ u) = u := by
+  𝓕 (𝓕⁻ u) = u :=
 -- proof
-  apply FourierInversion.fourier_inverse_right u
+  fourier_inverse_right u
 
 /--
 [sobolevWeight_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem sobolevWeight_pos_eq
+private theorem sobolevWeight_pos_eq
   {n : ℕ}
   {s : ℝ}
   {ξ : EuclideanSpace ℝ (Fin n)} :
 -- imply
-  0 < sobolevWeight n s ξ := by
+  0 < sobolevWeight n s ξ :=
 -- proof
-  apply SobolevSpace.sobolevWeight_pos n s ξ
+  sobolevWeight_pos (n := n) s ξ
 
 /--
 [Hs.witnessFunc_memLp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem witnessFunc_memLp_eq
+private theorem witnessFunc_memLp_eq
   {n : ℕ}
   {s : ℝ}
-  {u : Hs n s} :
+  {u : Hs (n := n) s} :
 -- imply
-  MemLp (Hs.witnessFunc n s u) 2 (volume : Measure (EuclideanSpace ℝ (Fin n))) := by
+  MemLp (Hs.witnessFunc (n := n) s u) 2 (volume : Measure (EuclideanSpace ℝ (Fin n))) :=
 -- proof
-  apply SobolevSpace.Hs.witnessFunc_memLp n s u
+  Hs.witnessFunc_memLp (n := n) s u
 
 /--
 [Hs.witnessFunc_spec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem witnessFunc_spec_eq
+private theorem witnessFunc_spec_eq
   {n : ℕ}
   {s : ℝ}
-  {u : Hs n s} :
+  {u : Hs (n := n) s} :
 -- imply
-  ∀ φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ), (𝓕 u.1) φ = ∫ ξ, (sobolevWeight n s ξ : ℂ)⁻¹ * Hs.witnessFunc n s u ξ * φ ξ := by
+  ∀ φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ), (𝓕 u.1) φ = ∫ ξ, (sobolevWeight n s ξ : ℂ)⁻¹ * Hs.witnessFunc (n := n) s u ξ * φ ξ :=
 -- proof
-  apply SobolevSpace.Hs.witnessFunc_spec n s u
+  Hs.witnessFunc_spec (n := n) s u
 
 /--
 [Hs.fromL2_witnessL2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem fromL2_witnessL2_eq
+private theorem fromL2_witnessL2_eq
   {n : ℕ}
   {s : ℝ}
   {f : MeasureTheory.Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n)))} :
 -- imply
-  Hs.witnessL2 n s (Hs.fromL2 n s f) = f := by
+  Hs.witnessL2 (n := n) s (Hs.fromL2 (n := n) s f) = f :=
 -- proof
-  apply SobolevSpace.Hs.fromL2_witnessL2 n s f
+  Hs.fromL2_witnessL2 (n := n) s f
 
 /--
 [Hs.witnessL2_fromL2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem witnessL2_fromL2_eq
+private theorem witnessL2_fromL2_eq
   {n : ℕ}
   {s : ℝ}
-  {u : Hs n s} :
+  {u : Hs (n := n) s} :
 -- imply
-  Hs.fromL2 n s (Hs.witnessL2 n s u) = u := by
+  Hs.fromL2 (n := n) s (Hs.witnessL2 (n := n) s u) = u :=
 -- proof
-  apply SobolevSpace.Hs.witnessL2_fromL2 n s u
+  Hs.witnessL2_fromL2 (n := n) s u
 
 /--
 [Hs.norm_witnessL2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem norm_witnessL2_eq
+private theorem norm_witnessL2_eq
   {n : ℕ}
   {s : ℝ}
-  {u : Hs n s} :
+  {u : Hs (n := n) s} :
 -- imply
-  ‖u‖ = ‖Hs.witnessL2 n s u‖ := by
+  ‖u‖ = ‖Hs.witnessL2 (n := n) s u‖ :=
 -- proof
-  apply SobolevSpace.Hs.norm_witnessL2 n s u
+  Hs.norm_witnessL2 (n := n) s u
 
 /--
 [Hs.witnessL2_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem witnessL2_add_eq
+private theorem witnessL2_add_eq
   {n : ℕ}
   {s : ℝ}
-  {u v : Hs n s} :
+  {u v : Hs (n := n) s} :
 -- imply
-  Hs.witnessL2 n s (u + v) = Hs.witnessL2 n s u + Hs.witnessL2 n s v := by
+  Hs.witnessL2 (n := n) s (u + v) = Hs.witnessL2 (n := n) s u + Hs.witnessL2 (n := n) s v :=
 -- proof
-  apply SobolevSpace.Hs.witnessL2_add n s u v
+  Hs.witnessL2_add (n := n) s u v
 
 /--
 [Hs.witnessL2_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/FourierInversion.lean)
 -/
 @[path]
-public theorem witnessL2_smul_eq
+private theorem witnessL2_smul_eq
   {n : ℕ}
   {s : ℝ}
   {c : ℂ}
-  {u : Hs n s} :
+  {u : Hs (n := n) s} :
 -- imply
-  Hs.witnessL2 n s (c • u) = c • Hs.witnessL2 n s u := by
+  Hs.witnessL2 (n := n) s (c • u) = c • Hs.witnessL2 (n := n) s u :=
 -- proof
-  apply SobolevSpace.Hs.witnessL2_smul n s c u
-
+  Hs.witnessL2_smul (n := n) s c u
 
 -- created on 2026-10-23
+-- updated on 2027-01-02

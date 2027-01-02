@@ -114,7 +114,9 @@ export class LeanProperty extends LeanBinary {
     }
 
     insert_left(caret, func, prevToken = '') {
-        if (func === 'LeanDoubleAngleQuotation') {
+        // In x.«field» the quotation fills the field slot. In f.g «x»
+        // it is an argument of the complete dotted function.
+        if (func === 'LeanDoubleAngleQuotation' && caret instanceof L.LeanCaret) {
             return caret.push_left(func, prevToken);
         }
         // `Name.{u}` universe application: `{` is the field, not a separate argument.

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4DiscontinuityAssembly
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4WiredPhaseInput.Part2
+import all Def.StatisticalMechanics.Code.FK.TwoPointPositiveFull
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4DiscontinuityAssembly.Part3
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteFiniteEnergy.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FreePercolationFull

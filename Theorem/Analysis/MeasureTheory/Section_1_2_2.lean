@@ -1,5 +1,6 @@
 module
 public import Theorem.Analysis.MeasureTheory.Section_1_2_1.Part15
+public import Abbrev.Prop.SetEuclideanSpace'
 
 
 public section

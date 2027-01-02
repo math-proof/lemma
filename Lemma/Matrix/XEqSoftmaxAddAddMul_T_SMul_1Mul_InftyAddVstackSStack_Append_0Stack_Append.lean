@@ -204,7 +204,7 @@ private lemma main
         ℝ* ^ (n × u ⊓ n)) :
       ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ (n × 1))) (0 : ℝ ^ (n × u ⊓ n - 1)) : ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) : ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) - (([i < n]
         ((Q[i] ᵥ* W ᵥ* K[((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)]ᵀ + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  (((Q * W * Kᵀ + H • 1 : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  (((Q * W * Kᵀ + H • 1 : ℝ ^ (n × n)) : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞).softmax ≈
     ((Matrix.vstack
           ([i < l ⊓ n]
             (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - 1 - i: l ⊓ n - 1] : Fin i → ℝ*).exp ++ (0 : Fin (n - i) → ℝ*) : Fin n → ℝ*))
@@ -438,7 +438,7 @@ private lemma tf
         ℝ* ^ (n × u ⊓ n)) :
       ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) + ((Matrix.hstack (Matrix.hstack (0 : ℝ ^ (n × l ⊓ n - 1)) ((H : Fin 1 → Fin n → ℝ)ᵀ : ℝ ^ (n × 1))) (0 : ℝ ^ (n × u ⊓ n - 1)) : ℝ ^ (n × l ⊓ n + u ⊓ n - 1)) : ℝ* ^ (n × l ⊓ n + u ⊓ n - 1)) - (([i < n]
         ((Q[i] ᵥ* W ᵥ* K[((((i : ℤ) + 1 - (l : ℤ) : ℤ) : ℕ) : ℤ):(n : ℤ) ⊓ ((i : ℤ) + u)]ᵀ + ((0 : Fin ((i : ℕ) ⊓ (l - 1)) → ℝ) ++ H[i] • (1 : Fin 1 → ℝ) ++ (0 : Fin ((n - i) ⊓ u - 1) → ℝ) : Fin _ → ℝ)).exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  (((Q * W * Kᵀ + H • 1 : ℝ ^ (n × n)) : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax ≈
+  (((Q * W * Kᵀ + H • 1 : ℝ ^ (n × n)) : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part (l - 1) (u - 1)) * ∞).softmax ≈
     ((Matrix.vstack
       ([i < l ⊓ n - 1]
         (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - i - 1 : ℕ): (l ⊓ n - 1 : ℕ)] : Fin i → ℝ*).exp ++ (0 : Fin (n - i) → ℝ*) : Fin n → ℝ*))
@@ -488,4 +488,4 @@ private lemma tf
 
 
 -- created on 2022-01-04
--- updated on 2026-12-23
+-- updated on 2027-01-02

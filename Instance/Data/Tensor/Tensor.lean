@@ -3,8 +3,8 @@ public import Def.Tensor.Tensor.Function
 public import Def.Tensor.Tensor.Tensor.Function_Function
 public import Def.FunctionFin_Tensor.Tensor_Cons
 public import Def.ListNat.ListNat.ListNat
-public import Def.Data.Tensor.Select
-public import Def.Data.Tensor.Resize
+public import Def.Tensor.Tensor_EraseIdx.FinGet.FinLength
+public import Lemma.List.ProdSet.eq.MulProd_Mul_Prod.of.GtLength
 public import Def.Tensor.ListNat
 public import Def.Data.Vector.Basic.Part2
 public import Init.Data.List.Nat.Prod
@@ -35,7 +35,7 @@ public import Instance.Pow.Tensor.Int
 public import Instance.LE.Tensor
 public import Instance.LT.Tensor
 public import Def.Tensor_Append.Tensor_Append.Tensor_Append
-public import Def.Data.Tensor.Prod
+public import Def.ListNat.SimeqSize_FinProd
 public import Def.Tensor.Tensor.DvdProdS.ListNat
 public import Def.Data.Tensor.Unsqueeze
 public import Def.Tensor.Tensor_Set.Nat.FinLength
@@ -79,7 +79,13 @@ public import Lemma.Tensor.Length.eq.Get_0.of.GtLength
 public import Lemma.Tensor.EqLength
 public import Lemma.Tensor.LengthMap.eq.Length
 public import Lemma.Tensor.Eq.is.Item
-public import Def.Data.Tensor.Tensor
+public import Def.Tensor.Nat
+public import Def.Tensor.FunctionFinHeadD_1Tensor_Tail
+public import Def.Data.List.List.Basic
+public import Def.Slice.FunFinS.Nat
+public import Lemma.Nat.MulMul.eq.Mul_Mul
+public import Def.Tensor.Tensor_Drop_Length.In_CartesianProductTake_Length.ListNat
+public import Def.Tensor.Tensor_AppendMapEnumerate_Fun_LengthIndex_Drop_Length.ListSlice
 @[expose] public section
 open Bool Nat Int List Tensor
 

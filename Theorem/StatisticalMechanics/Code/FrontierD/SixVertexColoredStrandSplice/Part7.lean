@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part7
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexColoredLoopPairing.Part16
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice.Part7
 open Finset

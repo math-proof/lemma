@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.Onsager.RectangularAxisSubdivision
+import all Def.StatisticalMechanics.Code.Onsager.RectangularAxisSubdivision.Part3
+import all Def.StatisticalMechanics.Code.Onsager.BaseCase
+import all Def.StatisticalMechanics.Code.Onsager.RectangularAxisSubdivision.Part6
+import all Def.StatisticalMechanics.Code.Onsager.RectangularAxisSubdivision.Part5
+import all Def.StatisticalMechanics.Code.Onsager.RectangularAxisSubdivision.Part4
 public import Theorem.StatisticalMechanics.Code.Onsager.TorusPrimitiveParity
 public import Def.StatisticalMechanics.Code.Onsager.RectangularAxisSubdivision.Part6
 

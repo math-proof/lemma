@@ -5,7 +5,7 @@ open scoped DirectSum
 open CategoryTheory CategoryTheory.Limits
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/MultigradedBetti.lean -/
 noncomputable section

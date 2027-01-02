@@ -1,3 +1,4 @@
+import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Matrix.XEqMulSoftmaxSub_Mul_Infty_Stack_VecMulSoftmax_Get_Slice.Dvd
 open Matrix Hyperreal Vector
 open scoped Matrix
@@ -29,8 +30,7 @@ private lemma main
 -- imply
   let β (i : Fin n) : ℕ := (i : ℕ) - l
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u + 1)
-  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).band_part l u - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax *
-    (V : ℝ* ^ (n × d_z)) ≈
+  ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).band_part l u) * ∞).softmax * (V : ℝ* ^ (n × d_z)) ≈
     ↑([i < n] (A[i][β[i]:ζ[i]].softmax ᵥ* V[β[i]:ζ[i]]) : ℝ ^ (n × d_z)) := by
 -- proof
   intro β ζ
@@ -44,11 +44,6 @@ private lemma main
     else
       have hle : (i : ℕ) ≤ l := by omega
       rw [Nat.sub_eq_zero_of_le hle, Nat.cast_zero, max_eq_right (by omega)]
-  rw [← neg_sub (𝟙[n, n] : ℝ* ^ (n × n)) _]
-  have hneg (M : ℝ* ^ (n × n)) : -M * ∞ = -(M * ∞) := by
-    ext i j
-    exact neg_mul (M i j) ∞
-  rw [hneg, ← _root_.sub_eq_add_neg]
   convert XEqMulSoftmaxSub_Mul_Infty_Stack_VecMulSoftmax_Get_Slice.Dvd
     (d := 1) (h_dl := one_dvd _) A V using 1
   congr
@@ -59,10 +54,9 @@ private lemma main
   simp only [GetElem.fin] at hβ
   simp [ζ]
   refine congrArg (fun z : ℤ =>
-    ((Function.getSliceFin (A i) ⟨z, ↑(min n ((i : ℕ) + u + 1)), 1⟩).softmax ᵥ*
-        Function.getSliceFin V ⟨z, ↑(min n ((i : ℕ) + u + 1)), 1⟩) j) ?_
+    ((Function.getSliceFin A[i] ⟨z, ↑(min n ((i : ℕ) + u + 1)), 1⟩).softmax ᵥ* Function.getSliceFin V ⟨z, ↑(min n ((i : ℕ) + u + 1)), 1⟩) j) ?_
   exact hβ i
 
 
 -- created on 2020-12-28
--- updated on 2027-01-01
+-- updated on 2027-01-02

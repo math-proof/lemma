@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.IntegralSquareTorusIntersection.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.IntegralSquareTorusIntersection.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedInteractionCore.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundary.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedInteractionCore.Part3
 open scoped BigOperators
@@ -99,7 +103,7 @@ theorem fkRectRefinedRawInteraction_translate
             (fun d => dartHorizontal d
               ((fkRectRefinedPointTranslate u p).1 - 1,
                 (fkRectRefinedPointTranslate u p).2))).sum) by
-    simpa [fkRectRefinedPointTranslate] using
+    simpa [fkRectRefinedPointTranslate] using!
       (Equiv.sum_comp
         (Equiv.prodCongr (Equiv.addRight u.1) (Equiv.addRight u.2))
         (fun p : ZMod L × ZMod L =>

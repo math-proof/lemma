@@ -1,49 +1,14 @@
 module
 
-public import Mathlib
-public import Theorem.Analysis.ODE.MaximalSolution.Part2
+public import Structure.ODE.MaximalSolutionWanted.OdeMaximalCandidate.SetReal.FunctionReal.OdeMaximalSolutionOn.In.Eq
 
 public section
 
 open Set
 open Filter Function Metric Set
 open scoped NNReal Topology
+open ODE.MaximalSolutionWanted (OdeMaximalCandidate OdeMaximalSolutionOn)
 
-
-/--
-[MaximalSolution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/ODE/MaximalSolution.lean)
--/
-public theorem hasDerivAt_piecewise_union_of_eqOn
--- given
-  {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {v : ℝ → E → E} {x y : ℝ → E} {I J : Set ℝ}
-  (hI : IsOpen I)
-  (hJ : IsOpen J)
-  (hx : ∀ t ∈ I, HasDerivAt x (v t (x t)) t)
-  (hy : ∀ t ∈ J, HasDerivAt y (v t (y t)) t)
-  (hxy : EqOn x y (I ∩ J)) :
--- imply
-  ∃ z : ℝ → E, EqOn z x I ∧ EqOn z y J ∧ ∀ t ∈ I ∪ J, HasDerivAt z (v t (z t)) t := by
--- proof
-  classical
-  refine ⟨I.piecewise x y, Set.piecewise_eqOn I x y, ?_, ?_⟩
-  · intro t ht
-    by_cases htI : t ∈ I
-    · simp [Set.piecewise, htI, hxy ⟨htI, ht⟩]
-    · simp [Set.piecewise, htI]
-  intro t ht
-  by_cases htI : t ∈ I
-  · have heq : I.piecewise x y =ᶠ[𝓝 t] x := by
-    filter_upwards [hI.mem_nhds htI] with u hu
-    simp [Set.piecewise, hu]
-    simpa [Set.piecewise, htI] using (hx t htI).congr_of_eventuallyEq heq
-  · have htJ : t ∈ J := ht.resolve_left htI
-    have heq : I.piecewise x y =ᶠ[𝓝 t] y := by
-      filter_upwards [hJ.mem_nhds htJ] with u hu
-      by_cases huI : u ∈ I
-      · simp [Set.piecewise, huI, hxy ⟨huI, hu⟩]
-      · simp [Set.piecewise, huI]
-    simpa [Set.piecewise, htI] using (hy t htJ).congr_of_eventuallyEq heq
 
 namespace MathlibExt.Analysis.ODE.MaximalSolutionWanted
 

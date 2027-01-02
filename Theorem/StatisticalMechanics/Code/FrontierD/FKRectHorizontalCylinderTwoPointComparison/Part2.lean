@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectHorizontalCylinderTwoPointComparison
 public import Theorem.StatisticalMechanics.Code.FK.BoxConnectionFullConnection
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4RadialDecay.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectHorizontalCylinderTwoPointComparison

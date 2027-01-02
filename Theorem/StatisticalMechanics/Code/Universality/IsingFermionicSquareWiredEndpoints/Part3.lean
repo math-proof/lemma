@@ -40,6 +40,7 @@ theorem fkIsingSquareWired_empty_clusterCount
   classical
   have hopen : openSub (fkSquareBoxPlanar n).G (FK.edgeSetConfig ∅) = ⊥ := by
     ext x y
+    rw [openSub_adj]
     simp [FK.edgeSetConfig]
   unfold FKIsingDobrushinDomain.wiring
   rw [fkIsingSquareWiredDobrushinDomain]

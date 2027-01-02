@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusDevelopedWinding.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusDevelopedWinding.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusNetFull.Part4
 public import Inductive.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment

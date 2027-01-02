@@ -32,7 +32,7 @@ variable {P : D.InteriorPairing}
 variable {C : HexFiniteStripBoundaryCore R h0 D P}
 
 
-noncomputable def toMirrorPairedData
+@[expose] noncomputable def toMirrorPairedData
     (S : HexFiniteStripReflectedPairing (ι := ι) C) :
     HexFiniteStripMirrorPairedData (ι := ι) C where
   heading := S.heading

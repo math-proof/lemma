@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4DiagonalRate
+import all Def.StatisticalMechanics.Code.Percolation.Theta
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4DiscontinuityAssembly.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FKGeneralQConnectionFKG
 public import Mathlib.Analysis.Subadditive

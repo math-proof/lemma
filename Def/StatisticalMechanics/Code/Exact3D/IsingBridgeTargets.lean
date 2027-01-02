@@ -17,7 +17,7 @@ namespace StatMech
 
 namespace Exact3D
 
-noncomputable def Ising3DFreeModel : CriticalModel Ising3DSite where
+@[expose] noncomputable def Ising3DFreeModel : CriticalModel Ising3DSite where
   betaC := Ising.betaC 3
   twoPoint := ising3DFreeTwoPoint
 

@@ -1,6 +1,7 @@
 module
 public import Mathlib
-public import Abbrev.StatisticalMechanics.Code.Exact3D.Intervals.Part2
+public import Def.StatisticalMechanics.Code.Exact3D.Intervals.Part6
+public import Abbrev.RatInterval.Type.Nat
 
 
 public section

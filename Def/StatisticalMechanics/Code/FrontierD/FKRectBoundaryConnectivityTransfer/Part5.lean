@@ -23,12 +23,12 @@ noncomputable section
 attribute [local instance] Classical.propDecidable
 
 
-def fkRectConfigurationLayer (R : FKRectTorus) (omega : R.Configuration)
+@[expose] def fkRectConfigurationLayer (R : FKRectTorus) (omega : R.Configuration)
     (y : Fin R.height) : Bool × Fin R.width -> Bool :=
   fun a => omega (a.1, (a.2, y))
 
 
-def fkRectConfigurationLayersEquiv (R : FKRectTorus) :
+@[expose] def fkRectConfigurationLayersEquiv (R : FKRectTorus) :
     R.Configuration ≃ (Fin R.height -> Bool × Fin R.width -> Bool) where
   toFun omega y a := omega (a.1, (a.2, y))
   invFun layers a := layers a.2.2 (a.1, a.2.1)

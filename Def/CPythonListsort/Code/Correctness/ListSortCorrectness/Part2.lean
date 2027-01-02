@@ -20,18 +20,10 @@ sortedness, occurrence-level stability, and the whole key/payload snapshot.
 -/
 
 
-namespace CPythonListsort
-
-universe u v
-
-variable {alpha : Type u} {nu : Type v}
-
-def correctnessRegressionView
+def CPythonListsort.correctnessRegressionView
     (result : ListSortImplResult (Occurrence Nat) Nat) :
     CorrectnessRegressionView :=
   { returnCode := result.returnCode
     fuelExhausted := result.fuelExhausted
     entries := result.state.data.entries.toList.map fun entry =>
       (entry.key.value, entry.key.origin, entry.value) }
-
-end CPythonListsort

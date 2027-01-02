@@ -4,7 +4,7 @@ public import Theorem.Set.InverseLimit
 public import Theorem.MathlibExtTest.Topology.InverseLimit.Part2
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Topology/InverseLimit.lean -/
 /-!

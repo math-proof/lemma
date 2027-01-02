@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.IntegralSquareTorusComplementPotential
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundaryOpenPathPotential
 public import Def.StatisticalMechanics.Code.FrontierD.IntegralSquareTorusComplementPotential
 
@@ -29,12 +30,12 @@ variable {L : Nat} [Fact (2 < L)]
 @[simp] theorem sub_horizontal (C D : IntegralSquareTorusCycle L)
     (p : ZMod L × ZMod L) :
     (C.sub D).horizontal p = C.horizontal p - D.horizontal p :=
-  rfl
+  by rfl
 
 @[simp] theorem sub_vertical (C D : IntegralSquareTorusCycle L)
     (p : ZMod L × ZMod L) :
     (C.sub D).vertical p = C.vertical p - D.vertical p :=
-  rfl
+  by rfl
 
 theorem sub_xFlux (C D : IntegralSquareTorusCycle L) (x : ZMod L) :
     (C.sub D).xFlux x = C.xFlux x - D.xFlux x := by

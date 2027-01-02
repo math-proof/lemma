@@ -2,6 +2,7 @@ import Syntax.Order.Sup
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.Section_5_5.Part5
+import Abbrev.ExtendedReal.ExtendedReal.SetReal
 open Chapter5 hiding Real
 open Chapter5.Real
 

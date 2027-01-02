@@ -1,6 +1,12 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.MultipleZeta.HZeroBasis.Part3
+import Theorem.NumberTheory.MultipleZeta.WordAlgebra.Part2
+import Theorem.Nat.MultipleZeta.WordAlgebra
+import Mathlib.Algebra.FreeAlgebra
+import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Combinatorics.Enumerative.Composition
+import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+import Def.WordAlgebraWanted.USimeq_0021A5SpanRatRangeFun_00005FZMonomialVal
 open MetaMathlibExt.MultipleZeta
 open MathlibExt.NumberTheory.MultipleZeta.WordAlgebraWanted
 

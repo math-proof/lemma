@@ -15,7 +15,7 @@ If $Assigner wants to edit files beyond his scoped folder, how does he determine
   - determine the common parent folder (containing AGENTS.md) for multiple AGENTS.md discovered in previous step
 
 ## Inter-session Protocol
-Inter-session communication should forward necessary context to avoid misunderstanding. Check if the session-messaging tool is enabled:
+Inter-session communication should forward necessary context in English to avoid misunderstanding. Check if the session-messaging tool is enabled:
 - √. If Coding agents deliver messages themselves, the programmer is not a courier.
 - ×. If Coding agents can't deliver messages themselves, either
   - spawn sub coding agents who will take charge of the target folder and abide by its AGENTS.md within it, or

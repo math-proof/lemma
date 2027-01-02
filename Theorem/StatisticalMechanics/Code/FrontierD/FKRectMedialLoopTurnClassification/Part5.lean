@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnClassification
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnClassification.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnClassification.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnClassification.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnGeometry
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundary
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialLoopTurnWalk
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnGeometry.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectMedialLoopTurnClassification.Part4
 open Equiv Finset
@@ -123,7 +132,7 @@ theorem fkRectBlackOrbitDirection_nonUturn
       (List.get_mem l k)
     have happly' : l.next l[k.val] (by
         exact List.getElem_mem (l := l) k.isLt) = p l[k.val] := by
-      simpa [l, p, List.get_eq_getElem] using happly
+      simpa [l, p, List.get_eq_getElem] using! happly
     rw [happly'] at hnextList
     have hkv : (k + 1).val = (k.val + 1) % l.length := by
       simp [Fin.val_add, Nat.add_mod]
@@ -221,7 +230,7 @@ theorem fkRectBlackOrbit_periodState_exists_shiftedPoint
   have hadd0' : fkRectBlackDartShiftedPoint R w d =
       fkRectBlackBoundaryPointAfter R pairing d 0 +
         fkRectBlackDeckPointShift R w := by
-    simpa only [fkRectBlackBoundaryPointAfter_zero] using hadd0
+    simpa only [fkRectBlackBoundaryPointAfter_zero] using! hadd0
   have hshift : fkRectBlackDeckPointShift R w = 2 • D := by
     apply add_left_cancel
     exact hadd0'.symm.trans hw'
@@ -340,7 +349,7 @@ theorem fkRectBlackOrbitDirection_ofFn
       (fkRectBlackOrbitList pairing d).map
         (fun e : FKMedialBlackDart T =>
           fkMedialStrandDirection pairing e.1) := by
-  simpa [fkRectBlackOrbitDirection, List.get_eq_getElem] using
+  simpa [fkRectBlackOrbitDirection, List.get_eq_getElem] using!
     (List.ofFn_getElem_eq_map (fkRectBlackOrbitList pairing d)
       (fun e : FKMedialBlackDart T =>
         fkMedialStrandDirection pairing e.1))

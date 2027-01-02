@@ -18,7 +18,7 @@ open scoped PointwiseConvergenceCLM
 open Topology
 
 
-public section
+@[expose] public section
 
 /-
 Authors: Adam Kiezun, Muse Spark 1.3, @toskua, Avocado

@@ -4,7 +4,24 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-public import Def.Analysis.ODE.LinearSystemFundamentalMatrix.Part3
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.LinearAlgebra.Matrix.Bilinear
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.Order.ProjIcc
+public import Structure.Analysis.ODE.MaximalSolution
+public import Theorem.Set.Any_And_EqOnAndAll_HasDerivAt.of.EqOn_Inter.All_HasDerivAt.All_HasDerivAt.IsOpen.IsOpen
+public import Theorem.Analysis.ODE.LinearSystemFundamentalMatrix.Part2
+public import Def.LinearSystemFundamentalMatrixWanted.Real.Matrix_Fin_Real.Matrix_Fin_Real
 public import Theorem.Real.ODE.LinearSystemFundamentalMatrix
 open MeasureTheory
 open MathlibExt.Analysis.ODE.LinearSystemFundamentalMatrixWanted

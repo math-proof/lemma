@@ -1,6 +1,10 @@
 module
 public import Mathlib
-public import Abbrev.Analysis.Section_6_1.Part17
+public import Theorem.Analysis.Section_5_1.Part9
+public import Theorem.Analysis.Section_5_3.Part12
+public import Theorem.Analysis.Section_5_epilogue.Part5
+public import Theorem.Analysis.Section_6_1.Part24
+public import Abbrev.Sequence.Prop.FunctionNatRat.FunctionNatRat
 public import Mathlib.Data.Nat.Nth
 public import Theorem.Analysis.Section_9_6
 public import Theorem.Analysis.Section_9_9

@@ -23,7 +23,7 @@ private lemma main
   (A : ℝ ^ (n × n))
   (V : ℝ ^ (n × d_z)) :
 -- imply
-  ((A : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z)) ≈
+  ((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).tril.triu (-l)) * ∞).softmax * (V : ℝ* ^ (n × d_z)) ≈
     ↑([i < n] (A[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].softmax ᵥ* V[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]) : ℝ ^ (n × d_z)) := by
 -- proof
   rw [← BandPart.eq.TriuTril_Neg (𝟙[n, n] : ℝ* ^ (n × n))]
@@ -40,4 +40,4 @@ private lemma main
 
 
 -- created on 2026-12-06
--- updated on 2026-12-26
+-- updated on 2027-01-02

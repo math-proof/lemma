@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part11
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthBoundaryWinding.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexAllWidthStripOrbits.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointVertex.Part14
 public import Def.StatisticalMechanics.Code.Universality.HexAllWidthBoundaryWinding.Part3
@@ -24,11 +28,11 @@ noncomputable section
 
 @[simp] theorem hexAWLowerSlantWitness_heading (L : ℕ) :
     hexAWHeading (hexAWLowerSlantWitness L).vtx.1
-      (hexAWLowerSlantWitness L).edge = 0 := rfl
+      (hexAWLowerSlantWitness L).edge = 0 := by rfl
 
 @[simp] theorem hexAWUpperSlantWitness_heading (L : ℕ) :
     hexAWHeading (hexAWUpperSlantWitness L).vtx.1
-      (hexAWUpperSlantWitness L).edge = 2 := rfl
+      (hexAWUpperSlantWitness L).edge = 2 := by rfl
 
 theorem hexAWLowerSlantWitness_mem_boundary (L : ℕ) :
     hexAWLowerSlantWitness L ∈ hexAWBoundaryIncidences 2 L := by

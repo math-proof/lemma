@@ -6,7 +6,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import Def.Analysis.NormedSpace.GrothendieckInequality.Part5
+public import Theorem.Analysis.NormedSpace.GrothendieckInequality.Part4
+public import Def.GrothendieckInequalityWanted.EuclideanSpaceRealFunctionFin_Bool.EuclideanSpaceRealFin
 open scoped InnerProductSpace
 
 

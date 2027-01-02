@@ -26,7 +26,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-noncomputable def lpReplicaBalancedSelectorOfComponentExchange
+@[expose] noncomputable def lpReplicaBalancedSelectorOfComponentExchange
     (G : SimpleGraph V) (sites : I -> V)
     (B : Finset (LPReplicaCurrentVertex V))
     (q m : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat)

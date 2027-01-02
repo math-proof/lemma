@@ -51,6 +51,7 @@ noncomputable def zfk_shiftRightHomInv (N : ℕ)
     rw [openSubgraphInduce_adj, openSubgraph_adj] at hxy ⊢
     apply (cti_isOpenEdge_translate (![1, 0] : Site 2) omega
       ((x : Site 2) - ![1, 0]) ((y : Site 2) - ![1, 0])).mpr
-    simpa only [sub_add_cancel] using hxy
+    rw [sub_add_cancel, sub_add_cancel]
+    exact hxy
 
 end StatMech.TwoDim

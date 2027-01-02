@@ -37,7 +37,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import Def.Analysis.Complex.KoebeQuarter.Part2
+public import Theorem.Analysis.Complex.KoebeQuarter.Part2
+public import Def.Complex.FunctionComplexS.Real
 
 /-!
 # Koebe one-quarter theorem

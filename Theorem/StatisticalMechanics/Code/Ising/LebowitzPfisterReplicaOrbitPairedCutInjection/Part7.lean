@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPairedCutInjection.Part6
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part8
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitPairedCutHallExact
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitExactTagProjection
@@ -46,8 +47,7 @@ theorem lpReplicaOrbitCanonicalPenultimateSlot_ne_lastSlot
   have hsub : E a = E b := by
     apply Subtype.ext
     change (E a).1 = (E b).1
-    simpa only [a, b, lpReplicaOrbitCanonicalPenultimateSlot,
-      lpReplicaOrbitCanonicalLastSlot] using h
+    exact h
   have hfin : a = b := E.injective hsub
   have hval := congrArg (fun z => z.val) hfin
   dsimp only [a, b] at hval

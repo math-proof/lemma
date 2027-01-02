@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredBoundaryRay
 public import Theorem.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredBoundaryPhase
 public import Def.StatisticalMechanics.Code.Universality.IsingFermionicSquareWiredBoundaryRay
 

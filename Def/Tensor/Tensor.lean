@@ -96,3 +96,27 @@ def NDArray.sigmoid [Exp α] (x : NDArray α s) : NDArray α s :=
 /-- Apply [sigmoid](https://docs.pytorch.org/docs/stable/generated/torch.sigmoid.html) at each Torch tensor coordinate. -/
 def Torch.Tensor.sigmoid {α : Type _} {s : List ℕ} [Exp α] (x : Torch.Tensor α s) : Torch.Tensor α s :=
   x.map fun a => 1 / (1 + Exp.exp (-a))
+
+/-- [Matrix inverse](https://docs.pytorch.org/docs/stable/generated/torch.linalg.inv.html) in row-major order.
+As in Mathlib, a nonunit determinant gives zero. Use `X⁻¹` for elementwise inversion. -/
+noncomputable def Tensor.inv [CommRing α] (X : Tensor α [n, n]) : Tensor α [n, n] :=
+  let e := [n, n].equivFin
+  let A : Matrix (Fin n) (Fin n) α := fun i j => X.data.get (e (i, j, .unit))
+  let B := A⁻¹
+  ⟨List.Vector.ofFn fun k => let (i, j, _) := e.symm k; B i j⟩
+
+/-- [Matrix inverse](https://docs.pytorch.org/docs/stable/generated/torch.linalg.inv.html) for a flat array.
+A nonunit determinant gives zero. -/
+noncomputable def NDArray.inv [CommRing α] (X : NDArray α [n, n]) : NDArray α [n, n] :=
+  let e := [n, n].equivFin
+  let A : Matrix (Fin n) (Fin n) α := fun i j => X.data (e (i, j, .unit))
+  let B := A⁻¹
+  ⟨fun k => let (i, j, _) := e.symm k; B i j⟩
+
+/-- [Matrix inverse](https://docs.pytorch.org/docs/stable/generated/torch.linalg.inv.html) in Torch coordinates.
+A nonunit determinant gives zero. -/
+noncomputable def Torch.Tensor.inv {α : Type _} {n : ℕ} [CommRing α]
+  (X : Torch.Tensor α [n, n]) : Torch.Tensor α [n, n] :=
+  let A : Matrix (Fin n) (Fin n) α := fun i j => X.data (i, j, .unit)
+  let B := A⁻¹
+  ⟨fun (i, j, _) => B i j⟩

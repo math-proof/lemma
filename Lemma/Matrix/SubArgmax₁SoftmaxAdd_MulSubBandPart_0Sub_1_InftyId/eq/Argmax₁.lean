@@ -49,7 +49,7 @@ private lemma main
     (Matrix.vstack
         ([i < n - u ⊓ n] ((A : ℝ* ^ (n × n))[(i : ℕ), (i : ℕ):(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
         ([i < u ⊓ n] (((A : ℝ* ^ (n × n))[(i + n - u ⊓ n : ℕ), (i + n - u ⊓ n : ℕ):(n : ℕ)] : Fin (u ⊓ n - i) → ℝ*) ++ -∞ * (1 : Fin i → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ (n × u ⊓ n)) - (([i < n] (A[i, i:n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  ((((A : ℝ* ^ (n × n)) + (((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
+  ((((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
     (z.argmax₁ : Fin n → ℤ) := by
 -- proof
   intro hn hu h0 h1 h2 h3 _ z
@@ -88,7 +88,7 @@ private lemma tf
     (Matrix.vstack
         ([i < n - u ⊓ n + 1] ((A : ℝ* ^ (n × n))[(i : ℕ), (i : ℕ):(i + u ⊓ n : ℕ)] : Fin (u ⊓ n) → ℝ*))
         ([i < u ⊓ n - 1] (((A : ℝ* ^ (n × n))[(i + n - u ⊓ n + 1 : ℕ), (i + n - u ⊓ n + 1 : ℕ):(n : ℕ)] : Fin (u ⊓ n - i - 1) → ℝ*) ++ -∞ * (1 : Fin (i + 1) → ℝ*) : Fin (u ⊓ n) → ℝ*)) : ℝ* ^ (n × u ⊓ n)) - (([i < n] (A[i, i:n ⊓ (i + u)].exp.sum.log : ℝ*) : Fin n → ℝ*) : Fin 1 → Fin n → ℝ*)ᵀ
-  ((((A : ℝ* ^ (n × n)) + (((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
+  ((((A : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)).tril (u - 1 : ℕ)).triu) * ∞).softmax.argmax₁ : Fin n → ℤ) - (id : Fin n → _)) =
     (z.argmax₁ : Fin n → ℤ) := by
 -- proof
   intro hn hu h0 h1 h2 h3 _ z
@@ -104,4 +104,4 @@ private lemma tf
 
 
 -- created on 2022-01-03
--- updated on 2026-12-26
+-- updated on 2027-01-02

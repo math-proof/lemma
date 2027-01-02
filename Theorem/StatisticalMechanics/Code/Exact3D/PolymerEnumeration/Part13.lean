@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part15
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17
 public import Def.StatisticalMechanics.Code.Exact3D.Intervals.Part12
 public import Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part15
@@ -28,46 +29,46 @@ namespace BoundedPolymerCase
     (c : LocalPolymerCoordinate d)
     (ε : PolymerSupport.CoordinateReflection d) :
     (reflectLocalCoordinate c ε).support = c.support.reflectCoordinates ε :=
-  rfl
+  by rfl
 
 @[simp] theorem reflectLocalCoordinate_degree {d : ℕ}
     (c : LocalPolymerCoordinate d)
     (ε : PolymerSupport.CoordinateReflection d) :
     (reflectLocalCoordinate c ε).degree = c.degree :=
-  rfl
+  by rfl
 
 @[simp] theorem reflectLocalCoordinate_range {d : ℕ}
     (c : LocalPolymerCoordinate d)
     (ε : PolymerSupport.CoordinateReflection d) :
     (reflectLocalCoordinate c ε).range = c.range :=
-  rfl
+  by rfl
 
 @[simp] theorem reflectLocalCoordinate_symmetry {d : ℕ}
     (c : LocalPolymerCoordinate d)
     (ε : PolymerSupport.CoordinateReflection d) :
     (reflectLocalCoordinate c ε).symmetry = c.symmetry :=
-  rfl
+  by rfl
 
 @[simp] theorem reflectLocalCoordinate_translationQuotiented {d : ℕ}
     (c : LocalPolymerCoordinate d)
     (ε : PolymerSupport.CoordinateReflection d) :
     (reflectLocalCoordinate c ε).symmetry.translationQuotiented =
       c.symmetry.translationQuotiented :=
-  rfl
+  by rfl
 
 @[simp] theorem reflectLocalCoordinate_cubicQuotiented {d : ℕ}
     (c : LocalPolymerCoordinate d)
     (ε : PolymerSupport.CoordinateReflection d) :
     (reflectLocalCoordinate c ε).symmetry.cubicQuotiented =
       c.symmetry.cubicQuotiented :=
-  rfl
+  by rfl
 
 @[simp] theorem reflectLocalCoordinate_spinFlipEven {d : ℕ}
     (c : LocalPolymerCoordinate d)
     (ε : PolymerSupport.CoordinateReflection d) :
     (reflectLocalCoordinate c ε).symmetry.spinFlipEven =
       c.symmetry.spinFlipEven :=
-  rfl
+  by rfl
 
 @[simp] theorem reflectLocalCoordinate_false {d : ℕ}
     (c : LocalPolymerCoordinate d) :

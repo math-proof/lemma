@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusConcreteRibbon.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusRibbonClassification
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectMedialClosedCycles.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusConcreteRibbon.Part2

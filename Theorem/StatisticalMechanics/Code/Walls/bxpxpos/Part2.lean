@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.bxpxpos
+import all Def.StatisticalMechanics.Code.Walls.bmfmergefree
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bmfmergefree.Part2
 public import Theorem.StatisticalMechanics.Code.Percolation.AvoidingAttachment.Part3

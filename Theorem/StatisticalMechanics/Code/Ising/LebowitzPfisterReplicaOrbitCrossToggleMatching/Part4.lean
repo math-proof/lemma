@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterMatchingCutCurrent
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaCurrentGraph.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part3
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part4
+import all Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedSourceTrace.Part2
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitFourColorSlots.Part21
 public import Theorem.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitBalancedMatching.Part6
 public import Def.StatisticalMechanics.Code.Ising.LebowitzPfisterReplicaOrbitCrossToggleMatching.Part4
@@ -39,13 +44,9 @@ theorem lpReplicaOffdiagDecoratedSourceRowMask_injOn_crossTraceFiber
   let sz := lpReplicaOffdiagDecoratedSourceSlotState G sites i j q z
   let sw := lpReplicaOffdiagDecoratedSourceSlotState G sites i j q w
   have htracez : lpReplicaOrbitFourColorSlotCrossNormalize G sites q sz = u := by
-    simpa only [lpReplicaOffdiagDecoratedSourceCrossTraceFiber,
-      Finset.mem_filter, Finset.mem_univ, true_and,
-      lpReplicaOffdiagDecoratedSourceCrossTrace] using hz
+    exact (Finset.mem_filter.mp hz).2
   have htracew : lpReplicaOrbitFourColorSlotCrossNormalize G sites q sw = u := by
-    simpa only [lpReplicaOffdiagDecoratedSourceCrossTraceFiber,
-      Finset.mem_filter, Finset.mem_univ, true_and,
-      lpReplicaOffdiagDecoratedSourceCrossTrace] using hw
+    exact (Finset.mem_filter.mp hw).2
   change lpReplicaOrbitFourColorSlotRowMask G sites q sz =
     lpReplicaOrbitFourColorSlotRowMask G sites q sw at hmask
   calc

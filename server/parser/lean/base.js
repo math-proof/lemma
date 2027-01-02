@@ -164,6 +164,7 @@ export class Lean extends IndentedNode {
         const walk = (n) => {
             if (!n || typeof n !== 'object') return;
             if (typeof n.line === 'number' && n.line > max) max = n.line;
+            if (n.closingLine > max) max = n.closingLine;
             const args = n.args;
             if (!args) return;
             for (let i = 0; i < args.length; i++) walk(args[i]);
@@ -180,6 +181,7 @@ export class Lean extends IndentedNode {
             if (!(node instanceof Lean) || visited.has(node)) return;
             visited.add(node);
             if (node.kwargs.line >= at && node.kwargs.line <= through) node.kwargs.line += count;
+            if (node.closingLine >= at && node.closingLine <= through) node.closingLine += count;
             if (node._birthLine >= at && node._birthLine <= through) node._birthLine += count;
             if (typeof node.localLine === 'number' && node.localLine >= at && node.localLine <= through)
                 node.localLine += count;
@@ -1021,6 +1023,13 @@ export class Lean extends IndentedNode {
     parse(token, self) {
         const tokens = self.tokens;
         const count = tokens.length;
+        // A field name such as s.partial is an identifier even when the
+        // spelling would introduce a declaration or tactic on its own.
+        if (this instanceof L.LeanCaret && this.parent instanceof L.LeanProperty &&
+            this.parent.rhs === this && /^[A-Za-z_]/.test(token)) {
+            while (isIdentContinueToken(tokens[self.start_idx + 1] ?? '')) token += tokens[++self.start_idx];
+            return this.parent.insert_word(this, token);
+        }
         if (this.findOpenAttributeList()) {
             if (token === '`') {
                 let end = self.start_idx + 1;
@@ -1353,8 +1362,15 @@ export class Lean extends IndentedNode {
                 return this.parent.push_right('LeanParenthesis');
             case '[':
                 return this.parent.insert_left(this, 'LeanBracket', self.start_idx ? tokens[self.start_idx - 1] : '');
-            case ']':
-                return this.parent.push_right('LeanBracket');
+            case ']': {
+                const node = this.parent.push_right('LeanBracket');
+                if (node instanceof L.LeanNot && node.isBracketNotation) {
+                    const bracket = node.arg instanceof L.LeanBracket ? node.arg : node.arg.arg;
+                    bracket.closingLine = Lean.currentLine;
+                    bracket.trailingSpace ??= L.LeanBracket.withLeadingSpace(self).slice(0, -1);
+                }
+                return node;
+            }
             case '{':
                 return this.parent.insert_left(this, 'LeanBrace');
             case '⦃':
@@ -1619,10 +1635,9 @@ export class Lean extends IndentedNode {
                     // GetElem (`{{K}\ {!}}_{ψ, φ}`). A space before `[` (`n ! [i]`) stays factorial.
                     const n1 = tokens[self.start_idx + 1];
                     const n2 = tokens[self.start_idx + 2];
-                    const bangs = n1 === '[' ? 1 : n1 === '!' && n2 === '[' ? 2 : 0;
-                    if (bangs) {
-                        self.start_idx += bangs; // land on `[`; the parse loop steps into the list
-                        return this.openBangBracket(bangs);
+                    if (n1 === '[' || n2 === '[' && (n1 === '!' || /^[₀-₉]$/u.test(n1))) {
+                        self.start_idx += n1 === '[' ? 1 : 2;
+                        return this.openBangBracket(n1 === '[' ? '' : n1, self);
                     }
                 }
                 if (this instanceof L.LeanCaret) return this.parent.insert_unary(this, 'LeanNot');
@@ -1647,7 +1662,7 @@ export class Lean extends IndentedNode {
                         return sep;
                     }
                 }
-                return leanInsertComma(this);
+                return L.LeanBracket.afterSeparator(leanInsertComma(this), self);
             }
             case ':':
                 if (tokens[self.start_idx + 1] === '=') {
@@ -1681,7 +1696,7 @@ export class Lean extends IndentedNode {
                     return hole;
                 }
             case ';':
-                return this.parent.insert_semicolon(this);
+                return L.LeanBracket.afterSeparator(this.parent.insert_semicolon(this), self);
             case '-':
                 if (tokens[self.start_idx + 1] === '-') {
                     self.start_idx++;
@@ -2684,14 +2699,17 @@ export class Lean extends IndentedNode {
      * `![…]` / `!![…]` — open a bang-bracket list on `this`.
      * A caret is the list body; any other node is juxtaposed (`K ![ψ, φ]`).
      * Caller has already consumed the bangs so `start_idx` points at `[`.
-     * @param {1 | 2} bangs
+     * @param {string} modifier optional second ! or subscript
      */
-    openBangBracket(bangs) {
+    openBangBracket(modifier, self) {
         const {indent, level} = this;
         const parent = this.parent;
         const caret = this instanceof L.LeanCaret ? this : new L.LeanCaret(indent, level);
-        const vec = new L.LeanVecNotation(caret, indent, level);
-        vec.bangs = bangs;
+        const bracket = new L.LeanBracket(caret, indent, level);
+        let vec = new L.LeanNot(bracket, indent, level);
+        if (modifier === '!') vec = new L.LeanNot(vec, indent, level);
+        else if (modifier) vec.subscript = modifier;
+        bracket.leadingSpace = L.LeanBracket.takeSpace(self);
         if (this instanceof L.LeanCaret) {
             parent.replace(this, vec);
         } else if (parent instanceof L.LeanArgsSpaceSeparated) {
@@ -2749,6 +2767,7 @@ export class Lean extends IndentedNode {
                         this instanceof L.LeanGet ||
                         this instanceof L.LeanGetElemQue ||
                         this instanceof L.LeanGetElemQuote ||
+                        this instanceof L.LeanNot && this.isBracketNotation ||
                         this instanceof L.LeanUnaryArithmeticPost ||
                         this instanceof L.LeanBracket ||
                         this instanceof L.LeanDoubleAngleQuotation ||
@@ -2767,6 +2786,7 @@ export class Lean extends IndentedNode {
                         this instanceof L.LeanGetElemQue ||
                         this instanceof L.LeanGetElemQuote ||
                         this instanceof L.LeanGetWhiteSquareBracket ||
+                        this instanceof L.LeanNot && this.isBracketNotation ||
                         this instanceof L.LeanUnaryArithmeticPost ||
                         this instanceof L.LeanBracket ||
                         this instanceof L.LeanWhiteSquareBracket ||

@@ -1,4 +1,11 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.FiniteIsingFKBridge
+import all Def.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge
+import all Def.StatisticalMechanics.Code.FK.EdwardsSokal.Part7
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part5
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part3
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part2
+import all Def.StatisticalMechanics.Code.FK.TwoPoint
 public import Theorem.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge.Part5
 public import Theorem.StatisticalMechanics.Code.FK.EsCorrelations.Part4
 public import Theorem.StatisticalMechanics.Code.FK.ThetaZeroBelowPc
@@ -88,7 +95,7 @@ theorem finiteIsingTwoPoint_boxGraph_eq_freeFiniteMeasure_boxConnEvent_q2
     simp [IsingFK.pOfBeta]
   simp_rw [hprob]
   rw [hesFirst, esTwoPoint_eq_connProb]
-  simpa [connProb, Connected, connEvent] using
+  simpa [connProb, Connected, connEvent] using!
     (twoPointFun_eq_sum_filter
       (boxGraph d N) (IsingFK.pOfBeta β) (2 : ℝ) x y).symm
 

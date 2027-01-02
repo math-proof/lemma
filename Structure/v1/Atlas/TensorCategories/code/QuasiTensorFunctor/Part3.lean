@@ -26,7 +26,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
-public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part4
+public import Abbrev.TensorCategories.Prop
 public section
 
 set_option maxHeartbeats 800000

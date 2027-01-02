@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexVertexBijection
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointWalk.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.HexCyclicVertexPartition.Part9
 public import Theorem.StatisticalMechanics.Code.Universality.HexReturnUniqueness.Part3
@@ -34,13 +35,13 @@ theorem endpointCombinedSummand_at_label
         endpointParafSummand region a h0 (labelMid v du j)
           (5 / 8) hexChi ts := by
   fin_cases j
-  · simpa [labelMid] using endpointCombinedSummand_at_p
+  · exact endpointCombinedSummand_at_p
       (region := region) (a := a) (h0 := h0) (v := v) (du := du)
       hdu hend
-  · simpa [labelMid] using endpointCombinedSummand_at_q
+  · exact endpointCombinedSummand_at_q
       (region := region) (a := a) (h0 := h0) (v := v) (du := du)
       hdu hend
-  · simpa [labelMid] using endpointCombinedSummand_at_r
+  · exact endpointCombinedSummand_at_r
       (region := region) (a := a) (h0 := h0) (v := v) (du := du)
       hdu hend
 

@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part2
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part3
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part4
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part6
+import all Def.StatisticalMechanics.Code.Universality.CrossingTranslationInvariance.Part3
 public import Def.StatisticalMechanics.Code.TwoDim.ZhangBKData.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.FrameChangeIso.Part8
 public import Theorem.StatisticalMechanics.Code.Universality.CrossingReflection.Part4
@@ -62,6 +67,7 @@ theorem zfk_connectedWithin_translate_iff
     exact h.map (cti_inducedHom a b c d t omega)
   · intro h
     have hm := h.map (cti_inducedHomInv a b c d t omega)
+    unfold ConnectedWithin
     convert hm using 1 <;> apply Subtype.ext <;> simp [cti_inducedHomInv]
 
 

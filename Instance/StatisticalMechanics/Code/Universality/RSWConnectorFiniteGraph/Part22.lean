@@ -8,7 +8,8 @@ public import Theorem.StatisticalMechanics.Code.FK.OffCentreDomination.Part13
 public import Theorem.StatisticalMechanics.Code.FK.WeightedParameterMonotoneClosed
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKBoundarySingleMerge
 public import Theorem.StatisticalMechanics.Code.Lattice.PeierlsHoleFreeBoundary.Part4
-public import Abbrev.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part4
+public import Instance.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part21
+public import Abbrev.Universality.Type.RlcLeftDiagonalPath.RlcRightDiagonalPath
 open Finset SimpleGraph Set
 
 

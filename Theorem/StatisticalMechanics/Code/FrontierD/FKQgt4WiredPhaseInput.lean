@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Lattice.Clusters
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4WiredPhaseInput
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4DiscontinuityAssembly.Part3
 public import Theorem.StatisticalMechanics.Code.FK.InfiniteFiniteEnergy.Part2
 public import Theorem.StatisticalMechanics.Code.FK.FreePercolationFull
@@ -51,7 +54,7 @@ theorem cluster_origin_eq_singleton_of_mem_originIsolatedCylinder
     · intro hy
       have hopen : (hypercubicLattice d).Adj (origin d) y ∧
           omega s(origin d, y) = true := by
-        simpa only [Set.mem_empty_iff_false, iff_false] using hy
+        exact hy
       have hedge : s(origin d, y) ∈ originIncidentEdges d := by
         rw [originIncidentEdges, Finset.mem_image]
         exact ⟨y, (SimpleGraph.mem_neighborFinset _ _ _).2 hopen.1, rfl⟩

@@ -8,6 +8,7 @@ import Lemma.Tensor.ResizeCast.as.Resize.of.Eq
 import Lemma.Tensor.SEqTS.of.SEq
 import Lemma.Tensor.TCast.as.T.of.Eq
 import Lemma.Tensor.TUnsqueeze.eq.Unsqueeze
+import Def.Tensor.Tensor_Set.Nat.FinLength
 open Bool Nat Tensor Vector
 
 

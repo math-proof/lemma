@@ -1,6 +1,11 @@
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Fin.Eq.Eq_Val
-import Def.Data.Tensor.Select
+import Def.Tensor.Tensor.Function
+import Def.Tensor.Tensor.Tensor.Function_Function
+import Def.FunctionFin_Tensor.Tensor_Cons
+import Def.ListNat.ListNat.ListNat
+import Def.Data.Vector.Basic.Part2
+import Def.Tensor.Tensor_EraseIdx.FinGet.FinLength
 import Def.Tensor.Nat
 import Def.Logic.SEq
 import Instance.HEqual.Tensor.Tensor

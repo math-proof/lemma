@@ -1,3 +1,4 @@
+import Instance.Coe.Type.FunctionFin1
 import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 import Lemma.Random.IsHiddenMarkovPrPi.IsDiscreteHMMPi
 import Syntax.Order.Max
@@ -18,7 +19,7 @@ import Lemma.Random.IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHidde
 import Instance.GetElem.FunctionNat.Nat.Type.Fun_True
 import Theorem.GetElem.EqGet.Nat.FunctionNat
 open Fin Finset MeasureTheory Measure Random IsDiscreteHMM Fun
-open scoped ENNReal.ToRealCoe Matrix
+open scoped ENNReal.ToRealCoe Matrix FinSingleton
 set_option maxHeartbeats 800000
 
 
@@ -36,7 +37,6 @@ private lemma main
   {G : Y → Y → ℝ}
 -- given
   (h₀ : IsDiscreteHMM π x y)
-  (h_py : ∀ i : ℕ, SinglePSpace π y[i])
   (h_pyy : ∀ i j : ℕ, SinglePSpace π (y[i], y[j]))
   (h₁ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y), (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) : ℝ) > 0)
   (h₂ : ∀ (t : ℕ) («\sf{y}» : ℕ → Y), s t «\sf{y}»[:(t + 1 : ℕ)] = (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) : ℝ).log)
@@ -45,17 +45,17 @@ private lemma main
     G «\sf{y}»[i + 1] «\sf{y}»[i] = (ℙ[π](y[i + 1] = «\sf{y}»[i + 1] | y[i] = «\sf{y}»[i]) : ℝ).log) :
 -- imply
   let x' (t : ℕ) (yₜ : Y) : ℝ :=
-    max[«\sf{y}» : Fin t → Y] s t («\sf{y}» ++ ![yₜ])
+    max[«\sf{y}» : Fin t → Y] s t («\sf{y}» ++ (yₜ : Fin 1 → Y))
   (∀ t, x'[t + 1] = e[t + 1] + (G + x'[t])ᵀ.max) ∧
     max[«\sf{y}» : Fin n → Y] (ℙ[π](x[:n] = «\sf{x}»[:n] ∧ y[:n] = «\sf{y}») : ℝ) =
       x'[n - 1].max.exp := by
 -- proof
   intro x'
-  have h₅ : ∀ (t : ℕ) (yₜ : Y), x'[t] yₜ = max[«\sf{y}» : Fin t → Y] s t («\sf{y}» ++ ![yₜ]) :=
+  have h₅ : ∀ (t : ℕ) (yₜ : Y), x'[t] yₜ = max[«\sf{y}» : Fin t → Y] s t («\sf{y}» ++ (yₜ : Fin 1 → Y)) :=
     fun _ _ => rfl
   have hX : (ReferenceMeasure.measure : Measure X) = Measure.count := CountableMeasure.measure_eq_count
   have hY : (ReferenceMeasure.measure : Measure Y) = Measure.count := CountableMeasure.measure_eq_count
-  have := h_py
+  have : ∀ i : ℕ, SinglePSpace π y[i] := fun i => SinglePSpace.of.SinglePSpace.fst (h_pyy i i)
   have := h_pyy
   have : ∀ k : ℕ, SinglePSpace π (x[:k], y[:k]) := fun k => inferInstance
   have hQ : ∀ (ys : ℕ → Y) (k : ℕ), (ℙ[π](x[:(k : ℤ)] = «\sf{x}»[:(k : ℤ)] ∧ y[:(k : ℤ)] = ys[:(k : ℤ)]) : ℝ₊) =
@@ -103,11 +103,11 @@ private lemma main
   have h₁ : ∀ (t : ℕ) (ys : ℕ → Y), P[t] ys > 0 := fun t ys => by rw [hPdef]; exact h₁ t ys
   have h₀ : IsHiddenMarkovFac π x y («\sf{x}») P := IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi (IsHiddenMarkovPrPi.IsDiscreteHMMPi h₀) hPdef
   have hs : ∀ (t : ℕ) (ys : Fin t → Y) (b : Y),
-      s t (ys ++ ![b]) = (P[t] (fun i => if h : i < t then ys ⟨i, h⟩ else b)).log := by
+      s t (ys ++ (b : Fin 1 → Y)) = (P[t] (fun i => if h : i < t then ys ⟨i, h⟩ else b)).log := by
     intro t ys b
     have hp : ((fun i : ℕ => if h : i < t then ys ⟨i, h⟩ else b)[:(t + 1 : ℕ)] : Fin (t + 1) → Y) =
-        ys ++ ![b] := by
-      refine Eq.trans ?_ (Fin.append_right_eq_snoc ys ![b]).symm
+        ys ++ (b : Fin 1 → Y) := by
+      refine Eq.trans ?_ (Fin.append_right_eq_snoc ys (b : Fin 1 → Y)).symm
       funext i
       change (if h : i.val < t then ys ⟨i.val, h⟩ else b) = Fin.snoc (α := fun _ => Y) ys b i
       refine Fin.lastCases ?_ (fun j => ?_) i
@@ -123,9 +123,9 @@ private lemma main
     simpa using h₄ i (fun k => if k = i + 1 then yₜ else b)
   have hTt := hT
   have hGt := hG
-  have hstep : ∀ (t : ℕ) yₜ b (ys0 : Fin t → Y),
-      s (t + 1) (Fin.snoc (α := fun _ => Y) ys0 b ++ ![yₜ]) =
-        s t (ys0 ++ ![b]) + G yₜ b + e[t + 1] yₜ := by
+  have hstep : ∀ (t : ℕ) (yₜ b : Y) (ys0 : Fin t → Y),
+      s (t + 1) (Fin.snoc (α := fun _ => Y) ys0 b ++ (yₜ : Fin 1 → Y)) =
+        s t (ys0 ++ (b : Fin 1 → Y)) + G yₜ b + e[t + 1] yₜ := by
     intro t yₜ b ys0
     simp only [GetElem.nat_apply] at hTt hGt he hE hs h₁ ⊢
     rw [hs, hs, (h₀ _).2 t, hpre t _ _ fun i hi => IteSnoc.eq.Ite.of.Le hi ys0 b yₜ]
@@ -168,4 +168,4 @@ private lemma main
 
 
 -- created on 2020-12-20
--- updated on 2027-01-01
+-- updated on 2027-01-02

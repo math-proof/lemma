@@ -1,7 +1,24 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
-import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib.CategoryTheory.Monoidal.Functor
+public import Mathlib.CategoryTheory.Abelian.Basic
+public import Mathlib.CategoryTheory.Functor.EpiMono
+public import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import Mathlib.CategoryTheory.Linear.Basic
+public import Mathlib.CategoryTheory.Monoidal.Preadditive
+public import Mathlib.CategoryTheory.Monoidal.Linear
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
+public import Mathlib.CategoryTheory.Linear.FunctorCategory
+public import Structure.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part3
+public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 open CategoryTheory Category MonoidalCategory
 
 
@@ -18,10 +35,10 @@ private lemma main
 -- imply
   Nonempty (F₁.F ≅ F₂.F) := by
 -- proof
-  -- out of reach: uniqueness of quasi-fibre functors (EGNO Prop. 1.34.7) has no proof here; the `Theorem/` twin only calls the nonexistent `TensorCategories.prop_1_34_7`
+  -- Atlas leaves exact_faithful_functor_unique_on_finite_abelian_monoidal unproved.
   revert h
   sorry
 
 
 -- created on 2026-10-23
--- updated on 2027-01-01
+-- updated on 2027-01-02

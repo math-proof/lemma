@@ -22,7 +22,7 @@ variable {I W : Type*} [Fintype I] [DecidableEq I]
   [Fintype W] [DecidableEq W]
 
 
-noncomputable def canonicalStableRawReferenceSourceLeftToken
+@[expose] noncomputable def canonicalStableRawReferenceSourceLeftToken
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
     (hloop : ∀ i ∈ m, ¬ (ends i).IsDiag)
     (hjk : j ≠ k) (hkl : k ≠ l) (hk0 : k ≠ zero)

@@ -13,7 +13,8 @@ public import Def.Tensor.Tensor.Tensor.Function_Function
 public import Def.FunctionFin_Tensor.Tensor_Cons
 public import Def.Stack.Unexpander
 public import Def.Tensor.Unexpander
-public import Def.Data.Tensor.Inv
+public import Def.ListNat.SimeqSize_FinProd
+public import Structure.Data.Tensor.Defs
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Def.Tensor.Tensor.Int
 @[expose] public section

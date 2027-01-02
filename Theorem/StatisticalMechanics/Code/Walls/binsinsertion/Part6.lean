@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Walls.binsinsertion.Part4
+import all Def.StatisticalMechanics.Code.Walls.binsinsertion.Part5
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.Walls.bcl2close.Part2
 public import Theorem.StatisticalMechanics.Code.Walls.bcorcorridors.Part5

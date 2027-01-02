@@ -1,7 +1,8 @@
 module
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17
 public import Def.StatisticalMechanics.Code.Exact3D.Intervals.Part12
-public import Abbrev.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part2
+public import Structure.StatisticalMechanics.Code.Exact3D.PolymerEnumeration
+public import Abbrev.BoundedPolymerCase.Type.Nat.Nat
 
 
 public section

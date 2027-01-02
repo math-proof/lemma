@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectSquareCoverDartList
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersectionCriterion
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectSquareCoverDartList
 

@@ -15,7 +15,7 @@ private lemma main
 -- given
   (Q K V : ℝ ^ (n × d_z)) :
 -- imply
-  (((Q * Kᵀ : ℝ* ^ (n × n)) + ((𝟙[n, n] : ℝ* ^ (n × n)).tril.triu (-l) - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞).softmax * (V : ℝ* ^ (n × d_z))) ≈
+  (((Q * Kᵀ : ℝ* ^ (n × n)) - ((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).tril.triu (-l)) * ∞).softmax * (V : ℝ* ^ (n × d_z))) ≈
     ↑([i < n] ((Q[i] ᵥ* K[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]ᵀ).softmax ᵥ* V[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]) :
         ℝ ^ (n × d_z)) :=
 -- proof
@@ -23,4 +23,4 @@ private lemma main
 
 
 -- created on 2023-06-18
--- updated on 2026-12-26
+-- updated on 2027-01-02

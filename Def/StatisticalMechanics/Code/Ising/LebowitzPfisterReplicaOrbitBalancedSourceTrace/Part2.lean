@@ -26,7 +26,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V]
   [Fintype I] [DecidableEq I]
 
-def LPReplicaDecoratedSourceCanonicalHalfBranch
+@[expose] def LPReplicaDecoratedSourceCanonicalHalfBranch
     (G : SimpleGraph V) (sites : I -> V) (i j : I)
     (q : (lpReplicaCurrentGraph G sites).edgeFinset -> Nat) :=
   let Si := lpMatchingSeamSource

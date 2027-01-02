@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangBKData.Part2
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangBKData.Part3
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangBKData.Part4
 public import Theorem.StatisticalMechanics.Code.TwoDim.ZhangRotSymmetry.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.binsclosure.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.BXPAllAspect
@@ -210,7 +213,7 @@ theorem zbd_connectedWithin_restrict_fn {omega : ConfigSpace (Sym2 (Site 2))}
   have hpsupp : ∀ z ∈ p.support, z ∈ S := by
     intro z hz
     have hz' : z ∈ (w.map (SimpleGraph.Embedding.induce S).toHom).support := hz
-    simp only [SimpleGraph.Walk.support_map, List.mem_map] at hz'
+    erw [SimpleGraph.Walk.support_map, List.mem_map] at hz'
     obtain ⟨a, _ha, rfl⟩ := hz'
     exact a.2
   obtain ⟨j, hjle, hju, hjbelow⟩ :=

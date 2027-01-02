@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part6
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusDevelopedWinding
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part7
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part8
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusDevelopedWinding.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusNetFull.Part4
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part8
@@ -53,10 +59,10 @@ theorem fkRectVertexSquareClass_representative
         apply Prod.ext
         · dsimp [x, fkRectSquareRepresentativeVertex, p, u]
           rw [hremWidth]
-          exact Int.emod_add_ediv _ _
+          exact Int.emod_add_mul_ediv _ _
         · dsimp [x, fkRectSquareRepresentativeVertex, p, u]
           rw [hremHeight]
-          exact Int.emod_add_ediv _ _
+          exact Int.emod_add_mul_ediv _ _
       have hperiod := fkRectSquareDevelopPoint_add_period R
         ((x.1.val : Int), (x.2.val : Int)) u
       have hdevelop : fkRectVertexSquarePoint R x +

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part35
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part45
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -64,9 +66,6 @@ theorem rlc_openCount_complement {V : Type*} [Fintype V] [DecidableEq V]
       FK.closedCount G omega := by
     unfold FK.openCount FK.closedCount
     congr 1
-    ext e
-    simp only [Finset.mem_filter]
-    cases omega e <;> simp
   rw [hclosed]
   have hsum := FK.openCount_add_closedCount G omega
   omega
@@ -92,7 +91,7 @@ theorem rlc_connector_pfdDualEdgeFactor_eq_randomProduct {n : Int}
         (P.G.edgeFinset.card - (FK.openSub P.G forced).edgeSet.ncard) =
       BeffaraDC.edgeProductCount p P.G.edgeFinset.card
         (FK.openCount P.G (fun e => !(forced e))) := by
-          rw [rlc_openCount_complement,
+          erw [rlc_openCount_complement P.G forced,
             BeffaraDC.pfd_openSub_edge_ncard]
     _ = FK.edgeProduct P.G p (fun e => !(forced e)) :=
       (BeffaraDC.dlt_edgeProduct_eq_count P.G p
@@ -169,7 +168,9 @@ theorem rlc_connectorOuter_edgeProduct {n : Int}
       (rlc_connectorOuterRandomGraph gamma gamma').edgeFinset ∪
         (rlc_connectorOuterSpokeGraph gamma gamma').edgeFinset := by
     ext e
-    simp [rlc_connectorOuterDualGraph, SimpleGraph.mem_edgeFinset]
+    rw [SimpleGraph.mem_edgeFinset, Finset.mem_union, SimpleGraph.mem_edgeFinset,
+      SimpleGraph.mem_edgeFinset, rlc_connectorOuterDualGraph, SimpleGraph.edgeSet_sup]
+    rfl
   unfold FK.edgeProduct
   rw [hEdges,
     Finset.prod_union (rlc_connectorOuterRandom_spoke_disjoint gamma gamma'),

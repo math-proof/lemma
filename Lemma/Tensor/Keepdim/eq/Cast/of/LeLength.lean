@@ -2,7 +2,11 @@ import Def.Tensor.Tensor.Function
 import Def.Tensor.Tensor.Tensor.Function_Function
 import Def.FunctionFin_Tensor.Tensor_Cons
 import Def.ListNat.ListNat.ListNat
-import Def.Data.Tensor.Utils
+import Instance.Data.Tensor.Tensor
+import Lemma.Nat.NotLt.is.Ge
+import Lemma.List.Lt_LengthInsertIdxEraseIdx.GtLength
+import Lemma.List.EqEraseIdx.LeLength
+import Def.Tensor_EraseIdx.Tensor
 import Theorem.Data.Tensor.Functions
 
 

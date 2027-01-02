@@ -1,4 +1,10 @@
 module
+import all Def.StatisticalMechanics.Code.FK.WiredDomChain.Part2
+import all Def.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge
+import all Def.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge.Part3
+import all Def.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part2
+import all Def.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part3
+import all Def.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part4
 public import Theorem.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part17
 public import Theorem.StatisticalMechanics.Code.FK.TwoPointInfinite.Part5
 public import Theorem.StatisticalMechanics.Code.FK.BoxTailLimit

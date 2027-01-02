@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusDevelopedWinding
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusWindingSubgroup.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectTorusDevelopedWinding
 open SimpleGraph

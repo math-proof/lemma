@@ -1,5 +1,4 @@
 module
-import all Abbrev.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part2
 import all Abbrev.StatisticalMechanics.Code.FK.TriHexPeriodicDual
 import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part14
 import all Def.StatisticalMechanics.Code.FK.PeriodicPlanarGraph.Part15

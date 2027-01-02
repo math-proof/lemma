@@ -119,7 +119,7 @@ private lemma main
 -- given
   (h₀ : g ∣ h)
   (h₁ : ∀ n, (Z n : ℝ* ^ (n × d)) ≈
-    (((((((Q[:, :n] : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ ((K[:, _, :n]ᵀ.repeat (1 : Fin 4) (h / g)).reshape [h, p, n] (shape h₀) : ℝ* ^ (h × p × n)) : ℝ* ^ (h × n × n)) + ((((𝟙[n, n] : ℝ* ^ (n × n)).tril - (𝟙[n, n] : ℝ* ^ (n × n))) * ∞ : ℝ* ^ (n × n)) : ℝ* ^ (h × n × n))).softmax ⬝ ((V[:, _, :n].repeat (1 : Fin 4) (h / g)).reshape [h, n, p] (shape h₀) : ℝ* ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ («W^o» : ℝ* ^ (h × p × d))).sum 0 : ℝ* ^ (n × d))) :
+    (((((((Q[:, :n] : ℝ ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ ((K[:, _, :n]ᵀ.repeat (1 : Fin 4) (h / g)).reshape [h, p, n] (shape h₀) : ℝ* ^ (h × p × n)) : ℝ* ^ (h × n × n)) - ((((𝟙[n, n] : ℝ* ^ (n × n)) - (𝟙[n, n] : ℝ* ^ (n × n)).tril) * ∞ : ℝ* ^ (n × n)) : ℝ* ^ (h × n × n))).softmax ⬝ ((V[:, _, :n].repeat (1 : Fin 4) (h / g)).reshape [h, n, p] (shape h₀) : ℝ* ^ (h × n × p)) : ℝ* ^ (h × n × p)) ⬝ («W^o» : ℝ* ^ (h × p × d))).sum 0 : ℝ* ^ (n × d))) :
 -- imply
   (Z (n + 1) : ℝ* ^ (n + 1 × d)) ≈
     (Z n : ℝ* ^ (n × d)).vstack
@@ -136,3 +136,4 @@ private lemma main
 
 
 -- created on 2026-12-31
+-- updated on 2027-01-02

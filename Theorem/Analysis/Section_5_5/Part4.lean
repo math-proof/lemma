@@ -1,7 +1,8 @@
 module
 public import Mathlib
 public import Theorem.Analysis.Section_5_4.Part4
-public import Abbrev.Analysis.Section_5_5.Part3
+public import Theorem.Analysis.Section_5_5.Part3
+public import Abbrev.ExtendedReal.ExtendedReal.SetReal
 
 
 public section

@@ -25,7 +25,7 @@ noncomputable section
 
 variable {L : Nat} [Fact (8 < L)]
 
-def fkRectRefinedRawInteraction (v w : List (ons_Dart L)) : Int :=
+@[expose] def fkRectRefinedRawInteraction (v w : List (ons_Dart L)) : Int :=
   ∑ p : ZMod L × ZMod L,
     ((v.map (fun d => dartHorizontal d p)).sum *
         (w.map (fun d => dartVertical d (p.1, p.2 - 1))).sum -

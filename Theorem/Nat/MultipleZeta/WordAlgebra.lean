@@ -12,7 +12,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [mem_wordSubmonoidHOne_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/WordAlgebra.lean)
 -/
-@[path]
 theorem mem_wordSubmonoidHOne_iff
   {w : FreeMonoid Bool} :
 -- imply
@@ -27,7 +26,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [mem_wordSubmonoidHZero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/WordAlgebra.lean)
 -/
-@[path]
 theorem mem_wordSubmonoidHZero_iff
   {w : FreeMonoid Bool} :
 -- imply
@@ -42,7 +40,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [wordSubmonoidHZero_le_wordSubmonoidHOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/WordAlgebra.lean)
 -/
-@[path]
 theorem wordSubmonoidHZero_le_wordSubmonoidHOne
   :
 -- imply
@@ -62,7 +59,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [hZero_le_hOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/WordAlgebra.lean)
 -/
-@[path]
 theorem hZero_le_hOne
   :
 -- imply
@@ -95,7 +91,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [zWord_mem_hOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/WordAlgebra.lean)
 -/
-@[path]
 theorem zWord_mem_hOne
   {idx : Index} :
 -- imply
@@ -110,7 +105,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [hoffmanBlock_mem_hZero_of_two_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/WordAlgebra.lean)
 -/
-@[path]
 theorem hoffmanBlock_mem_hZero_of_two_le
   {k : PNat}
 -- given
@@ -129,14 +123,13 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [zMonomial_mem_hOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/WordAlgebra.lean)
 -/
-@[path]
 theorem zMonomial_mem_hOne
   {idx : Index} :
 -- imply
   zMonomial idx ∈ hOne := by
 -- proof
   rw [mem_hOne_iff_support_subset]
-  simpa [zMonomial] using zWord_mem_hOne idx
+  simpa [zMonomial] using zWord_mem_hOne
 
 end MetaMathlibExt.MultipleZeta
 
@@ -145,7 +138,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [xWord_not_mem_hOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/WordAlgebra.lean)
 -/
-@[path]
 theorem xWord_not_mem_hOne
   :
 -- imply
@@ -168,7 +160,6 @@ namespace MetaMathlibExt.MultipleZeta
 /--
 [generatorX_not_mem_hOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/WordAlgebra.lean)
 -/
-@[path]
 theorem generatorX_not_mem_hOne
   :
 -- imply
@@ -263,7 +254,8 @@ private theorem mem_hOne_iff_support_subset_eq
   {a : FreeAlgebra ℚ Bool} :
 -- imply
   a ∈ hOne ↔
-    ∀ w ∈ (FreeAlgebra.equivMonoidAlgebraFreeMonoid (R := by
+    ∀ w ∈ (a.equivMonoidAlgebraFreeMonoid (R := ℚ)).coeff.support,
+      w ∈ wordSubmonoidHOne := by
 -- proof
   apply MetaMathlibExt.MultipleZeta.mem_hOne_iff_support_subset a
 
@@ -275,7 +267,8 @@ private theorem mem_hZero_iff_support_subset_eq
   {a : FreeAlgebra ℚ Bool} :
 -- imply
   a ∈ hZero ↔
-    ∀ w ∈ (FreeAlgebra.equivMonoidAlgebraFreeMonoid (R := by
+    ∀ w ∈ (a.equivMonoidAlgebraFreeMonoid (R := ℚ)).coeff.support,
+      w ∈ wordSubmonoidHZero := by
 -- proof
   apply MetaMathlibExt.MultipleZeta.mem_hZero_iff_support_subset a
 
@@ -294,4 +287,4 @@ private theorem zMonomial_mem_hZero_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2027-01-01

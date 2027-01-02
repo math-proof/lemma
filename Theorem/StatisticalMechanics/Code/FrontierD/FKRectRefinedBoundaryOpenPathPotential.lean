@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareDevelopment.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedBoundaryVisitSupport
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedOpenWalkCarrier
 
 

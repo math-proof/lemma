@@ -6,8 +6,9 @@ import Syntax.Term.Stack
 import Def.Matrix.Unexpander
 import Def.Data.Fin.SkipTwo
 import Def.LinearAlgebra.Matrix.Determinant.PermFinset
+import Theorem.LinearAlgebra.Matrix.Determinant.DesnanotJacobi.Part5
 import Theorem.Finset.PermFinset
-import Syntax.Macro.LinearAlgebra.Matrix.Determinant.DesnanotJacobi
+import Syntax.Macro.Tactic.Dj4Tac
 import Def.Determinants.EmbeddingFinS.FinsetFin
 import Def.Determinants.OplusFin_SimeqFinS.EqCard.Nat.FinsetFin
 import Def.Determinants.Matrix_Fin.All_NeAdd.FunctionFin.FunctionFin
@@ -15373,3 +15374,4 @@ private lemma pv_cauchyMatEvalShifted_det'
 
 
 -- created on 2026-10-23
+-- updated on 2027-01-02

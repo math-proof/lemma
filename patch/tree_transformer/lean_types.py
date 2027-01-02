@@ -1,6 +1,7 @@
 """Lean* constructor types used by the typed tree-position maps.
 
-K is the number of Lean* classes in the parser, including Lean and LeanToken.
+K counts stable model type IDs, including retired constructors. Keep existing
+entries in place so saved model rows and serialized trees remain compatible.
 """
 
 from __future__ import annotations
@@ -151,7 +152,7 @@ LEAN_CLASSES = (
     "LeanUparrow",
     "LeanUpto",
     "LeanUsing",
-    "LeanVecNotation",
+    "LeanVecNotation",  # Legacy trees only. New vectors use LeanNot(LeanBracket(...)).
     "LeanWhere",
     "LeanWhiteSquareBracket",
     "LeanWith",

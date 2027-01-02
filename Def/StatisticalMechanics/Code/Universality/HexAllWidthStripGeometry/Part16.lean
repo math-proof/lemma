@@ -20,7 +20,7 @@ open Complex HexWalk
 
 noncomputable section
 
-def hexAWInteriorPairingOfDomain {T L : ℕ}
+@[expose] def hexAWInteriorPairingOfDomain {T L : ℕ}
     (D : HexDomain (HexAWVertex T L))
     (hpos : ∀ v, D.pos v = hexAWPos v.1)
     (hmid : ∀ v e, D.mid v e = hexAWMid v.1 e) :

@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part5
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part56
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part71
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction

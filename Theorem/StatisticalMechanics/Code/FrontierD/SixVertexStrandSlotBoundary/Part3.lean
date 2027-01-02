@@ -1,4 +1,9 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexStrandSlotBoundary
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexStrandSlotBoundary.Part3
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexColoredStrandSplice
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectMedialToggle
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexIndexedOccurrenceSplice.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexStrandSlotBoundary.Part3
@@ -80,13 +85,14 @@ theorem fkColoredBlackDartStrandSlot_blackSwap
   rcases dart with ⟨⟨w, side⟩, hdart⟩
   by_cases hw : w = v
   · subst w
-    cases hp : pairing v <;> cases hv : fkMedialVertexParity v <;>
-      cases side <;>
-      simp [fkColoredBlackDartStrandSlotEquiv_apply,
-        fkColoredBlackDartStrandSlot, fkMedialBlackDartSwap,
-        fkMedialBlackDart0, fkMedialBlackDart1,
-        fkColoredVertexStrandSlotSwap, fkColoredSideSlot,
-        fkMedialCheckerColor, fkMedialSideVertical, hp, hv] at hdart ⊢
+    have hd := fkMedialBlackDart_eq_zero_or_one (⟨(v, side), hdart⟩ : FKMedialBlackDart T)
+    change _ = fkMedialBlackDart0 v ∨ _ = fkMedialBlackDart1 v at hd
+    unfold fkMedialBlackDartSwap fkColoredVertexStrandSlotSwap
+    rcases hd with h | h <;> rw [h] <;> simp only [Equiv.swap_apply_left, Equiv.swap_apply_right,
+      fkColoredBlackDartStrandSlotEquiv_apply] <;>
+      cases hp : pairing v <;> cases hv : fkMedialVertexParity v <;>
+      simp [fkColoredBlackDartStrandSlot, fkMedialBlackDart0, fkMedialBlackDart1,
+        fkColoredSideSlot, hp, hv]
   · have hzero : (⟨⟨w, side⟩, hdart⟩ : FKMedialBlackDart T) ≠
         fkMedialBlackDart0 v := by
       intro h

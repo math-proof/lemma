@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKQgt4RadialDecay
+import all Def.StatisticalMechanics.Code.FK.TwoPointPositiveFull
+import all Def.StatisticalMechanics.Code.Percolation.Theta
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKQgt4DiagonalRate.Part3
 public import Theorem.StatisticalMechanics.Code.FK.FKGeneralQConnectionSymmetry
 public import Theorem.StatisticalMechanics.Code.FK.RotationInvariance.Part3
@@ -87,7 +90,7 @@ theorem fkQgt4CriticalFreeTwoPoint_boxSym
     (BeffaraDC.selfDualPoint_mem_Ioo (by linarith : (0 : Real) < q)).2
     (by linarith : (1 : Real) <= q) (origin 2) x
   have hzero : S.τ (origin 2) = origin 2 := by
-    simpa [origin] using FK.rot_boxSym_fixes_zero S
+    exact FK.rot_boxSym_fixes_zero S
   rw [hzero] at h
   simpa [fkQgt4CriticalFreeTwoPoint, FK.infiniteTwoPointReal] using h
 

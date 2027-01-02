@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectBoundaryCycleWeight
+import all Def.StatisticalMechanics.Code.FrontierD.PermOrbitWeightSum
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.PermOrbitWeightSum
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part7
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectBoundaryCycleWeight

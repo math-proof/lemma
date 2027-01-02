@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFaithfulExclusive
 public import Mathlib
 public import Theorem.StatisticalMechanics.Code.TwoDim.ZhangHarris.Part7
 public import Theorem.StatisticalMechanics.Code.Lattice.JordanExteriorClosure.Part8

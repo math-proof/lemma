@@ -1,4 +1,15 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part2
+import all Def.StatisticalMechanics.Code.FK.OffCentreDomination.Part2
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part19
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part29
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part30
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part72
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part73
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part74
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part75
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part76
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part77
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -46,7 +57,7 @@ theorem rlc_connectorCollaredOuterFaceProjection_edge {n : Int}
     simpa [rlc_connectorCollaredOuterTargetVertex,
       rlc_connectorCollaredOuterFaceProjection,
       rlc_connectorReflectedDualEdge,
-      rlc_connectorCollaredDualEnds, Sym2.map_map] using hmapped
+      rlc_connectorCollaredDualEnds, Sym2.map_map] using! hmapped
   · simp [rlc_connectorCollaredOuterPort,
       rlc_connectorCollaredOuterFaceProjection,
       rlc_connectorCollaredDualEnds]

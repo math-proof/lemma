@@ -35,7 +35,7 @@ public import Class.TensorCategories.HasFinitelyManySimples.Type.Category.HasZer
 public import Abbrev.TensorCategories.Prop.Type.Type
 public import Abbrev.Prop.Type.Type
 public import Theorem.Category.Atlas.v1.TensorCategories.code.Prop_1_45_10
-public import Def.v1.Atlas.TensorCategories.code.GrothendieckRingCategorical.Part3
+public import Def.BasedRing.Prop
 @[expose] public section
 open CategoryTheory MonoidalCategory Limits Finset
 open TensorCategories

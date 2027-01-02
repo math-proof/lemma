@@ -20,7 +20,8 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import Mathlib.Topology.ContinuousMap.Weierstrass
 public import Mathlib.Topology.UniformSpace.HeineCantor
-public import Def.Analysis.Calculus.UniversalApproximation.Part2
+public import Theorem.Analysis.Calculus.UniversalApproximation
+public import Def.UniversalApprox.FunctionRealS.FunctionRealS.ContDiffBump0
 open scoped BigOperators Pointwise
 
 /-!

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part29
+import all Def.StatisticalMechanics.Code.Ising.KWGeometricDual.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -49,8 +51,7 @@ theorem rlc_connectorReflectedDualEdge_injective {n : Int}
   simp only [rlc_pimsEdgeEquiv_connectorReflectedDualEdge] at hemb
   apply Subtype.ext
   apply rlc_sym2Map_subtypeVal_injective
-  simpa [Ising.kwg_embeddedEdge,
-    rlc_connectorAugmentedPlanarDomain] using hemb
+  exact hemb
 
 
 end

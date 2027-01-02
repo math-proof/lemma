@@ -2,7 +2,7 @@ module
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusRandomCluster.Part5
 public import Theorem.StatisticalMechanics.Code.Foundations.FiniteNonnegativeMatrixRate.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.EulerFaces2.Part2
-public import Abbrev.StatisticalMechanics.Code.FrontierD.FKRectBoundaryConnectivityTransfer.Part2
+public import Abbrev.FrontierD.Type.Nat
 open Finset Matrix Filter Topology
 
 

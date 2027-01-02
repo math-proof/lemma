@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectBoundaryConnectivityTransfer
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusRandomCluster.Part5
 public import Theorem.StatisticalMechanics.Code.Foundations.FiniteNonnegativeMatrixRate.Part2
 public import Theorem.StatisticalMechanics.Code.Lattice.EulerFaces2.Part2

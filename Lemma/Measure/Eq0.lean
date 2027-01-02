@@ -1,6 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.MeasureTheory.Section_1_1_2.Part4
+import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part16
+import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
+import Theorem.Analysis.MeasureTheory.Section_1_1_2.Part2
+import Abbrev.Prop.SetEuclideanSpace'.SetEuclideanSpace'
+import Abbrev.SetEuclideanSpace'2
 open JordanMeasurable
 
 

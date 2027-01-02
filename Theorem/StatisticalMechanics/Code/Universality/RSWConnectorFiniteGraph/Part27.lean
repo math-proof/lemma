@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part38
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part39
+import all Def.StatisticalMechanics.Code.Universality.RSWConnectorFiniteGraph.Part23
 public import Theorem.StatisticalMechanics.Code.Universality.RSWGapSymmetry.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalTraceContact
 public import Theorem.StatisticalMechanics.Code.Universality.RSWExtremalSelectionObstruction
@@ -96,6 +99,8 @@ theorem rlc_extremalSelection_bad_preimage_is_collaredWall :
         (rlc_connectorCollaredWallGraph
           rlc_traceSplitCounterexampleRight
           rlc_traceSplitCounterexampleLeft).Adj x y := by
+  have hmap := rlc_pimsEdgeEquiv_horizontal 1 0
+  norm_num at hmap
   apply rlc_connectorCollaredWallGraph_has_preimage
   · exact rlc_extremalSelection_bad_target_mem_connectorEdges
   · simp [rlc_extremalSelectionExteriorBadX,
@@ -103,11 +108,11 @@ theorem rlc_extremalSelection_bad_preimage_is_collaredWall :
       Fin.sum_univ_two]
   · simpa [rlc_extremalSelectionExteriorBadX,
       rlc_extremalSelectionExteriorBadY, Sym2.map_mk,
-      rlc_pimsEdgeEquiv_horizontal] using
+      hmap] using
         rlc_extremalSelection_bad_source_not_connectorEdges
   · simpa [rlc_extremalSelectionExteriorBadX,
       rlc_extremalSelectionExteriorBadY, Sym2.map_mk,
-      rlc_pimsEdgeEquiv_horizontal] using
+      hmap] using
         rlc_extremalSelection_bad_source_not_traceEdges
 
 end

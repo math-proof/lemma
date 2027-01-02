@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedDiagonalShearSubdivision
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectDiagonalShearSubdivision.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectTorusSquareCoverIntersection.Part7
 public import Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedDiagonalShearSubdivision

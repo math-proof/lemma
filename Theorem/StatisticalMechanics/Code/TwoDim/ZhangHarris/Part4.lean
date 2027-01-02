@@ -1,4 +1,7 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangHarris.Part4
+import all Def.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part5
+import all Def.StatisticalMechanics.Code.Lattice.Clusters.Part6
 public import Theorem.StatisticalMechanics.Code.Probability.InfiniteHarris.Part3
 public import Theorem.StatisticalMechanics.Code.TwoDim.ZhangFixedK.Part12
 public import Theorem.StatisticalMechanics.Code.Percolation.DctItem2.Part2

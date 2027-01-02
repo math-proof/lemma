@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part14
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17
 public import Def.StatisticalMechanics.Code.Exact3D.Intervals.Part12
 public import Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part14
@@ -27,40 +28,40 @@ namespace BoundedPolymerCase
 @[simp] theorem permuteLocalCoordinate_support {d : ℕ}
     (c : LocalPolymerCoordinate d) (σ : Equiv.Perm (Fin d)) :
     (permuteLocalCoordinate c σ).support = c.support.permuteCoordinates σ :=
-  rfl
+  by rfl
 
 @[simp] theorem permuteLocalCoordinate_degree {d : ℕ}
     (c : LocalPolymerCoordinate d) (σ : Equiv.Perm (Fin d)) :
     (permuteLocalCoordinate c σ).degree = c.degree :=
-  rfl
+  by rfl
 
 @[simp] theorem permuteLocalCoordinate_range {d : ℕ}
     (c : LocalPolymerCoordinate d) (σ : Equiv.Perm (Fin d)) :
     (permuteLocalCoordinate c σ).range = c.range :=
-  rfl
+  by rfl
 
 @[simp] theorem permuteLocalCoordinate_symmetry {d : ℕ}
     (c : LocalPolymerCoordinate d) (σ : Equiv.Perm (Fin d)) :
     (permuteLocalCoordinate c σ).symmetry = c.symmetry :=
-  rfl
+  by rfl
 
 @[simp] theorem permuteLocalCoordinate_translationQuotiented {d : ℕ}
     (c : LocalPolymerCoordinate d) (σ : Equiv.Perm (Fin d)) :
     (permuteLocalCoordinate c σ).symmetry.translationQuotiented =
       c.symmetry.translationQuotiented :=
-  rfl
+  by rfl
 
 @[simp] theorem permuteLocalCoordinate_cubicQuotiented {d : ℕ}
     (c : LocalPolymerCoordinate d) (σ : Equiv.Perm (Fin d)) :
     (permuteLocalCoordinate c σ).symmetry.cubicQuotiented =
       c.symmetry.cubicQuotiented :=
-  rfl
+  by rfl
 
 @[simp] theorem permuteLocalCoordinate_spinFlipEven {d : ℕ}
     (c : LocalPolymerCoordinate d) (σ : Equiv.Perm (Fin d)) :
     (permuteLocalCoordinate c σ).symmetry.spinFlipEven =
       c.symmetry.spinFlipEven :=
-  rfl
+  by rfl
 
 @[simp] theorem permuteLocalCoordinate_refl {d : ℕ}
     (c : LocalPolymerCoordinate d) :

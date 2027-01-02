@@ -3,6 +3,7 @@ import Lemma.Tensor.DataProd.eq.Prod_Data
 import Lemma.Tensor.DataProd_0.eq.ProdSplitAtData
 import Lemma.Vector.GetCast_Map.eq.UFnGet.of.Eq.Lt
 import Lemma.Vector.Prod.eq.Prod_Get
+import Def.Tensor.Tensor_EraseIdx.Nat
 open Fin Tensor Vector Set
 
 

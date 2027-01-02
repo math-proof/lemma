@@ -1,4 +1,14 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part6
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part9
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part11
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part5
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part7
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part8
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part10
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part14
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part24
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity.Part5
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part14
@@ -264,7 +274,7 @@ theorem canonicalStableRawStateTokenIncidence_outputDichotomy
       dsimp only [CanonicalStableRawStateTokenIncidence, t]
       refine ⟨?_, hsRelated, ?_⟩
       · simpa only [hstable, owner] using hincidence.1
-      · simpa only [hstable] using hownerRelated
+      · simpa only [hstable] using! hownerRelated
     refine ⟨t, rfl, Or.inl ⟨rfl, hstable⟩, ?_⟩
     exact canonicalStableRawStateTokenIncidence_component_eq
       ends m j k l zero hloop hjk hkl hk0 p hno token t s

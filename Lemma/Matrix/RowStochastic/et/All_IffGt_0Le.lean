@@ -5,7 +5,7 @@ import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.Data.Matrix.Basic
 import Class.Data.Set.Add
 import Class.Data.Nat.GCD.Intfunc
-import Abbrev.Probability.Process.StochasticProcessTypes.Part2
+import Abbrev.SetL1Space.Type
 import Class.RowStochastic.Type.Fintype.Matrix
 import Class.StochasticIrreducible.Type.Fintype.DecidableEq.Matrix.RowStochastic
 import Lean

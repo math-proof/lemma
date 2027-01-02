@@ -3,38 +3,37 @@
  * ideInfo.js — report which coding IDE launched a given WSL process.
  * Usage: node scripts/ideInfo.js <pid> [pid...]
  */
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
 const USAGE = [
-  'Usage: node scripts/ideInfo.js <pid> [pid...]',
+  'Usage: node scripts/ideInfo.js [--verbose]',
+  '       node scripts/ideInfo.js <pid> [pid...]',
   '       node scripts/ideInfo.js <label>        (Trae|Qoder|CodeBuddy|Codex|Cursor|GrokBot|Unknown)',
+  '       node scripts/ideInfo.js <Trae|CodeBuddy|Cursor|Qoder|Codex> --kill [--dry-run]',
+  'Cleanup requires a closed Windows IDE. Preview with --dry-run alone or alongside --kill.',
+  'Only idle WSL servers or detached runtimes at least 5 minutes old receive SIGTERM.',
+  'Codex: detached native app-server or mcp-server only. Shells, scripts and builds are preserved.',
   '',
   'Output: one line per PID: "pid<TAB>owner"',
   '        owner ∈ Trae | Qoder | CodeBuddy | Codex | Cursor | GrokBot | Unknown',
-  '        label mode: one line per PID owned by that label, "pid<TAB>pssMiB", heaviest first',
-  '                    (label match is case-insensitive; no match prints "No PIDs owned by <label>")',
+  'Label mode: pid, pssMiB, anonMiB, fileMiB, shmemMiB, rssFallbackMiB, anonRssFallbackMiB (tab-separated, no header).',
+  'No arguments: owner, procs, anonEstMiB (estimated anonymous RAM), fileMiB (file-backed PSS).',
+  '--verbose: show all nine per-IDE columns, including PSS and RSS fallback details.',
+  'Both reports rank by anonMiB + anonRssFallbackMiB, then measured PSS.',
+  'PSS apportions shared memory. File-backed pages can also be counted as system cache.',
+  'Unreadable PSS is excluded from PSS totals. Its RSS estimate may double-count shared pages.',
+  'PID ownership is inferred from the WSL session launch time and Windows parent chain.',
+  'Ambiguous or missing matches use Linux IDE markers, otherwise Unknown.',
   'Options: -h, --help   show this help and exit',
-  'Default (no arguments): print the per-IDE memory table "owner<TAB>procs<TAB>pssMiB"',
-  '  Memory is PSS (sum of Pss from /proc/<pid>/smaps_rollup; shared pages are apportioned, not double counted)',
-  '  Fallback 1: kernel threads have no Pss line in smaps_rollup, so VmRSS is used (value is ~0)',
-  '  Fallback 2: processes whose smaps_rollup cannot be read (owned by another user) use VmRSS (overcounts shared pages)',
   '',
-  'Decision flow:',
-  '  1. Walk PPid from /proc/<pid>/status upward, recording name and cmdline at each level.',
-  '  2. Reaching /init (the WSL-side init) means the launcher is a Windows process: convert',
-  '     /proc/stat btime plus /proc/<pid>/stat starttime into a UTC wall clock, pick the wsl.exe',
-  '     whose creation time is closest and whose command line names the same distro, then follow',
-  '     its parent chain to the IDE executable.',
-  '  3. If the Windows side yields nothing (including PowerShell timeout/failure), fall back to',
-  '     Linux command-line markers such as .codebuddy/shell-snapshots and .trae-cn-server.',
-  '',
-  'Exit codes: 0 normal (including Unknown and invalid PIDs); 2 usage error.',
+  'Exit codes: 0 normal; 1 cleanup blocked or failed; 2 usage error.',
 ].join('\n');
 
 const CLK_TCK = 100;                  // typical Linux USER_HZ; unit of starttime in /proc/<pid>/stat
 const PS_TIMEOUT_MS = 10000;          // timeout for the PowerShell call
-const WSL_TIME_TOLERANCE_MS = 120000; // max gap between wsl.exe start and the session root process start
+const WSL_TIME_TOLERANCE_MS = 3000; // allow WSL startup and whole-second btime rounding
 const MAX_WIN_ANCESTOR_DEPTH = 16;
 
 // Output order of owner labels; Unknown collects everything unattributed
@@ -71,8 +70,11 @@ function ownerOfWindowsName(name) {
 }
 
 function ownerOfMarkers(chain) {
-  for (const [needle, owner] of MARKERS) {
-    for (const node of chain) if (node.cmd.toLowerCase().includes(needle)) return owner;
+  for (const node of chain) {
+    if (/^(?:\S*\/)?codex (?:app-server|mcp-server)(?: |$)/.test(node.cmd)) return 'Codex';
+    const cmd = node.cmd.toLowerCase();
+    const matches = new Set(MARKERS.filter(([needle]) => cmd.includes(needle)).map(([, owner]) => owner));
+    if (matches.size) return matches.size === 1 ? [...matches][0] : 'Unknown';
   }
   return 'Unknown';
 }
@@ -100,23 +102,26 @@ function procInfo(pid) {
     name: nameMatch ? nameMatch[1].trim() : '',
     ppid: ppidMatch ? Number(ppidMatch[1]) : 0,
     cmd,
+    anonRssKb: Number(/^RssAnon:\s*(\d+)/m.exec(status)?.[1] ?? 0),
     rssKb: rssMatch ? Number(rssMatch[1]) : 0,
   };
 }
 
-/**
- * PSS of a process: smaps_rollup "Pss" apportions shared pages instead of counting them
- * once per process like VmRSS does. Falls back to VmRSS when smaps_rollup has no Pss line
- * (kernel threads) or cannot be read (processes of other users).
- */
-function procMemoryKb(pid, rssKb) {
+export function parseMemory(raw, rssKb, anonRssKb) {
+  const fields = Object.fromEntries([...raw.matchAll(/^(Pss(?:_Anon|_File|_Shmem)?):\s*(\d+)/gm)]
+    .map(([, key, value]) => [key, Number(value)]));
+  if (fields.Pss == null) return { rssFallback: rssKb, anonRssFallback: anonRssKb };
+  return { pss: fields.Pss, anon: fields.Pss_Anon, file: fields.Pss_File, shmem: fields.Pss_Shmem };
+}
+
+function procMemoryKb(pid, { rssKb, anonRssKb }) {
   try {
-    const m = /^Pss:\s*(\d+)\s*kB/m.exec(fs.readFileSync(`/proc/${pid}/smaps_rollup`, 'utf8'));
-    if (m) return { kb: Number(m[1]), pss: true };
-  } catch {
-    /* denied (other user) or already gone: use VmRSS */
+    return parseMemory(fs.readFileSync('/proc/' + pid + '/smaps_rollup', 'utf8'), rssKb, anonRssKb);
+  } catch (err) {
+    // Never substitute stale RSS for a process which exited during collection.
+    if (err.code === 'ENOENT' || err.code === 'ESRCH') return null;
+    return { rssFallback: rssKb, anonRssFallback: anonRssKb };
   }
-  return { kb: rssKb, pss: false };
 }
 
 /** Whether this is the WSL-side init (/init) node — anything above it is a Windows process. */
@@ -125,13 +130,13 @@ function isWslInit(info) {
 }
 
 /** Return the ancestor chain from pid up to the boundary (boundary node included); boundary = /init, pid 1, or unreadable. */
-function ancestry(pid) {
+function ancestry(pid, snap) {
   const chain = [];
   const seen = new Set();
   let cur = pid;
   while (cur > 0 && chain.length < 64 && !seen.has(cur)) {
     seen.add(cur);
-    const info = procInfo(cur);
+    const info = snap.get(cur);
     if (!info) break;
     chain.push(info);
     if (isWslInit(info) || cur === 1) break;
@@ -200,26 +205,19 @@ function windowsProcessTable() {
   }
 }
 
-/** Match tokens for the current distro, e.g. ubuntu-22.04 / 22.04. */
-function distroTokens() {
-  const tokens = new Set();
-  const add = (s) => {
-    if (s) tokens.add(String(s).toLowerCase());
-  };
-  add(process.env.WSL_DISTRO_NAME);
-  try {
-    const rel = fs.readFileSync('/etc/os-release', 'utf8');
-    const id = (/^ID="?([^"\n]+)"?/m.exec(rel) || [])[1];
-    const ver = (/^VERSION_ID="?([^"\n]+)"?/m.exec(rel) || [])[1];
-    if (id && ver) {
-      add(`${id}-${ver}`);
-      add(`${id} ${ver}`);
+function matchesDistro(cmd, distro) {
+  // Only launcher options count. The command itself may mention another distro.
+  const args = String(cmd || '').match(/"[^"]*"|[^\s"]+/g) || [];
+  for (let i = 1; i < args.length; i++) {
+    const arg = args[i].replaceAll('"', '').toLowerCase();
+    if (arg === '-d' || arg === '--distribution' || arg.startsWith('--distribution=')) {
+      const name = arg.includes('=') ? arg.split('=')[1] : args[i + 1]?.replaceAll('"', '').toLowerCase();
+      return !distro || name === distro.toLowerCase();
     }
-    if (ver) add(ver);
-  } catch {
-    /* not WSL or no os-release: degrade to WSL_DISTRO_NAME only */
+    if (['-u', '--user', '--cd'].includes(arg)) i++;
+    else if (!arg.startsWith('-') || ['--', '-e', '--exec'].includes(arg)) break;
   }
-  return [...tokens];
+  return true; // default distro is possible
 }
 
 function ownerFromWindowsAncestry(proc, byPid) {
@@ -231,48 +229,27 @@ function ownerFromWindowsAncestry(proc, byPid) {
     seen.add(pidNum);
     const owner = ownerOfWindowsName(String(cur.Name || ''));
     if (owner) return owner;
-    cur = byPid.get(Number(cur.ParentProcessId));
+    const parent = byPid.get(Number(cur.ParentProcessId));
+    if (parent && creationMs(parent.CreationDate) > creationMs(cur.CreationDate)) break; // reused PID
+    cur = parent;
   }
   return 'Unknown';
 }
 
-/**
- * @param {number} startMs UTC wall-clock start of the target process (or of its session root)
- * @param {string[]} tokens distro match tokens
- * @param {object[]|null} table Windows process table
- */
-function ownerFromWindows(startMs, tokens, table) {
-  if (!table || !table.length || !Number.isFinite(startMs)) return 'Unknown';
-  const byPid = new Map();
-  for (const p of table) byPid.set(Number(p.ProcessId), p);
-
-  let candidates = table.filter((p) => /^wsl\.exe$/i.test(String(p.Name || '')));
-  if (!candidates.length) return 'Unknown';
-  // keep only the outermost one: wsl.exe itself spawns another wsl.exe child
-  const outermost = candidates.filter((p) => {
+export function ownerFromWindows(startMs, distro, table) {
+  if (!table?.length || !Number.isFinite(startMs)) return 'Unknown';
+  const byPid = new Map(table.map(p => [Number(p.ProcessId), p]));
+  const owners = new Set();
+  for (const p of table) {
+    if (!/^wsl\.exe$/i.test(p.Name)) continue;
     const parent = byPid.get(Number(p.ParentProcessId));
-    return !parent || !/^(wsl\.exe|wslhost\.exe)$/i.test(String(parent.Name || ''));
-  });
-  if (outermost.length) candidates = outermost;
-
-  const scored = [];
-  for (const p of candidates) {
-    const created = creationMs(p.CreationDate);
-    if (!Number.isFinite(created)) continue;
-    const delta = Math.abs(created - startMs);
-    if (delta > WSL_TIME_TOLERANCE_MS) continue;
-    scored.push({ proc: p, delta });
+    if (/^wsl\.exe$/i.test(parent?.Name)) continue;
+    const delta = creationMs(p.CreationDate) - startMs;
+    // /proc/stat btime truncates up to one second. A later launch cannot own this session.
+    if (!Number.isFinite(delta) || delta > 1000 || delta < -WSL_TIME_TOLERANCE_MS) continue;
+    if (matchesDistro(p.CommandLine, distro)) owners.add(ownerFromWindowsAncestry(p, byPid));
   }
-  if (!scored.length) return 'Unknown';
-  // among close-in-time candidates prefer one whose command line names this distro
-  // (a wsl.exe without -d uses the default distro and is kept as well)
-  const sameDistro = scored.filter((s) => {
-    const cl = String(s.proc.CommandLine || '').toLowerCase();
-    return tokens.some((t) => cl.includes(t));
-  });
-  const pool = sameDistro.length ? sameDistro : scored;
-  pool.sort((a, b) => a.delta - b.delta);
-  return ownerFromWindowsAncestry(pool[0].proc, byPid);
+  return owners.size === 1 ? [...owners][0] : 'Unknown';
 }
 
 // ---------- per-PID decision ----------
@@ -282,31 +259,25 @@ function ensureWindowsTable(ctx) {
   if (ctx.windowsTableLoaded) return;
   ctx.windowsTable = windowsProcessTable();
   ctx.windowsTableLoaded = true;
-  ctx.distroTokens = distroTokens();
+  ctx.boot = bootTimeSec();
 }
 
-/** Decide the owner from a descendant->ancestor chain (chain[0] is the target PID). */
-function ownerFromChain(chain, ctx) {
-  if (!chain.length) return 'Unknown';
-
-  const reachedInit = isWslInit(chain[chain.length - 1]);
-  let owner = 'Unknown';
-  if (reachedInit) {
-    // session root = direct child of /init; it starts at about the same instant as wsl.exe
-    const rootNode = chain.length >= 2 ? chain[chain.length - 2] : null;
-    const btime = bootTimeSec();
-    let ticks = rootNode ? procStartTicks(rootNode.pid) : null;
-    if (ticks == null) ticks = procStartTicks(chain[0].pid);
-    const startMs = btime != null && ticks != null ? btime * 1000 + (ticks * 1000) / CLK_TCK : NaN;
-    ensureWindowsTable(ctx);
-    owner = ownerFromWindows(startMs, ctx.distroTokens, ctx.windowsTable);
+// Cache only the Windows match for a session. Linux markers belong to a
+// particular ancestry path and must never propagate to parents or siblings.
+export function resolveOwner(pid, snap, ctx) {
+  const chain = ancestry(pid, snap);
+  const boundary = chain.at(-1);
+  if (boundary && isWslInit(chain[0])) return 'Unknown';
+  if (!boundary || chain.length < 2 || !isWslInit(boundary)) return ownerOfMarkers(chain);
+  const root = chain.at(-2);
+  ensureWindowsTable(ctx);
+  if (!ctx.sessions.has(root.pid)) {
+    const ticks = procStartTicks(root.pid);
+    const start = ticks == null || ctx.boot == null ? NaN : ctx.boot * 1000 + ticks * 1000 / CLK_TCK;
+    ctx.sessions.set(root.pid, ownerFromWindows(start, process.env.WSL_DISTRO_NAME, ctx.windowsTable));
   }
-  if (owner === 'Unknown') owner = ownerOfMarkers(chain);
-  return owner;
-}
-
-function ownerOfPid(pid, ctx) {
-  return ownerFromChain(ancestry(pid), ctx);
+  const owner = ctx.sessions.get(root.pid);
+  return owner === 'Unknown' ? ownerOfMarkers(chain) : owner;
 }
 
 // ---------- memory report (default mode, no arguments) ----------
@@ -322,31 +293,6 @@ function listPids() {
   }
 }
 
-/**
- * Resolve the owner of one PID against a /proc snapshot, memoising results for
- * every PID visited on the way up (ancestors share the launcher of their descendants).
- */
-function resolveOwner(pid, snap, memo, ctx) {
-  if (memo.has(pid)) return memo.get(pid);
-  const path = [];
-  let cur = pid;
-  let owner = null;
-  while (cur > 0 && path.length < 64) {
-    if (memo.has(cur)) {
-      owner = memo.get(cur);
-      break;
-    }
-    const info = snap.get(cur);
-    if (!info) break;
-    path.push(cur);
-    if (isWslInit(info) || cur === 1) break;
-    cur = info.ppid;
-  }
-  if (owner === null) owner = ownerFromChain(path.map((p) => snap.get(p)), ctx);
-  for (const p of path) memo.set(p, owner);
-  return owner;
-}
-
 /** One /proc snapshot shared by the aggregate and per-label reports. */
 function procSnapshot() {
   const snap = new Map();
@@ -357,36 +303,38 @@ function procSnapshot() {
   return snap;
 }
 
-function memoryReport(ctx) {
-  const snap = procSnapshot();
-  const memo = new Map();
-  const stats = new Map(ORDER.map((owner) => [owner, { procs: 0, pssKb: 0 }]));
-  for (const [pid, info] of snap) {
-    const owner = resolveOwner(pid, snap, memo, ctx);
-    const row = stats.get(owner) || stats.get('Unknown');
-    row.procs += 1;
-    row.pssKb += procMemoryKb(pid, info.rssKb || 0).kb;
+const columns = ['pss', 'anon', 'file', 'shmem', 'rssFallback', 'anonRssFallback'];
+const anonymous = row => (row.anon ?? 0) + (row.anonRssFallback ?? 0);
+const rank = (a, b) => anonymous(b) - anonymous(a) || (b.pss || 0) - (a.pss || 0);
+const format = (row, keys = columns) => keys.map(key => row[key] == null ? '-' : (row[key] / 1024).toFixed(1)).join('\t');
+
+function memoryRows(ctx) {
+  if (ctx.rows) return ctx.rows;
+  ctx.rows = [];
+  for (const [pid, info] of ctx.snap) {
+    const mem = procMemoryKb(pid, info);
+    if (mem) ctx.rows.push({ pid, owner: resolveOwner(pid, ctx.snap, ctx), ...mem });
   }
-  const lines = ['owner\tprocs\tpssMiB'];
-  for (const owner of ORDER) {
-    const row = stats.get(owner);
-    lines.push(`${owner}\t${row.procs}\t${(row.pssKb / 1024).toFixed(1)}`);
-  }
-  return lines.join('\n');
+  return ctx.rows;
 }
 
-/** Every PID owned by one label, each with its PSS memory, heaviest first. */
-function labelReport(label, ctx) {
-  ensureWindowsTable(ctx);
-  const snap = procSnapshot();
-  const memo = new Map();
-  const rows = [];
-  for (const [pid, info] of snap) {
-    if (resolveOwner(pid, snap, memo, ctx) !== label) continue;
-    rows.push({ pid, pssKb: procMemoryKb(pid, info.rssKb || 0).kb });
+export function memoryReport(rows, verbose = false) {
+  const stats = new Map(ORDER.map(owner => [owner, { owner, procs: 0,
+    ...Object.fromEntries(columns.map(key => [key, 0])) }]));
+  for (const item of rows) {
+    const row = stats.get(item.owner);
+    row.procs++;
+    for (const key of columns) row[key] += item[key] ?? 0;
   }
-  rows.sort((a, b) => b.pssKb - a.pssKb || a.pid - b.pid);
-  return rows.map((r) => `${r.pid}\t${(r.pssKb / 1024).toFixed(1)}`);
+  const keys = verbose ? columns : ['file'];
+  return ['owner\tprocs\tanonEstMiB\t' + keys.map(k => k + 'MiB').join('\t'),
+    ...[...stats.values()].sort(rank).map(r => r.owner + '\t' + r.procs + '\t' + (anonymous(r) / 1024).toFixed(1) + '\t' + format(r, keys))].join('\n');
+}
+
+function labelReport(label, ctx) {
+  return memoryRows(ctx).filter(r => r.owner === label)
+    .sort((a, b) => rank(a, b) || a.pid - b.pid)
+    .map(r => r.pid + '\t' + format(r));
 }
 
 // ---------- CLI ----------
@@ -400,16 +348,67 @@ function noMatchMessage(label, ctx) {
   return base;
 }
 
+const cleanupLabels = new Set(['Trae', 'CodeBuddy', 'Cursor', 'Qoder', 'Codex']);
+
+function cleanupHelper(label, candidates) {
+  const helper = fileURLToPath(new URL('./ideCleanup.py', import.meta.url));
+  const result = spawnSync('/usr/bin/python3', ['-I', helper, label], {
+    input: JSON.stringify(candidates), encoding: 'utf8', timeout: 15000,
+  });
+  if (result.error || result.status !== 0) throw new Error(result.stderr || 'cleanup check failed');
+  return JSON.parse(result.stdout);
+}
+
+// Never use the reporting heuristic (timestamps or command substrings) to signal a PID.
+export function cleanup(args, readWindows = windowsProcessTable, helper = cleanupHelper, log = console.log) {
+  const labels = args.filter(a => !['--dry-run', '--kill'].includes(a));
+  const label = LABEL_BY_LOWER.get(labels[0]?.toLowerCase());
+  if (labels.length !== 1 || !cleanupLabels.has(label) || new Set(args).size !== args.length) {
+    log('Usage: ideInfo.js <' + [...cleanupLabels].join('|') + '> --kill [--dry-run]');
+    return 2;
+  }
+  function requireClosed() {
+    const table = readWindows();
+    if (!table?.some(p => p?.ProcessId === 4 && p.Name === 'System') ||
+        table.some(p => !p?.Name || !Number.isInteger(p.ProcessId))) {
+      throw new Error('cannot verify Windows process list');
+    }
+    if (table.some(p => ownerOfWindowsName(p.Name) === label ||
+        p.Name.toLowerCase().startsWith(label.toLowerCase()))) {
+      throw new Error(label + ' is running on Windows');
+    }
+  }
+  try {
+    requireClosed();
+    const preview = helper(label, null);
+    const eligible = preview.filter(p => !p.reason);
+    for (const p of preview) log(p.reason ? 'KEEP ' + p.pid + ' ' + p.reason : 'WOULD STOP ' + p.pid);
+    if (!eligible.length) log(label === 'Codex'
+      ? 'No eligible detached Codex app-server or mcp-server. Shells, scripts and builds are excluded.'
+      : 'No eligible ' + label + ' processes.');
+    if (!eligible.length || args.includes('--dry-run') || !args.includes('--kill')) return 0;
+    requireClosed();
+    const results = helper(label, eligible);
+    for (const p of results) log(p.reason ? 'KEEP ' + p.pid + ' ' + p.reason : 'Sent SIGTERM to ' + p.pid);
+    return results.some(p => p.reason) ? 1 : 0;
+  } catch (err) {
+    log('ideInfo: ' + err.message);
+    return 1;
+  }
+}
+
 function main(argv) {
   const args = argv.slice(2);
   if (args.includes('-h') || args.includes('--help') || args.includes('-help')) {
     process.stdout.write(`${USAGE}\n`);
     return 0;
   }
-  const ctx = { windowsTable: null, windowsTableLoaded: false, distroTokens: [] };
-  if (!args.length) {
+  if (args.includes('--kill') || args.includes('--dry-run')) return cleanup(args);
+  const ctx = { windowsTable: null, windowsTableLoaded: false, sessions: new Map(), snap: procSnapshot() };
+  const verbose = args.length === 1 && args[0] === '--verbose';
+  if (!args.length || verbose) {
     ensureWindowsTable(ctx);
-    process.stdout.write(`${memoryReport(ctx)}\n`);
+    process.stdout.write(`${memoryReport(memoryRows(ctx), verbose)}\n`);
     if (!ctx.windowsTable) {
       process.stderr.write(
         'ideInfo: warning: Windows process table unavailable (powershell.exe failed or timed out); IDE attribution falls back to command-line markers\n',
@@ -432,11 +431,11 @@ function main(argv) {
       continue;
     }
     const pid = /^\d+$/.test(arg) ? Number(arg) : null;
-    const owner = pid !== null && pid > 0 ? ownerOfPid(pid, ctx) : 'Unknown';
+    const owner = pid !== null && pid > 0 ? resolveOwner(pid, ctx.snap, ctx) : 'Unknown';
     lines.push(`${arg}\t${owner}`);
   }
   if (lines.length) process.stdout.write(`${lines.join('\n')}\n`);
   return 0;
 }
 
-process.exitCode = main(process.argv);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main(process.argv);

@@ -35,7 +35,7 @@ public import Mathlib.Topology.Instances.AddCircle.Defs
 public import Theorem.Analysis.SpecialFunctions.Part1Ch9Entry2.Part6
 
 
-public section
+@[expose] public section
 
 /-
 Author: @akiezun, Avocado

@@ -1,6 +1,10 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.RingTheory.HahnSeries.LaurentSeries.Part6
+import Def.RingTheory.LaurentSeries.Part11
+import Lemma.PowerSeries.InfiniteProducts2
+import Lemma.PowerSeries.LaurentSeries.LaurentSeries
+import Lemma.Nat.NPartition
+import Def.Laurent.SimeqBalancedTernaryRep_BTRep.Int
 import Abbrev.Laurent.Type
 open AlgebraicCombinatorics.FPS.Laurent
 open LaurentPolynomial

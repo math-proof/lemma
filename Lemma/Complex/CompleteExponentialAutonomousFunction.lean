@@ -1,6 +1,11 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Def.Analysis.SpecialFunctions.CompleteExponentialAutonomousFunction.Part2
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Theorem.Analysis.SpecialFunctions.CompleteExponentialAutonomousFunction
+import Def.MetaMathlibExt.FunctionNatComplex.FunctionFin_Complex.Complex.Lt0.Nat
 open MetaMathlibExt
 
 

@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeCubicalDualEquiv.Part2
+import all Def.StatisticalMechanics.Code.FrontierA.Z2GaugeCubicalDualEquiv.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierA.Z2GaugeCubicalDualGeometry.Part2
 public import Def.StatisticalMechanics.Code.FrontierA.Z2GaugeCubicalDualEquiv.Part3
 open scoped symmDiff
@@ -23,7 +25,7 @@ noncomputable section
     {a b c : Nat} (hb : 0 < b) (hc : 0 < c)
     (S : Finset (CubicalCell a b c)) :
     (cubicalVolumeSurfaceEquiv hb hc S).1 = cubicalVolumeBoundary S :=
-  rfl
+  by rfl
 
 
 end

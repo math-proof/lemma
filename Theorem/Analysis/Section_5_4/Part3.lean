@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Theorem.Analysis.Section_5_3.Part12
-public import Abbrev.Analysis.Section_5_4.Part3
+public import Abbrev.Real.Real
 public import Theorem.Analysis.Section_5_4.Part2
 
 public section

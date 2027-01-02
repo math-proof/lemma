@@ -96,7 +96,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
     }
 
     get stack_priority() {
-        if (this.parent instanceof L.LeanBracket || (L.LeanVecNotation && this.parent instanceof L.LeanVecNotation))
+        if (this.parent instanceof L.LeanBracket)
             return 17;
         if (
             this.parent instanceof LeanArgsCommaSeparated &&
@@ -200,8 +200,12 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         return rows;
     }
 
-    /** A stack builder is a block matrix. */
+    /** Stack builders and finite-vector extensions share the block renderer. */
     matrixLatexSpec() {
+        const [head, prefix, suffix] = this.args;
+        if (this.args.length === 3 && head instanceof L.LeanProperty &&
+            head.lhs.text === 'Fin' && head.fieldName === 'append')
+            return L.LeanAppend.vectorRows(prefix, suffix);
         return this.stackBlockSpec() ?? super.matrixLatexSpec();
     }
 
@@ -2104,6 +2108,7 @@ export class LeanArgsCommaSeparated extends LeanArgs {
             const prev = this.args[i - 1];
             const splice = arg instanceof L.LeanToken && arg.text === '*' &&
                 prev instanceof LeanArgsSpaceSeparated && prev.args[0]?.text === '$';
+            if (this.literalSeparators) return this.literalSeparators[i - 1] + '%s';
             const sep = this.newlineBehind[i - 1] ? ',\n' : splice ? ',' : ', ';
             return sep + '%s';
         }).join('') + (this.trailingComma ? ',' : '');
@@ -2159,6 +2164,15 @@ export class LeanSemicolon extends LeanArgs {
         return L.LeanColon.input_priority - 1;
     }
 
+    insert_comma(caret) {
+        if (!(this.parent instanceof L.LeanBracket && this.parent.parent instanceof L.LeanNot))
+            return super.insert_comma(caret);
+        const last = this.args.at(-1);
+        const next = new L.LeanCaret(this.indent, caret.level);
+        this.replace(last, new L.LeanArgsCommaSeparated([last, next], this.indent, caret.level));
+        return next;
+    }
+
     /** Keep semicolon notation identity (`K[T;T⁻¹]`) in the JSON fingerprint. */
     toJSON(ctx = { leaves: new Map() }) {
         return {
@@ -2209,6 +2223,7 @@ export class LeanSemicolon extends LeanArgs {
     }
 
     strFormat() {
+        if (this.literalSeparators) return '%s' + this.literalSeparators.map(sep => sep + '%s').join('');
         // `K[T;T⁻¹]` is one notation atom (parsed as `LeanGet`). A space after `;`
         // is not that notation. Tactic sequences (`simp; exact`) keep the space.
         const tight = this.parent instanceof L.LeanBracket || this.parent instanceof L.LeanGet;

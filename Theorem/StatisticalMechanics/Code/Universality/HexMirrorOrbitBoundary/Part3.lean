@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexMirrorOrbitBoundary.Part3
+import all Def.StatisticalMechanics.Code.Universality.HexMirrorOrbitBoundary.Part4
 public import Theorem.StatisticalMechanics.Code.Universality.HexMirrorPairFromReflection.Part5
 public import Def.StatisticalMechanics.Code.Universality.HexMirrorOrbitBoundary.Part4
 

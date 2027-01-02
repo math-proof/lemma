@@ -2,7 +2,12 @@
 module
 
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-public import Def.AlgebraicGeometry.CubicSurface.Part2
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Theorem.AlgebraicGeometry.CubicSurface.Part2
+public import Def.AlgebraicGeometry.CubicSurface.Type
 
 public section
 

@@ -1,7 +1,8 @@
 module
 
 public import Mathlib
-public import Abbrev.Analysis.Section_4_3.Part2
+public import Theorem.Analysis.Section_4_3
+public import Abbrev.Section_4_3.Rat.Rat.Rat
 
 
 public section

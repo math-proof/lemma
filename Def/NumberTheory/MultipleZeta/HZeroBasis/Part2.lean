@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Theorem.NumberTheory.MultipleZeta.HZeroBasis
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/MultipleZeta/HZeroBasis.lean -/
 /-!

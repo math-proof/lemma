@@ -5,6 +5,7 @@ import Theorem.Analysis.Section_9_6
 import Theorem.Analysis.Section_11_2.Part6
 import Theorem.Analysis.Section_11_3.Part4
 import Abbrev.Chapter11.Real.Partition.FunctionRealS
+import Abbrev.ExtendedReal.ExtendedReal.SetReal
 open Chapter11 Chapter9
 
 

@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalCompletionBigrade.Part4
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexBalancedTransferBridge.Part2
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalCompletionBigrade
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertex
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexCheckerHorizontalBigrade
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexConfigurationPairBigrade.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalCompletionBigrade.Part4

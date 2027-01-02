@@ -1,7 +1,8 @@
 module
 public import Theorem.StatisticalMechanics.Code.Universality.HexFiniteStripEnum.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.HexStripCountsClose.Part3
-public import Abbrev.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part3
+public import Theorem.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part12
+public import Abbrev.Universality.Type.Nat.Nat
 
 
 public section

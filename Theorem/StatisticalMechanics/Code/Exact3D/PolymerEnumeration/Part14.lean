@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part16
 public import Theorem.StatisticalMechanics.Code.Exact3D.LatticeRG.Part17
 public import Def.StatisticalMechanics.Code.Exact3D.Intervals.Part12
 public import Def.StatisticalMechanics.Code.Exact3D.PolymerEnumeration.Part16
@@ -30,28 +31,28 @@ namespace BoundedPolymerCase
     (ε : PolymerSupport.CoordinateReflection d) :
     (cubicTransformLocalCoordinate c v σ ε).support =
       c.support.cubicTransform v σ ε :=
-  rfl
+  by rfl
 
 @[simp] theorem cubicTransformLocalCoordinate_degree {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d)
     (σ : Equiv.Perm (Fin d))
     (ε : PolymerSupport.CoordinateReflection d) :
     (cubicTransformLocalCoordinate c v σ ε).degree = c.degree :=
-  rfl
+  by rfl
 
 @[simp] theorem cubicTransformLocalCoordinate_range {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d)
     (σ : Equiv.Perm (Fin d))
     (ε : PolymerSupport.CoordinateReflection d) :
     (cubicTransformLocalCoordinate c v σ ε).range = c.range :=
-  rfl
+  by rfl
 
 @[simp] theorem cubicTransformLocalCoordinate_symmetry {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d)
     (σ : Equiv.Perm (Fin d))
     (ε : PolymerSupport.CoordinateReflection d) :
     (cubicTransformLocalCoordinate c v σ ε).symmetry = c.symmetry :=
-  rfl
+  by rfl
 
 @[simp] theorem cubicTransformLocalCoordinate_translationQuotiented {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d)
@@ -59,7 +60,7 @@ namespace BoundedPolymerCase
     (ε : PolymerSupport.CoordinateReflection d) :
     (cubicTransformLocalCoordinate c v σ ε).symmetry.translationQuotiented =
       c.symmetry.translationQuotiented :=
-  rfl
+  by rfl
 
 @[simp] theorem cubicTransformLocalCoordinate_cubicQuotiented {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d)
@@ -67,7 +68,7 @@ namespace BoundedPolymerCase
     (ε : PolymerSupport.CoordinateReflection d) :
     (cubicTransformLocalCoordinate c v σ ε).symmetry.cubicQuotiented =
       c.symmetry.cubicQuotiented :=
-  rfl
+  by rfl
 
 @[simp] theorem cubicTransformLocalCoordinate_spinFlipEven {d : ℕ}
     (c : LocalPolymerCoordinate d) (v : Site d)
@@ -75,7 +76,7 @@ namespace BoundedPolymerCase
     (ε : PolymerSupport.CoordinateReflection d) :
     (cubicTransformLocalCoordinate c v σ ε).symmetry.spinFlipEven =
       c.symmetry.spinFlipEven :=
-  rfl
+  by rfl
 
 @[simp] theorem cubicTransformLocalCoordinate_identity {d : ℕ}
     (c : LocalPolymerCoordinate d) :

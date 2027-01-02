@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryPermutation
+import all Def.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part4
 public import Theorem.StatisticalMechanics.Code.FrontierD.PermOrbitWeightSum
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKRectRefinedIntersection.Part7
 open Equiv Finset

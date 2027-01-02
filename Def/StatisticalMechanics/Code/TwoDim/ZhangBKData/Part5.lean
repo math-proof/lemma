@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.TwoDim.SelfDualDichotomy
 public import Theorem.StatisticalMechanics.Code.TwoDim.ZhangRotSymmetry.Part3
 public import Theorem.StatisticalMechanics.Code.Walls.binsclosure.Part3
 public import Theorem.StatisticalMechanics.Code.Universality.BXPAllAspect
@@ -22,10 +23,10 @@ namespace StatMech.TwoDim
 open StatMech.Lattice StatMech.Universality StatMech.Percolation StatMech.Walls
 
 
-def zbd_centeredLeftSide (n : ℕ) : Set (Site 2) :=
+@[expose] def zbd_centeredLeftSide (n : ℕ) : Set (Site 2) :=
   {x | x ∈ box 2 n ∧ x 0 = -(n : ℤ)}
 
-def zbd_centeredRightSide (n : ℕ) : Set (Site 2) :=
+@[expose] def zbd_centeredRightSide (n : ℕ) : Set (Site 2) :=
   {x | x ∈ box 2 n ∧ x 0 = (n : ℤ)}
 
 def zbd_centeredBottomSide (n : ℕ) : Set (Site 2) :=

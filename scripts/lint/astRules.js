@@ -569,6 +569,8 @@ function getelemExplicitApp(ctx, node) {
         1);
 }
 
+const MATRIX_GETELEM_IMPORT = 'Instance.GetElem.Matrix.Type.Function.Fun_True';
+
 // Both Nat instances below apply the receiver to exactly ⟨index, proof⟩.
 // Other GetElem instances can implement different lookups even for the same bound.
 function finGetElemProof(ctx, sink, node, scope) {
@@ -616,7 +618,7 @@ function finGetElemProof(ctx, sink, node, scope) {
     for (const { module } of ctx.scan?.imports ?? []) {
         needed.delete(module);
         // The general Matrix instance publicly imports the function lookup theorem.
-        if (module === 'Instance.GetElem.Matrix.Type.Function.Fun_True' ||
+        if (module === MATRIX_GETELEM_IMPORT ||
             module === 'Theorem.GetElem.EqGet.Lt.Nat.FunctionFin') needed.delete(fn);
     }
     const hints = [...needed].map(m => `\`import ${m}\``).join(' and ');
@@ -707,7 +709,7 @@ function finMatrixIndexType(type, axis = 0) {
  *
  * The same style applies to a `Fin`-indexed matrix binder (`A : Matrix (Fin m) (Fin n) α`,
  * written `α ^ (m × n)`), whose shipped `GetElem (Matrix m n α) m (n → α)` instance reads a row
- * with `A[i]`. That instance lives in `Instance.LinearAlgebra.Matrix.GetElem`; without the
+ * with `A[i]`. That instance lives in the module named by MATRIX_GETELEM_IMPORT; without the
  * import, `A[i]` is ambiguous / `synthInstanceFailed` (`Matrix` is definitionally `m → n → α`),
  * so the message asks for it when absent. Two rewrite traps are called out: a redundant
  * `(A[i])` would trip `paren-getelem`, and an anonymous-constructor index must be ascribed
@@ -723,7 +725,7 @@ function finMatrixIndexType(type, axis = 0) {
  * the plain message.
  */
 function finGetElemApp(ctx, sink, decl) {
-    const hasMatrixImport = !!ctx.scan?.imports?.some((i) => i.module === 'Instance.LinearAlgebra.Matrix.GetElem');
+    const hasMatrixImport = !!ctx.scan?.imports?.some((i) => i.module === MATRIX_GETELEM_IMPORT);
     // TEMPORARY notice: `Mathlib.GroupTheory.Perm.Cycle.Concrete` declares the global `c[…]`
     // notation today (`c[1, 2, 3]` = `Cycle.formPerm (Cycle.ofList [1, 2, 3]) …`), and any file
     // that reaches that module — directly, or through `import Mathlib` somewhere in its transitive
@@ -794,7 +796,7 @@ function finGetElemApp(ctx, sink, decl) {
     if (!binders.size) return;
     const matrixNotes = [];
     if (!hasMatrixImport) {
-        matrixNotes.push('add `import Instance.LinearAlgebra.Matrix.GetElem` (without it the bracket fails with `synthInstanceFailed`: `Matrix` is definitionally `m → n → α`, so no `GetElem` is found)');
+        matrixNotes.push(`if row indexing is unavailable, add \`import ${MATRIX_GETELEM_IMPORT}\``);
     }
     matrixNotes.push("drop redundant parens around the resulting GetElem (`Matrix.rotary' θ[i]`, not `Matrix.rotary' (θ[i])`)");
     matrixNotes.push('run `node scripts/lemmaMove.js` afterwards (the rewrite changes the derived lemma path)');
@@ -2528,8 +2530,8 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, pi, sincos, sum
             if (dotTypeHeadMatches(finArrowElementHead(type), 'Real', true)) return type.rhs;
         } else if (base instanceof Lean.classes.LeanAppend) {
             return realElementType(base.lhs, scope) && realElementType(base.rhs, scope);
-        } else if (base instanceof Lean.classes.LeanVecNotation && base.args.length === 1) {
-            return realType(base.args[0], scope);
+        } else if (base instanceof Lean.classes.LeanNot && base.isVectorLiteral) {
+            return realType(base.arg.arg, scope);
         }
         return null;
     };

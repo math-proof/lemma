@@ -17,7 +17,7 @@ namespace StatMech.FrontierD
 
 noncomputable section
 
-def FKColoredIndexedOccurrenceBoundaryIntertwining
+@[expose] def FKColoredIndexedOccurrenceBoundaryIntertwining
     {T : EvenTorus} (source : FKColoredLoopPairingPair T)
     (targetPairing : Bool -> FKMedialLoopPairing T)
     (n : Nat) (key : Bool -> Fin n -> T.Vertex × Bool)
@@ -30,7 +30,7 @@ def FKColoredIndexedOccurrenceBoundaryIntertwining
         (fkIndexedOccurrenceSlotEquiv n key hinjective) x
 
 
-def FKColoredStrandSplice.ofIndexedOccurrences
+@[expose] def FKColoredStrandSplice.ofIndexedOccurrences
     {T : EvenTorus} (source : FKColoredLoopPairingPair T)
     (targetPairing : Bool -> FKMedialLoopPairing T)
     (n : Nat) (key : Bool -> Fin n -> T.Vertex × Bool)

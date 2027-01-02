@@ -22,7 +22,7 @@ variable {I W : Type*} [Fintype I] [DecidableEq I]
   [Fintype W] [DecidableEq W]
 
 
-noncomputable def canonicalStableRawReferenceOwnerAlternateData
+@[expose] noncomputable def canonicalStableRawReferenceOwnerAlternateData
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
     (hloop : ∀ i ∈ m, ¬ (ends i).IsDiag)
     (hjk : j ≠ k) (hkl : k ≠ l) (hk0 : k ≠ zero)
@@ -45,7 +45,7 @@ noncomputable def canonicalStableRawReferenceOwnerAlternateData
         ends m j k l zero hloop hjk hkl hk0 p s hself)
 
 
-noncomputable def canonicalStableRawReferenceOwnerLeftToken
+@[expose] noncomputable def canonicalStableRawReferenceOwnerLeftToken
     (ends : I -> Sym2 W) (m : Finset I) (j k l zero : W)
     (hloop : ∀ i ∈ m, ¬ (ends i).IsDiag)
     (hjk : j ≠ k) (hkl : k ≠ l) (hk0 : k ≠ zero)

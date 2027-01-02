@@ -1,4 +1,13 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part4
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part8
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part22
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part21
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part15
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part11
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part10
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamGateDiscrepancy.Part12
+import all Def.StatisticalMechanics.Code.FrontierA.GrahamCanonicalTransferGF2.Part2
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamMaskFiberMiddleReversal.Part24
 public import Theorem.StatisticalMechanics.Code.FrontierA.GrahamTightFamilyCutParity.Part5
 public import Def.StatisticalMechanics.Code.FrontierA.GrahamStableRawTokenCutReroute.Part21
@@ -51,7 +60,7 @@ theorem canonicalStableRawDirectAlternateLeftToken_source_split
   classical
   dsimp only
   rw [canonicalStableRawDirectAlternateLeftToken]
-  dsimp only
+  dsimp only [CanonicalStableRawLeftSurplusToken, StatMech.FrontierA.bipartiteLeftSurplusToken]
   split
   next hsourceSelf =>
     left
@@ -96,7 +105,7 @@ theorem canonicalStableRawDirectAlternateLeftToken_stateTokenIncidence
     canonicalStableRawPreferredRightBase_related
       ends m j k l zero hloop hjk hkl hk0 p s.target
   rw [canonicalStableRawDirectAlternateLeftToken]
-  dsimp only
+  dsimp only [CanonicalStableRawLeftSurplusToken, StatMech.FrontierA.bipartiteLeftSurplusToken]
   split
   next hsourceSelf =>
     split
@@ -126,7 +135,7 @@ theorem canonicalStableRawDirectAlternateLeftToken_ne_natural
   unfold canonicalStableRawStateLeftToken at htoken
   rw [dif_neg hdirect] at htoken
   rw [canonicalStableRawDirectAlternateLeftToken] at htoken
-  dsimp only at htoken
+  dsimp only [CanonicalStableRawLeftSurplusToken, StatMech.FrontierA.bipartiteLeftSurplusToken] at htoken
   split at htoken
   next hsourceSelf =>
     split at htoken

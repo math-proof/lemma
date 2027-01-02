@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthBoundaryWinding.Part2
+import all Def.StatisticalMechanics.Code.Universality.HexAllWidthStripGeometry.Part2
 public import Theorem.StatisticalMechanics.Code.Universality.HexAllWidthStripOrbits.Part6
 public import Theorem.StatisticalMechanics.Code.Universality.HexEndpointVertex.Part14
 public import Def.StatisticalMechanics.Code.Universality.HexAllWidthBoundaryWinding.Part2

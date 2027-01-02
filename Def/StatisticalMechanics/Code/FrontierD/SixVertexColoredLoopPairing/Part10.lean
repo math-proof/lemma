@@ -1,7 +1,8 @@
 module
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexMarkedPairLoopFiber.Part5
 public import Theorem.StatisticalMechanics.Code.FrontierD.FKMedialBoundaryToggleParity.Part3
-public import Abbrev.StatisticalMechanics.Code.FrontierD.SixVertexColoredLoopPairing.Part2
+public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexColoredLoopPairing.Part12
+public import Abbrev.FrontierD.Type.EvenTorus
 
 
 public section

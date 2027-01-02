@@ -150,7 +150,8 @@ public import Def.v1.Atlas.LieGroups.code.KTypeDecomposition.Part3
 public import Def.v1.Atlas.LieGroups.code.KostantTheorem.Part5
 public import Theorem.v1.Atlas.LieGroups.code.KrullSchmidtCategoryO
 public import Def.v1.Atlas.LieGroups.code.Lemma23_4
-public import Def.v1.Atlas.LieGroups.code.Lemma23_7.Part3
+public import Structure.v1.Atlas.LieGroups.code.HarishChandraIsomorphism
+public import Def.USetProdFunctionS_01D525.SupportData_23_7.BilinFormData_23_7
 public import Def.v1.Atlas.LieGroups.code.LieSimplicityBridge
 public import Instance.v1.Atlas.LieGroups.code.MaximalQuotients
 public import Def.v1.Atlas.LieGroups.code.MeasuresSupport.Part2
@@ -227,7 +228,11 @@ public import Theorem.v1.Atlas.LieGroups.code.SyzygiesKoszul.Part2
 public import Instance.Fintype.Brace
 public import Def.v1.Atlas.LieGroups.code.TensorHomAxiom
 public import Structure.v1.Atlas.LieGroups.code.TensorO
-public import Def.v1.Atlas.LieGroups.code.TranslationFunctors.Part4
+public import Mathlib.RingTheory.SimpleRing.Basic
+public import Mathlib.Algebra.Lie.TensorProduct
+public import Def.IsContragredientLieModule.IsContragredientLieModule
+public import Def.TwoSidedIdeal.Submodule
+public import Def.Function.Type.Function_End
 public import Def.v1.Atlas.LieGroups.code.UnivEnvelopingAction.Part4
 public import Theorem.v1.Atlas.LieGroups.code.VerifyFullBuild
 public import Theorem.v1.Atlas.LieGroups.code.VerifyGoal44

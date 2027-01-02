@@ -1,4 +1,8 @@
 module
+import all Def.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part2
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part2
+import all Def.StatisticalMechanics.Code.FK.EsCorrelations.Part3
+import all Def.StatisticalMechanics.Code.FK.TranslationInvariance.Part4
 public import Theorem.StatisticalMechanics.Code.FK.FKGeneralQConnectionFKG
 public import Theorem.StatisticalMechanics.Code.FK.FiniteVolumeShift.Part5
 public import Theorem.StatisticalMechanics.Code.FK.FreeTailTriviality
@@ -130,7 +134,7 @@ theorem fkgq_freeInfiniteVolume_connection_boxSym
       (zero_lt_one.trans_le hq) (S.τ x) (S.τ y) hsx hsy,
       freeFiniteMeasure_real_connectedEvent d (phi n) hp hp1
         (zero_lt_one.trans_le hq) x y hx hy]
-    simpa using connProb_boxSym S (phi n) p q
+    simpa using! connProb_boxSym S (phi n) p q
       (⟨x, hx⟩ : boxVerts d (phi n)) ⟨y, hy⟩
   have hleft' := Filter.Tendsto.congr' heq hleft
   exact tendsto_nhds_unique hleft' hright

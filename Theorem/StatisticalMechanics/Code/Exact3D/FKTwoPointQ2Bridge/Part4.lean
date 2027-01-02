@@ -1,4 +1,6 @@
 module
+import all Def.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge
+import all Def.StatisticalMechanics.Code.Exact3D.FKTwoPointQ2Bridge.Part4
 public import Theorem.StatisticalMechanics.Code.Exact3D.IsingBridgeTargets.Part17
 public import Theorem.StatisticalMechanics.Code.FK.TwoPointInfinite.Part5
 public import Theorem.StatisticalMechanics.Code.FK.BoxTailLimit
@@ -33,7 +35,7 @@ theorem fkExactFreeIVQ2_of_freeFiniteVolumeExactOfBeta
     (hexact : FreeFiniteVolumeQ2ExactExponentialOfBeta β hβpos A mass) :
     FKXAxisConnectionExactExponentialDecay
       (freeInfiniteVolumeXAxisConnectionOfBetaQ2 β hβpos) A mass := by
-  simpa [freeInfiniteVolumeXAxisConnectionOfBetaQ2] using
+  exact
     fkExactFreeIVQ2_of_eventually_boxConnEvent_eq
       (Ising.pOfBeta_pos hβpos) (Ising.pOfBeta_lt_one β) hexact
 
@@ -43,7 +45,7 @@ theorem fkExactWiredIVQ2_of_wiredFiniteVolumeExactOfBeta
     (hexact : WiredFiniteVolumeQ2ExactExponentialOfBeta β hβpos A mass) :
     FKXAxisConnectionExactExponentialDecay
       (wiredInfiniteVolumeXAxisConnectionOfBetaQ2 β hβpos) A mass := by
-  simpa [wiredInfiniteVolumeXAxisConnectionOfBetaQ2] using
+  exact
     fkExactWiredIVQ2_of_eventually_boxConnEvent_eq
       (Ising.pOfBeta_pos hβpos) (Ising.pOfBeta_lt_one β) hexact
 
@@ -55,7 +57,7 @@ theorem fkSubexpFreeIVQ2_of_freeFiniteVolumeSubexpOfBeta
     FKXAxisConnectionSubexponentialPrefactorDecay
       (freeInfiniteVolumeXAxisConnectionOfBetaQ2 β hβpos) A mass := by
   rcases hsubexp with ⟨hA_pos, hA_log, hvalues⟩
-  simpa [freeInfiniteVolumeXAxisConnectionOfBetaQ2] using
+  exact
     fkSubexpFreeIVQ2_of_eventually_boxConnEvent_eq
       (Ising.pOfBeta_pos hβpos) (Ising.pOfBeta_lt_one β)
       hA_pos hA_log hvalues
@@ -68,7 +70,7 @@ theorem fkSubexpWiredIVQ2_of_wiredFiniteVolumeSubexpOfBeta
     FKXAxisConnectionSubexponentialPrefactorDecay
       (wiredInfiniteVolumeXAxisConnectionOfBetaQ2 β hβpos) A mass := by
   rcases hsubexp with ⟨hA_pos, hA_log, hvalues⟩
-  simpa [wiredInfiniteVolumeXAxisConnectionOfBetaQ2] using
+  exact
     fkSubexpWiredIVQ2_of_eventually_boxConnEvent_eq
       (Ising.pOfBeta_pos hβpos) (Ising.pOfBeta_lt_one β)
       hA_pos hA_log hvalues

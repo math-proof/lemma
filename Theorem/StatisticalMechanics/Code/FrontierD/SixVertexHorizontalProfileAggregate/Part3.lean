@@ -1,4 +1,5 @@
 module
+import all Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalProfileAggregate.Part3
 public import Theorem.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalTwoCutSwitch.Part2
 public import Def.StatisticalMechanics.Code.FrontierD.SixVertexHorizontalProfileAggregate.Part3
 open Finset
