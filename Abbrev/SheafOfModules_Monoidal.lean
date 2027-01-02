@@ -47,12 +47,6 @@ namespace AlgebraicGeometry
 variable (X : Scheme.{u})
 
 
-abbrev Scheme.Modules.tensor (L M : X.Modules) : X.Modules := L ⊗ M
-
-abbrev Scheme.Modules.dual (L : X.Modules) : X.Modules := (ihom L).obj (𝟙_ X.Modules)
-
-variable (X) in
-
 abbrev Scheme.Modules.sheafify : X.PresheafOfModules ⥤ X.Modules :=
   SheafOfModules.sheafifyFunctor X.sheaf.obj X.ringCatSheaf.property
 
